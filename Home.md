@@ -12,8 +12,8 @@ OVIS is a collection of sub-projects that, as an aggregate, provide HPC targeted
 ## Build quick reference
 The current distribution includes only the LDMS monitoring, transport, and storage components. Information on building, configuration, and deployment can be found at [LDMS FAQ](https://ovis.ca.sandia.gov/mediawiki/index.php/LDMS_FAQ)
 
-Additional information can be found in the man pages within the distribution.
+The LDMS distribution comes with a complete set of man pages for each of the commands and plugins, as well as a Quick Start guide.
 
-## More Info
+## More Info and Publications
 See [OVIS Wiki](https://ovis.ca.sandia.gov)
 
