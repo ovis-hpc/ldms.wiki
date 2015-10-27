@@ -6,8 +6,6 @@
 ### Upcoming Release:
 * LDMS v2.4.5 (will also be included in the November TOSS)
 
-### Coming Soon:
-* LDMS v3
 
 
 ## Conference News:
