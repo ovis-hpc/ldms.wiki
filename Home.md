@@ -1,6 +1,6 @@
 # The OVIS High Performance Computing Monitoring, Analysis, and Visualization Project
 ## What is OVIS?
-OVIS is a collection of sub-projects that, as an aggregate, provide HPC targeted capabilities for lightweight monitoring and high performance analysis and visualization of monitored information and events.
+[OVIS](https://ovis.ca.sandia.gov/mediawiki/index.php/Main_Page) is a collection of sub-projects that, as an aggregate, provide HPC targeted capabilities for lightweight monitoring and high performance analysis and visualization of monitored information and events.
 
 ## Major Components
 * Lightweight Distributed Metric Service (LDMS) provides a low overhead monitoring, transport and storage capability.
