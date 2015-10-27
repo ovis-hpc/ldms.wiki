@@ -12,8 +12,7 @@
 
 ## Conference News:
 Upcoming Conference Presentation involving research using LDMS:
-
-_Infrastructure for In Situ System Monitoring and Application Data Analysis_   
+* _Infrastructure for In Situ System Monitoring and Application Data Analysis_   
 at In Situ Infrastructures for Enabling Extreme-scale Analysis and Visualization (ISAV 2015)  
 at SC15 Austin, TX. Nov 2015.  
 
