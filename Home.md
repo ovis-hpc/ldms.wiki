@@ -15,6 +15,6 @@ The current distribution includes only the LDMS monitoring, transport, and stora
 * Information on building, configuration, and deployment can be found at [LDMS FAQ](https://ovis.ca.sandia.gov/mediawiki/index.php/LDMS_FAQ)
 * The LDMS distribution comes with a complete set of man pages for each of the commands and plugins, as well as a Quick Start guide.
 
-## More Info and Publications
-See [OVIS Wiki](https://ovis.ca.sandia.gov)
+## More Info 
+More information, including publications covering OVIS/LDMS design and use can be found at the [OVIS Wiki](https://ovis.ca.sandia.gov)
 
