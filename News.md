@@ -4,7 +4,7 @@
 * LDMS v2.4.5 scheduled for inclusion in TOSS (github branch TOSS-v2.4.4)
 
 ### Upcoming Release:
-* Not yet scheduled (v2.4.5 released 10/28/15)
+* TBD (v2.4.5 released 10/28/15)
 
 
 
