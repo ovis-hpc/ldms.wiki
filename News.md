@@ -1,7 +1,7 @@
 ## Release News:
 ### [Current Release](https://github.com/ovis-hpc/ovis/branches):
 * LDMS v2.4.5-TOSS (This is a single release which works for TOSS and non-TOSS) **_NEW!_**
-* LDMS v2.4.5 scheduled for inclusion in TOSS (github branch TOSS-v2.4.4)
+* LDMS v2.4.5 scheduled for inclusion in TOSS (github branch TOSS-v2.4.5)
 
 ### Upcoming Release:
 * TBD (v2.4.5 released 10/28/15)
