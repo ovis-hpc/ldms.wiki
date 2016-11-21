@@ -29,7 +29,8 @@
  cd build
  ../configure.sh
 * Build and install gpcd libs and includes
- make \&\& make install
+ make
+ make install
 * Create link from libgpcdlocal.a to libgpcd.a in the build dir
 * cd ~Build/gpcd_build/lib
 * ln -s libgpcd.a libgpcdlocal.a
