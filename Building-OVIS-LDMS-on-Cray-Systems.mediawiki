@@ -13,7 +13,11 @@
 * cd gpcd-master
 * Run autogen.sh
  ./autogen.sh
- configure.ac:6: warning: AM_INIT_AUTOMAKE: two- and three-arguments forms are deprecated.  For more info, see: configure.ac:6: http://www.gnu.org/software/automake/manual/automake.html#Modernize-AM_005fINIT_005fAUTOMAKE-invocation
+ configure.ac:6: warning: AM_INIT_AUTOMAKE:
+ two- and three-arguments forms are deprecated.  For more info, 
+ see: configure.ac:6: http://www.gnu.org/software/automake/manual/automake.html
+ #Modernize-AM_005fINIT_005fAUTOMAKE-invocation
+
 '''NOTE: This warning is ok. Makefile.am will soon be updated to address this warning.'''
 * Create config file with the following: -- in this example configure.sh
  ../configure --prefix=<absolute path>/Build/gpcd_build
