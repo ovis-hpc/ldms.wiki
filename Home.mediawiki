@@ -2,6 +2,7 @@
 ## What is OVIS?
 [OVIS](https://www.opengridcomputing.com/wordpress/index.php/ovis/) is a collection of sub-projects that, as an aggregate, provide HPC targeted capabilities for lightweight monitoring and high performance analysis and visualization of monitored information and events.
 
+
 <i><font color="green">[http://www.rd100conference.com/awards/winners-finalists/5494/a-platform-snapshot/ LDMS wins 2015 R&D 100 award!]</font></i>
 
 ## Major Components
