@@ -1,0 +1,1 @@
+'''Note:''' If you are going to be using the '''"ugni"''' transport (RDMA over Gemini) you will need to run with either system (as root) or user (as user) ptags. While root CAN run using any ptag the fact that its use is unknown to ALPS could cause collisions with applications.
