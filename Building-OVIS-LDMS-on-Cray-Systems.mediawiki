@@ -51,8 +51,8 @@
 
 
 '''When running with user space ptags you must specify the ptag name when using aprun (XE/XK/XC):'''
- aprun <<usual aprun args here>> -p foo ldmsd <<usual ldmsd flags here>>
+ aprun <usual aprun args here> -p foo ldmsd <usual ldmsd flags here>
  '''or'''
- aprun <<usual aprun args here>> -p foo ldms_ls <<usual ldms_ls flags here>>
+ aprun <usual aprun args here> -p foo ldms_ls <usual ldms_ls flags here>
  
  '''Note:''' On some systems you will run aprun after a qsub -I or within a script specified in qsub or similar.
