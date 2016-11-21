@@ -1,0 +1,58 @@
+== '''Protection Domain Tags (Cray Specific)''' ==
+
+'''Note:''' If you are going to be using the '''"ugni"''' transport (RDMA over Gemini) you will need to run with either system (as root) or user (as user) ptags. While root CAN run using any ptag the fact that its use is unknown to ALPS could cause collisions with applications.
+
+'''To see current ptags (XE/XK):'''
+ > apstat -P
+ PDomainID         Type    Uid   PTag     Cookie
+ LDMS              system      0       84 0xa9380000
+
+'''To see current ptags (XC):'''
+ > apstat -P
+ PDomainID   Type   Uid     Cookie    Cookie2
+ LDMS      system     0 0x86b80000          0
+
+'''To create a userspace ptag (XE/XK/XC):'''
+ apmgr pdomain -c <somenamehere>
+
+'''Example (XE/XK):'''
+ > apmgr pdomain -c foo
+ > apstat -P
+ PDomainID         Type    Uid     PTag     Cookie
+ LDMS              system      0          84 0xa9380000
+ foo                     user     12345  233 0xa1230000
+'''Note:''' A system administrator will have to setup system ptags and/or enable users to set up ptags in the following way.
+* In /etc/alps.conf file in sharedroot modify the following:
+ # Variables to enable user/system protection domains
+ # 
+ # Max # of user protection domains allowed
+        pDomainMax      10
+ # List of system protection domains used by all applications
+        pDomainIDs      sys1,sys2
+
+'''Example (XC):'''
+ > apmgr pdomain -c foo
+ > apstat -P
+ PDomainID   Type   Uid     Cookie    Cookie2
+ LDMS      system     0 0x86b80000          0
+ foo             user 20596 0x86bb0000 0x86bc0000
+
+'''To remove a userspace ptag (XE/XK/XC):'''
+ apmgr pdomain -r <somenamehere>
+'''Note:''' The userid of the ptag being removed must match that of the user running the command or root
+
+'''Set the following environment variables for either user or system ptags (example shows user ptag values) (XE/XK):'''
+ export LDMS_UGNI_PTAG 233
+ export LDMS_UGNI_COOKIE 0xa1230000
+
+'''Set the following environment variables for either user or system ptags (example shows user ptag values) (XC):'''
+ export LDMS_UGNI_PTAG 0
+ export LDMS_UGNI_COOKIE 0x86bb0000
+
+
+'''When running with user space ptags you must specify the ptag name when using aprun (XE/XK/XC):'''
+ aprun <<usual aprun args here>> -p foo ldmsd <<usual ldmsd flags here>>
+ '''or'''
+ aprun <<usual aprun args here>> -p foo ldms_ls <<usual ldms_ls flags here>>
+ 
+ '''Note:''' On some systems you will run aprun after a qsub -I or within a script specified in qsub or similar.
