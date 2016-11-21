@@ -36,7 +36,7 @@
 * ln -s libgpcd.a libgpcdlocal.a
 
 === Building libevent-2.0 ===
-* cp <path>/libevent-2.0.x-stable.tar.gz ~/Source
+* cp "<path>"/libevent-2.0.x-stable.tar.gz ~/Source
 * cd ~/Source
 * untar libevent-2.0.x-stable.tar.gz
 * cd libevent-2.0.x-stable
