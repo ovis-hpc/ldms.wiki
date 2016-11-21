@@ -13,9 +13,9 @@
 * cd gpcd-master
 * Run autogen.sh
  ./autogen.sh
- configure.ac:6: warning: AM_INIT_AUTOMAKE:
- two- and three-arguments forms are deprecated.  For more info, 
- see: configure.ac:6: http://www.gnu.org/software/automake/manual/automake.html
+ configure.ac:6: warning: AM_INIT_AUTOMAKE: \
+ two- and three-arguments forms are deprecated.  For more info, see: \
+ configure.ac:6: http://www.gnu.org/software/automake/manual/automake.html \
  #Modernize-AM_005fINIT_005fAUTOMAKE-invocation
 
 '''NOTE: This warning is ok. Makefile.am will soon be updated to address this warning.'''
@@ -29,7 +29,7 @@
  cd build
  ../configure.sh
 * Build and install gpcd libs and includes
- make && make install
+ make \&\& make install
 * Create link from libgpcdlocal.a to libgpcd.a in the build dir
 * cd ~Build/gpcd_build/lib
 * ln -s libgpcd.a libgpcdlocal.a
