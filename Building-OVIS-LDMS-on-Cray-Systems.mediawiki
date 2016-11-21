@@ -56,4 +56,5 @@
  or
  aprun <usual aprun args here> -p foo ldms_ls <usual ldms_ls flags here>
  
- Note: On some systems you will run aprun after a qsub -I or within a script specified in qsub or similar.
+ Note: On some systems you will run aprun after a qsub -I or 
+ within a script specified in qsub or similar.
