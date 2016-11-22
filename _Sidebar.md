@@ -1,7 +1,6 @@
 * [[Home|Home]]
 * Documentation
- * Building
+ * [[Building|Building-LDMS-with-gpcd-on-the-XC40-with-Rhine-Redwood]]
  * Using
- * Misc
-  * [[Protection Domain Tags|Protection-Domain-Tags-(Cray-Specific)]]
+ * [[Protection Domain Tags|Protection-Domain-Tags-(Cray-Specific)]]
 * [[News|News]]
