@@ -3,5 +3,5 @@
  * Building
  * Using
  * Misc
-    * [[Protection Domain Tags|Protection-Domain-Tags-(Cray-Specific)]]
+  * [[Protection Domain Tags|Protection-Domain-Tags-(Cray-Specific)]]
 * [[News|News]]
