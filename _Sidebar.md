@@ -1,6 +1,7 @@
 * [[Home|Home]]
 * Documentation
- * [[Building|Building-LDMS-with-gpcd-on-the-XC40-with-Rhine-Redwood]]
+ * [[Building for Cray|Building-LDMS-with-gpcd-on-the-XC40-with-Rhine-Redwood]]
+ * [[Building for Generic Linux |https://github.com/ovis-hpc/ovis/wiki/Building-LDMS-For-Generic-Linux-Distributions]]
  * Using
  * FAQ
  * [[Protection Domain Tags|Protection-Domain-Tags-(Cray-Specific)]]
