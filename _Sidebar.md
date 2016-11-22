@@ -1,6 +1,6 @@
 * [[Home|Home]]
 * Documentation
-* * Building
+.* Building
 * * Using
 * * Misc
 * * * [[Protection Domain Tags|Protection-Domain-Tags-(Cray-Specific)]]
