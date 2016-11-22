@@ -15,7 +15,7 @@
  -bash-4.2$ module list
  Currently Loaded Modulefiles:
   1) binutils/2.26.0  2) gcc/6.2.0
-* If not using "modules" then set PATH and LD_LIBRARY_PATH variables appropriately
+* If not using "modules" then set PATH and LD_LIBRARY_PATH environment variables appropriately
 
 == Building LDMS and support libraries and headers ==
 * Download ovis and gpcd from github.com/ovis-hpc
