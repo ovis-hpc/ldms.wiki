@@ -80,7 +80,7 @@
  LIBEVENT_PREFIX=$BUILD_PATH/libevent-2.0_build
  #
  #
- WITH=
+ WITH=""
  #
  if [ -n "$LIBEVENT_PREFIX" ]; then
      WITH="$WITH --with-libevent=$LIBEVENT_PREFIX"
