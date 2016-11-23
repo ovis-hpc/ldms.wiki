@@ -120,5 +120,5 @@
 === Running LDMS ===
 * README files and sample scripts for the XC40 running Rhine Redwood reside in the '''ovis-master/util/sample_init_scripts/XC40_RR''' directory.
 ** '''Note: The scripts must be modified, as described in the README file, to fit a particular deployment configuration.
-** '''Note: The "TOP=" line in the ldmsd.conf file has an error. It should look the same as the one in the ldms_env file. In this case:'''
+** '''Note: The "export LD_LIBRARY_PATH=" line in the ldmsd.conf file has an error. It should look the same as the one in the ldms_env file. In this case:'''
  export LD_LIBRARY_PATH=$TOP/OVIS-3.3/lib/:$TOP/OVIS-3.3/lib/ovis-ldms:$TOP/OVIS-3.3/lib/ovis-lib:$TOP/libevent-2.0_build/lib:$LD_LIBRARY_PATH
