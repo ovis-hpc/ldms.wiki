@@ -150,7 +150,7 @@
  load name=meminfo
  config name=meminfo producer=nid00012 component_id=12 instance=nid00012/meminfo 
  start name=meminfo interval=1000000 offset=0
-* Start a ldmsd using meminfo_configuration
+* Start a ldmsd as a sampler using meminfo_configuration
  source ldms_env
  ldmsd -x sock:60411 -S /tmp/ldmsd_sock -v CRITICAL -l /tmp/ldmsd_log -r /tmp/ldmsd.pid -c ./meminfo_configuration
 * make sure ldmsd is running
@@ -224,6 +224,18 @@
  D u64        DirectMap4k                                7156
  D u64        DirectMap2M                                1955840
  D u64        DirectMap1G                                134217728
-
-
+* Write a configuration file for an aggregator (in this example called agg_configuration)
+ prdcr_add name=grp1.nid00012.60411 host=nid00012 port=60411 xprt=sock type=active interval=30000000
+ prdcr_start name=grp1.nid00012.60411
+ updtr_add name=grp1 interval=1000000 offset=100000
+ updtr_prdcr_add name=grp1 regex=grp1..*
+ updtr_start name=grp1
+* Start a ldmsd as an aggregator using agg_configuration (Note: make sure to use a different port if running on the same host as your sampler)
+ $ ldmsd -x sock:60412 -S /tmp/ldmsd_sock_agg -m 2GB -P 16 -v CRITICAL -l /tmp/ldmsd_log_agg -r /tmp/ldmsd_agg.pid -c ./agg_configuration
+* '''Note1:''' If aggregating from a substantial number of hosts you will want to specify how much memory should be allocated to this daemon using the "-m" flag and how many threads using the "-P" flag. Additionally you will want to increase the number of threads available to the transport and the queue depth using the ZAP_EVENT_WORKERS and ZAP_EVENT_QDEPTH environment variables. These can be added to the ldms_env script above like:
+ export ZAP_EVENT_WORKERS=16 (sets the number of ZAP (transport) worker threads to 16)
+ export ZAP_EVENT_QDEPTH=65536 (sets the queue depth buffer to 65536 entries)
+** '''Note2:''' You may also need to increase the number of file descriptors that can be concurrently open depending on the number of hosts being aggregated from. This can be added to the ldms_env script like:
+ ulimit -n 100000 (sets the number to 100 thousand)
+* Check to make sure the daemon is running and contains the expected sets as above for the sampler daemon
 
