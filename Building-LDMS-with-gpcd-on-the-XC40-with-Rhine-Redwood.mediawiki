@@ -238,4 +238,19 @@
 ** '''Note2:''' You may also need to increase the number of file descriptors that can be concurrently open depending on the number of hosts being aggregated from. This can be added to the ldms_env script like:
  ulimit -n 100000 (sets the number to 100 thousand)
 * Check to make sure the daemon is running and contains the expected sets as above for the sampler daemon
-
+* Add storage configuration by editing your agg_configuration file to look like this:
+ prdcr_add name=grp1.nid00012.60411 host=nid00012 port=60411 xprt=sock type=active interval=30000000
+ prdcr_start name=grp1.nid00012.60411
+ updtr_add name=grp1 interval=1000000 offset=100000
+ updtr_prdcr_add name=grp1 regex=grp1..*
+ updtr_start name=grp1
+ load name=store_csv
+ config name=store_csv path=/tmp/LDMS_CSV action=init altheader=1 buffer=0
+ strgp_add name=meminfo-csv_store plugin=store_csv container=csv schema=meminfo
+ strgp_start name=meminfo-csv_store
+* kill aggregator ldmsd (if currently running)
+ kill <pid of aggregator ldmsd>
+* Re-run using updated configuration file
+ $ ldmsd -x sock:60412 -S /tmp/ldmsd_sock_agg -m 2GB -P 16 -v CRITICAL -l /tmp/ldmsd_log_agg -r /tmp/ldmsd_agg.pid -c ./agg_configuration
+* You should now see the directory /tmp/LDMS-CSV/csv with files "meminfo" and "meminfo.HEADER" in it
+* For more aggregator and store configuration options please refer to the man pages "<build dir>/share/man/man8/ldmsd.8" and "<build dir>/share/man/man7/Plugin_store_csv.7" respectively.
