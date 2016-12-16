@@ -12,6 +12,7 @@
 * The release branch to be compiled is OVIS-3.3.0, not master.
 * You may need to set an https_proxy environment variable before the git clone will work if you are behind a firewall.
 === Building LDMS ===
+* Get the sources and generate the build system like so:
  cd ~/Source/ovis
  git checkout OVIS-3.3.0
  git submodule init gpcd-support
@@ -20,7 +21,7 @@
  git submodule update sos
  ./autogen.sh
 
-* Create config file with the following: -- named in this example configure.sh
+* Create build script with the following: -- named in this example configure.sh
 
  #!/bin/bash
  #
@@ -36,6 +37,7 @@
  BUILD_PATH=$HOME/Build
  PREFIX=$BUILD_PATH/OVIS-3.3
  cd $HOME/Source/ovis/build
+mkdir -p $PREFIX
  #
  # add --enable-FEATURE here
  ENABLE="--enable-ugni  \
@@ -69,7 +71,7 @@
 
 * make configure.sh executable
  chmod +x configure.sh
-* Create a build subdirectory
+* Create a build directory
  mkdir build
 * cd to build directory and run the build in a script shell to capture the output in install.log like so:
  cd build

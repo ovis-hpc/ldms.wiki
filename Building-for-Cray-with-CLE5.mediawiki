@@ -1,19 +1,41 @@
+These instructions are currently being updated and tested (12/12/16); please check back later today and use them only after this message disappears.
 == Modify your build environment to use the gnu compiler ==
  module unload PrgEnv-XXX (if XXX is not gnu)
  module load PrgEnv-gnu
+== Checking your environment for RPM prerequisites ==
+ rpm -q openssl-devel gcc  libevent python-base python-devel gettext-tools libevent-devel
+* Additional packages are needed if you want to enable extra features (not covered in this example)
+ rpm -q libyaml-0-2 libyaml-devel swig
+If you do not have access to query the rpm database on your platform, you can check for the presence of some required files:
+
+/usr/include/event2/thread.h
+/usr/lib64/libevent.so
+/usr/share/gettext/config.rpath
+/usr/include/openssl/md5.h
+/usr/include/python2.7/Python.h
+
+and some files required for the extra features:
+/usr/include/yaml.h
+/usr/lib64/libyaml.so
+/usr/share/swig/2.0.12/python/cstring.i
+
 == Building LDMS and support libraries and headers ==
-* Download ovis and gpcd from github.com/ovis-hpc
-* Download libevent-2.0.x-stable from libevent.org
-* In this example source files are assumed to be in ~/Source and builds in ~/Build
+* Clone ovis from https://github.com/ovis-hpc/ovis (NOTE: Do not download the zip file)
+ mkdir ~/Source && cd ~/Source && git clone https://github.com/ovis-hpc/ovis.git ovis
+* In this example the ovis clone is assumed to be named ~/Source/ovis and builds in ~/Build.
+* The release branch to be compiled is OVIS-3.3.0, not master.
+* You may need to set an https_proxy environment variable before the git clone will work if you are behind a firewall.
+* Download libevent-2.0.22-stable from libevent.org. You may also use 2.0.21 if necessary.  You may need to download to another host and then transfer the archive file to the CLE5 environment; wget and curl clients in CLE5 are not current with more recent web server SSL standards.
+* In this example source files are assumed to be in ~/Source and installations in ~/Build
+
 === Building libevent-2.0 ===
-* <nowiki> cp <path>/libevent-2.0.x-stable.tar.gz ~/Source </nowiki>
-* cd ~/Source
-* untar libevent-2.0.x-stable.tar.gz
-* cd libevent-2.0.x-stable
-* Run autogen.sh
+ <path>/libevent-2.0.22-stable.tar.gz ~/Source </nowiki>
+ cd ~/Source
+ tar xzf libevent-2.0.22-stable.tar.gz
+ cd libevent-2.0.22-stable
  ./autogen.sh
-* Create config file with the following: -- in this example configure.sh
- ../configure --prefix=<absolute path>/Build/libevent-2.0_build
+* Create a configure.sh script with the following content: 
+ ../configure --prefix=$HOME/Build/libevent-2.0_build && make && make install
 * make configure.sh executable
  chmod +x configure.sh
 * Create a build directory
@@ -21,16 +43,20 @@
 * cd to build directory and run configure.sh
  cd build
  ../configure.sh
-* Build and install libevent-2.0 libs and includes
- make && make install
+The result should leave libevent2.so in $HOME/Build/libevent-2.0_build/lib
+
 === Building LDMS ===
-* <nowiki> cp <path>/ovis-master.zip ~/Source </nowiki>
-* cd ~/Source
-* unzip ovis-master.zip
-* cd ovis-master
-* Run autogen.sh
+* Get the sources and generate the build system like so:
+ cd ~/Source/ovis
+ git checkout OVIS-3.3.0
+ git submodule init gpcd-support
+ git submodule update gpcd-support
+ git submodule init sos
+ git submodule update sos
  ./autogen.sh
-* Create config file with the following: -- in this example configure.sh
+
+* Create build script with the following: -- named in this example configure.sh
+
  #!/bin/bash
  #
  # SYNOPSIS: Remove existing build directories, do the automake routine, rebuild,
@@ -42,8 +68,10 @@
  #     for D in */build-$HOSTNAME; do pushd $D; make uninstall; popd; done;
  #
  #
- BUILD_PATH=<absolute path to builds>
+ BUILD_PATH=$HOME/Build
  PREFIX=$BUILD_PATH/OVIS-3.3
+ cd $HOME/Source/ovis/build
+mkdir -p $PREFIX
  #
  # add --enable-FEATURE here
  ENABLE="--enable-ugni  \
@@ -67,11 +95,9 @@
  LIBEVENT_PREFIX=$BUILD_PATH/libevent-2.0_build
  #
  #
- WITH="--with-rca=/opt/cray/rca/default --with-krca=/opt/cray/krca/default --with-cray-hss-devel=/opt/cray-hss-devel/default --with-aries-libgpcd=$BUILD_PATH/gpcd_build/lib/,$BUILD_PATH/gpcd_build/include/"
+ WITH_CRAY="--with-rca=/opt/cray/rca/default --with-krca=/opt/cray/krca/default --with-cray-hss-devel=/opt/cray-hss-devel/default --enable-gpcdlocal"
  #
- if [ -n "$LIBEVENT_PREFIX" ]; then
-     WITH="$WITH --with-libevent=$LIBEVENT_PREFIX"
- fi
+ WITH="$WITH_CRAY --with-libevent=$LIBEVENT_PREFIX"
  #
  # 
  CFLAGS='-g -O3 -Wl,-z,defs'
@@ -80,30 +106,38 @@
  set -e
  set -x
  #
- ../configure --prefix=$PREFIX $ENABLE $DISABLE $WITH CFLAGS="$CFLAGS" LDFLAGS=$LDFLAGS CPPFLAGS=$CPPFLAGS
+ $HOME/Source/ovis/configure --prefix=$PREFIX --with-pkglibdir=ovis-lib $ENABLE $DISABLE $WITH_CRAY CFLAGS="$CFLAGS" LDFLAGS=$LDFLAGS CPPFLAGS=$CPPFLAGS
 
 * make configure.sh executable
  chmod +x configure.sh
 * Create a build directory
  mkdir build
-* cd to build directory and run configure.sh
+* cd to build directory and run the build in a script shell to capture the output in install.log like so:
  cd build
- ../configure.sh
-* Build and install ldms libs, executables, and includes
- make && make install
+ script -c '../configure.sh && make && make install && echo success' install.log
+* Review the output in install.log if the final output on the screen does not end with 'success'
 
 === Running LDMS ===
-* README files and sample scripts for the XC40 running Rhine Redwood reside in the '''ovis-master/util/sample_init_scripts/XC40_RR''' directory.
+* A simple test can be run immediately (it does not use Cray-specific plugins):
+ ~/Build/OVIS-3.3/bin/ldms_local_usertest.sh
+This exercises the generic socket transport, sampler, aggregator, and store plugins.  The screen output should end with a message like:
+ logs and data stored under /tmp/username/ldmstest/142819
+ done
+
+==== Simple Cray Configuration and Testing ====
+* README files and sample scripts for the XC40 running Rhine Redwood reside in the '''~/Source/ovis/util/sample_init_scripts/XC40_RR''' directory.
 ** '''Note1:''' The scripts must be modified, as described in the README file, to fit a particular deployment configuration.
 * '''Note2:''' The "export LD_LIBRARY_PATH=" line in the ldmsd.conf file '''has an error'''. It should look the same as the one in the ldms_env file. In this case:
  export LD_LIBRARY_PATH=$TOP/OVIS-3.3/lib/:$TOP/OVIS-3.3/lib/ovis-ldms:$TOP/OVIS-3.3/lib/ovis-lib:$TOP/libevent-2.0_build/lib:$LD_LIBRARY_PATH
-==== Simple Configuration and Testing ====
+* '''Note3:''' The "export LDMSD_PLUGIN_PATH=" line in the ldmsd.conf and ldms_env file '''has an error'''. It should look the same in both. In this case:
+ export LDMSD_PLUGIN_LIBPATH=$TOP/OVIS-3.3/lib/ovis-lib/
+
 * Write a script to set up environment (in this example the script will be named ldms_env). '''Note:''' If you want to use the ugni transport for RDMA data transfers you will need to configure a protection domain and obtain the corresponding cookie value for assignment to the ZAP_UGNI_COOKIE environment variable.
  #!/bin/bash
  #
- TOP=<absolute path to OVIS build>
+ TOP=$HOME/Build
  export LD_LIBRARY_PATH=$TOP/OVIS-3.3/lib/:$TOP/OVIS-3.3/lib/ovis-ldms:$TOP/OVIS-3.3/lib/ovis-lib:$TOP/libevent-2.0_build/lib:$LD_LIBRARY_PATH
- export LDMSD_PLUGIN_LIBPATH=$TOP/OVIS-3.3/lib/ovis-ldms/
+ export LDMSD_PLUGIN_LIBPATH=$TOP/OVIS-3.3/lib/ovis-lib/
  export ZAP_LIBPATH=$TOP/OVIS-3.3/lib/ovis-lib/
  export PATH=$TOP/OVIS-3.3/sbin:$PATH
  #
@@ -228,4 +262,6 @@
 * Re-run using updated configuration file
  $ ldmsd -x sock:60412 -S /tmp/ldmsd_sock_agg -m 2GB -P 16 -v CRITICAL -l /tmp/ldmsd_log_agg -r /tmp/ldmsd_agg.pid -c ./agg_configuration
 * You should now see the directory /tmp/LDMS-CSV/csv with files "meminfo" and "meminfo.HEADER" in it
-* For more aggregator and store configuration options please refer to the man pages "<build dir>/share/man/man8/ldmsd.8" and "<build dir>/share/man/man7/Plugin_store_csv.7" respectively.
+* For more aggregator and store configuration options please refer to the man pages in:
+ <build dir>/share/man/man8/ldmsd.8
+ <build dir>/share/man/man7/Plugin_store_csv.7
