@@ -1,10 +1,26 @@
 == Modify your build environment to use the gnu compiler ==
- module unload PrgEnv-XXX (if XXX is not gnu)
+ module unload PrgEnv-pgi
+ module unload PrgEnv-cray
+ module unload PrgEnv-intel
+ # module unload PrgEnv-XXX (if other XXX is not gnu)
  module load PrgEnv-gnu
 == Checking your environment for RPM prerequisites ==
  rpm -q openssl-devel gcc  libevent python-base python-devel gettext-tools libevent-devel
 * Additional packages are needed if you want to enable extra features (not covered in this example)
  rpm -q libyaml-0-2 libyaml-devel swig
+If you do not have access to query the rpm database on your platform, you can check for the presence of some required files:
+
+ /usr/include/event2/thread.h
+ /usr/lib64/libevent.so
+ /usr/share/gettext/config.rpath
+ /usr/include/openssl/md5.h
+ /usr/include/python2.7/Python.h
+
+and some files required for the extra features:
+ /usr/include/yaml.h
+ /usr/lib64/libyaml.so
+ /usr/share/swig/2.0.12/python/cstring.i
+
 == Building LDMS and support libraries and headers ==
 * Clone ovis from https://github.com/ovis-hpc/ovis (NOTE: Do not download the zip file)
  mkdir ~/Source && cd ~/Source && git clone https://github.com/ovis-hpc/ovis.git ovis
@@ -37,7 +53,7 @@
  BUILD_PATH=$HOME/Build
  PREFIX=$BUILD_PATH/OVIS-3.3
  cd $HOME/Source/ovis/build
-mkdir -p $PREFIX
+ mkdir -p $PREFIX
  #
  # add --enable-FEATURE here
  ENABLE="--enable-ugni  \
@@ -75,7 +91,7 @@ mkdir -p $PREFIX
  mkdir build
 * cd to build directory and run the build in a script shell to capture the output in install.log like so:
  cd build
- script -c '../configure.sh && make && make install && echo success' install.log
+ script -c '../configure.sh && make -j 16 && make install && echo success' install.log
 * Review the output in install.log if the final output on the screen does not end with 'success'
 
 === Running LDMS ===
