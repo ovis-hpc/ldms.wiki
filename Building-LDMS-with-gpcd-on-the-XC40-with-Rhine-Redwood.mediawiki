@@ -73,8 +73,8 @@
  mkdir build
 * cd to build directory and run the build in a script shell to capture the output in install.log like so:
  cd build
- script -c '../configure.sh && make && make install && echo success' compile.log
-* Review the output in compile.log if the final output on the screen does not end with 'success'
+ script -c '../configure.sh && make && make install && echo success' install.log
+* Review the output in install.log if the final output on the screen does not end with 'success'
 
 === Running LDMS ===
 * A simple test can be run immediately (it does not use Cray-specific plugins):
