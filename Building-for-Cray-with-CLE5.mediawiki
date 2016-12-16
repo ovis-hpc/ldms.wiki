@@ -1,3 +1,5 @@
+These instructions are being corrected currently (12/16/16); please check back later today and use them only after this message disappears. 
+
 == Modify your build environment to use the gnu compiler ==
  module unload PrgEnv-XXX (if XXX is not gnu)
  module load PrgEnv-gnu
