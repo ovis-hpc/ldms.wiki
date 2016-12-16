@@ -219,6 +219,6 @@ This exercises the generic socket transport, sampler, aggregator, and store plug
 * Re-run using updated configuration file
  $ ldmsd -x sock:60412 -S /tmp/ldmsd_sock_agg -m 2GB -P 16 -v CRITICAL -l /tmp/ldmsd_log_agg -r /tmp/ldmsd_agg.pid -c ./agg_configuration
 * You should now see the directory /tmp/LDMS-CSV/csv with files "meminfo" and "meminfo.HEADER" in it
-* For more aggregator and store configuration options please refer to the man pages:
+* For more aggregator and store configuration options please refer to the man pages in:
  <build dir>/share/man/man8/ldmsd.8
  <build dir>/share/man/man7/Plugin_store_csv.7
