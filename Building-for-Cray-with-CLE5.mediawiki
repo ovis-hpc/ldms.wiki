@@ -5,28 +5,6 @@
 * Download ovis and gpcd from github.com/ovis-hpc
 * Download libevent-2.0.x-stable from libevent.org
 * In this example source files are assumed to be in ~/Source and builds in ~/Build
-=== Building gpcd libraries and header files ===
-* <nowiki> cp <path>/gpcd-master.zip ~/Source </nowiki>
-* cd ~/Source
-* unzip gpcd-master.zip
-* cd gpcd-master
-* Run autogen.sh
- ./autogen.sh
-* Create config file with the following: -- in this example configure.sh
- ../configure --prefix=<absolute path>/Build/gpcd_build
-* make configure.sh executable
- chmod +x configure.sh
-* Create a build directory
- mkdir build
-* cd to build directory and run configure.sh
- cd build
- ../configure.sh
-* Build and install gpcd libs and includes
- make && make install
-* Create link from libgpcdlocal.a to libgpcd.a in the build dir
- cd ~Build/gpcd_build/lib
- ln -s libgpcd.a libgpcdlocal.a
-
 === Building libevent-2.0 ===
 * <nowiki> cp <path>/libevent-2.0.x-stable.tar.gz ~/Source </nowiki>
 * cd ~/Source
