@@ -82,13 +82,15 @@
 This exercises the generic socket transport, sampler, aggregator, and store plugins.  The screen output should end with a message like:
  logs and data stored under /tmp/username/ldmstest/142819
  done
+
+==== Simple Cray Configuration and Testing ====
 * README files and sample scripts for the XC40 running Rhine Redwood reside in the '''~/Source/ovis/util/sample_init_scripts/XC40_RR''' directory.
 ** '''Note1:''' The scripts must be modified, as described in the README file, to fit a particular deployment configuration.
 * '''Note2:''' The "export LD_LIBRARY_PATH=" line in the ldmsd.conf file '''has an error'''. It should look the same as the one in the ldms_env file. In this case:
  export LD_LIBRARY_PATH=$TOP/OVIS-3.3/lib/:$TOP/OVIS-3.3/lib/ovis-ldms:$TOP/OVIS-3.3/lib/ovis-lib:$LD_LIBRARY_PATH
 * '''Note3:''' The "export LDMSD_PLUGIN_PATH=" line in the ldmsd.conf and ldms_env file '''has an error'''. It should look the same in both. In this case:
  export LDMSD_PLUGIN_LIBPATH=$TOP/OVIS-3.3/lib/ovis-lib/
-==== Simple Cray Configuration and Testing ====
+
 * Write a script to set up environment (in this example the script will be named ldms_env). '''Note:''' If you want to use the ugni transport for RDMA data transfers you will need to configure a protection domain and obtain the corresponding cookie value for assignment to the ZAP_UGNI_COOKIE environment variable.
  #!/bin/bash
  #
