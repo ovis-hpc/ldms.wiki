@@ -44,7 +44,7 @@ and some files required for the extra features:
 * cd to build directory and run configure.sh
  cd build
  ../configure.sh
-The result should leave libevent2.so in $HOME/Build/libevent-2.0_build/lib
+The result should leave libevent.so in $HOME/Build/libevent-2.0_build/lib
 
 === Building LDMS ===
 * Get the sources and generate the build system like so:
