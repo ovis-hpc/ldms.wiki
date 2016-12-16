@@ -2,57 +2,20 @@
  module unload PrgEnv-XXX (if XXX is not gnu)
  module load PrgEnv-gnu
 == Building LDMS and support libraries and headers ==
-* Download ovis and gpcd from github.com/ovis-hpc
-* Download libevent-2.0.x-stable from libevent.org
-* In this example source files are assumed to be in ~/Source and builds in ~/Build
-=== Building gpcd libraries and header files ===
-* <nowiki> cp <path>/gpcd-master.zip ~/Source </nowiki>
-* cd ~/Source
-* unzip gpcd-master.zip
-* cd gpcd-master
-* Run autogen.sh
- ./autogen.sh
-* Create config file with the following: -- in this example configure.sh
- ../configure --prefix=<absolute path>/Build/gpcd_build
-* make configure.sh executable
- chmod +x configure.sh
-* Create a build directory
- mkdir build
-* cd to build directory and run configure.sh
- cd build
- ../configure.sh
-* Build and install gpcd libs and includes
- make && make install
-* Create link from libgpcdlocal.a to libgpcd.a in the build dir
- cd ~Build/gpcd_build/lib
- ln -s libgpcd.a libgpcdlocal.a
-
-=== Building libevent-2.0 ===
-* <nowiki> cp <path>/libevent-2.0.x-stable.tar.gz ~/Source </nowiki>
-* cd ~/Source
-* untar libevent-2.0.x-stable.tar.gz
-* cd libevent-2.0.x-stable
-* Run autogen.sh
- ./autogen.sh
-* Create config file with the following: -- in this example configure.sh
- ../configure --prefix=<absolute path>/Build/libevent-2.0_build
-* make configure.sh executable
- chmod +x configure.sh
-* Create a build directory
- mkdir build
-* cd to build directory and run configure.sh
- cd build
- ../configure.sh
-* Build and install libevent-2.0 libs and includes
- make && make install
+* Clone ovis from https://github.com/ovis-hpc/ovis (NOTE: Do not download the zip file)
+ e.g. cd ~/Source && git clone https://github.com/ovis-hpc/ovis.git ovis
+* In this example the ovis clone is assumed to be named ~/Source/ovis and builds in ~/Build.
+* The release branch to be compiled is OVIS-3.3, not master.
 === Building LDMS ===
-* <nowiki> cp <path>/ovis-master.zip ~/Source </nowiki>
-* cd ~/Source
-* unzip ovis-master.zip
-* cd ovis-master
+* cd ~/Source/ovis
+* git checkout OVIS-3.3
+* git submodule init gpcd-support
+* git submodule update gpcd-support
+* git submodule init sos
+* git submodule sos update
 * Run autogen.sh
  ./autogen.sh
-* Create config file with the following: -- in this example configure.sh
+* Create config file with the following: -- named in this example configure.sh
  #!/bin/bash
  #
  # SYNOPSIS: Remove existing build directories, do the automake routine, rebuild,
@@ -64,7 +27,7 @@
  #     for D in */build-$HOSTNAME; do pushd $D; make uninstall; popd; done;
  #
  #
- BUILD_PATH=<absolute path to builds>
+ BUILD_PATH=$HOME/Build
  PREFIX=$BUILD_PATH/OVIS-3.3
  #
  # add --enable-FEATURE here
@@ -84,16 +47,9 @@
          --disable-baler \
          --disable-sos \
          --disable-mmap "
- #
- # libevent2 prefix
- LIBEVENT_PREFIX=$BUILD_PATH/libevent-2.0_build
- #
+ # ( --enable-sos is also supported for sos_store support)
  #
  WITH="--with-rca=/opt/cray/rca/default --with-krca=/opt/cray/krca/default --with-cray-hss-devel=/opt/cray-hss-devel/default --with-aries-libgpcd=$BUILD_PATH/gpcd_build/lib/,$BUILD_PATH/gpcd_build/include/"
- #
- if [ -n "$LIBEVENT_PREFIX" ]; then
-     WITH="$WITH --with-libevent=$LIBEVENT_PREFIX"
- fi
  #
  # 
  CFLAGS='-g -O3 -Wl,-z,defs'
@@ -102,11 +58,11 @@
  set -e
  set -x
  #
- ../configure --prefix=$PREFIX $ENABLE $DISABLE $WITH CFLAGS="$CFLAGS" LDFLAGS=$LDFLAGS CPPFLAGS=$CPPFLAGS
+ $HOME/Source/ovis/configure --prefix=$PREFIX $ENABLE $DISABLE $WITH CFLAGS="$CFLAGS" LDFLAGS=$LDFLAGS CPPFLAGS=$CPPFLAGS
 
 * make configure.sh executable
  chmod +x configure.sh
-* Create a build directory
+* Create a build subdirectory
  mkdir build
 * cd to build directory and run configure.sh
  cd build
@@ -115,15 +71,15 @@
  make && make install
 
 === Running LDMS ===
-* README files and sample scripts for the XC40 running Rhine Redwood reside in the '''ovis-master/util/sample_init_scripts/XC40_RR''' directory.
+* README files and sample scripts for the XC40 running Rhine Redwood reside in the '''~/Source/ovis/util/sample_init_scripts/XC40_RR''' directory.
 ** '''Note1:''' The scripts must be modified, as described in the README file, to fit a particular deployment configuration.
 * '''Note2:''' The "export LD_LIBRARY_PATH=" line in the ldmsd.conf file '''has an error'''. It should look the same as the one in the ldms_env file. In this case:
- export LD_LIBRARY_PATH=$TOP/OVIS-3.3/lib/:$TOP/OVIS-3.3/lib/ovis-ldms:$TOP/OVIS-3.3/lib/ovis-lib:$TOP/libevent-2.0_build/lib:$LD_LIBRARY_PATH
+ export LD_LIBRARY_PATH=$TOP/OVIS-3.3/lib/:$TOP/OVIS-3.3/lib/ovis-ldms:$TOP/OVIS-3.3/lib/ovis-lib:$LD_LIBRARY_PATH
 ==== Simple Configuration and Testing ====
 * Write a script to set up environment (in this example the script will be named ldms_env). '''Note:''' If you want to use the ugni transport for RDMA data transfers you will need to configure a protection domain and obtain the corresponding cookie value for assignment to the ZAP_UGNI_COOKIE environment variable.
  #!/bin/bash
  #
- TOP=<absolute path to OVIS build>
+ TOP=$HOME/Build
  export LD_LIBRARY_PATH=$TOP/OVIS-3.3/lib/:$TOP/OVIS-3.3/lib/ovis-ldms:$TOP/OVIS-3.3/lib/ovis-lib:$TOP/libevent-2.0_build/lib:$LD_LIBRARY_PATH
  export LDMSD_PLUGIN_LIBPATH=$TOP/OVIS-3.3/lib/ovis-ldms/
  export ZAP_LIBPATH=$TOP/OVIS-3.3/lib/ovis-lib/
