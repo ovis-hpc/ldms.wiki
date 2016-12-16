@@ -10,8 +10,6 @@
  rpm -q libyaml-0-2 libyaml-devel swig
 If you do not have access to query the rpm database on your platform, you can check for the presence of some required files:
 
- /usr/include/event2/thread.h
- /usr/lib64/libevent.so
  /usr/share/gettext/config.rpath
  /usr/include/openssl/md5.h
  /usr/include/python2.6/Python.h
