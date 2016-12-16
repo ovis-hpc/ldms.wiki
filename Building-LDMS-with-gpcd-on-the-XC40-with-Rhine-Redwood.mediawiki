@@ -17,7 +17,7 @@
  git submodule init gpcd-support
  git submodule update gpcd-support
  git submodule init sos
- git submodule sos update
+ git submodule update sos
  ./autogen.sh
 
 * Create config file with the following: -- named in this example configure.sh
