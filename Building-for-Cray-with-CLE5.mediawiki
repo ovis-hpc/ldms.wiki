@@ -49,7 +49,7 @@ The result should leave libevent.so in $HOME/Build/libevent-2.0_build/lib
 === Building LDMS ===
 * Get the sources and generate the build system like so:
  cd ~/Source/ovis
- git checkout OVIS-3.3.0
+ git checkout OVIS-3.X.Y
  git submodule init gpcd-support
  git submodule update gpcd-support
  git submodule init sos
@@ -70,7 +70,7 @@ The result should leave libevent.so in $HOME/Build/libevent-2.0_build/lib
  #
  #
  BUILD_PATH=$HOME/Build
- PREFIX=$BUILD_PATH/OVIS-3.3
+ PREFIX=$BUILD_PATH/OVIS-3.X
  cd $HOME/Source/ovis/build
  mkdir -p $PREFIX
  #
