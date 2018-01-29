@@ -9,4 +9,4 @@
  * FAQ
  * [[Protection Domain Tags|Protection-Domain-Tags-(Cray-Specific)]]
 ##  Related Links
- * [Publications and Presentations](https://ovis.ca.sandia.gov/mediawiki/index.php/Publications_and_presentations) - Includes Tutorial Materials
+ * [Publications and Presentations](https://ovis.ca.sandia.gov/index.php/Publications_and_presentations) - Includes Tutorial Materials
