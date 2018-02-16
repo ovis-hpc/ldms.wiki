@@ -2,6 +2,7 @@
 * [[Home|Home]]
 * [[News|News]]
 ## Documentation
+ * [[Quick Start]]
  * [[Building for Cray with CLE6|Building-LDMS-with-gpcd-on-the-XC40-with-Rhine-Redwood]]
  * [[Building for Cray with CLE5]]
  * [[Building for Generic Linux |https://github.com/ovis-hpc/ovis/wiki/Building-LDMS-For-Generic-Linux-Distributions]]
