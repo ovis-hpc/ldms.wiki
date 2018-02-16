@@ -27,7 +27,7 @@
 * Download libevent-2.0.x-stable from libevent.org, if it is not already installed on your system.
 * In this example source files are assumed to be in ~/Source and builds in ~/Build
 === Building libevent-2.0 ===
-<i>If it libevent-2.0 is already installed on your system, you may skip this step. </i>
+<i>If libevent-2.0 is already installed on your system, you may skip this step. </i>
 * <nowiki> cp <path>/libevent-2.0.x-stable.tar.gz ~/Source </nowiki>
 * cd ~/Source
 * untar libevent-2.0.x-stable.tar.gz
