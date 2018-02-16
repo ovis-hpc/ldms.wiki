@@ -12,7 +12,7 @@
 ## Build quick reference
 The current distribution includes only the LDMS monitoring, transport, and storage components.
 * LDMS is downloadable [here](https://github.com/ovis-hpc/ovis), at github.
-* Information on building, configuration, and deployment can be found [here](https://github.com/ovis-hpc/ovis/wiki/Building-LDMS-with-gpcd-on-the-XC40-with-Rhine-Redwood)
+* Information on building, configuration, and deployment can be found in the Documentation in the sidebar menu.
 * The LDMS distribution comes with a complete set of man pages for each of the commands and plugins, as well as a Quick Start guide.
 
 ## More Info 
