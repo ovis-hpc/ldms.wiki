@@ -24,7 +24,7 @@
 
 == Building LDMS and support libraries and headers ==
 * Download ovis and gpcd from github.com/ovis-hpc
-* Download libevent-2.0.x-stable from libevent.org
+* Download libevent-2.0.x-stable from libevent.org, if it is not already installed on your system.
 * In this example source files are assumed to be in ~/Source and builds in ~/Build
 === Building libevent-2.0 ===
 * <nowiki> cp <path>/libevent-2.0.x-stable.tar.gz ~/Source </nowiki>
