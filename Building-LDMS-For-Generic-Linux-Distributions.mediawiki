@@ -35,6 +35,10 @@
   cd libevent-2.0.x-stable
 * Run autogen.sh
  ./autogen.sh
+* Configure and Build
+ mkdir build
+ cd build
+ ../configure --prefix=/Build/OVIS-3.4 --snable
 * Create config file with the following: -- in this example configure.sh
  ../configure --prefix=<absolute path>/Build/libevent-2.0_build
 * make configure.sh executable
@@ -48,66 +52,20 @@
  make && make install
 === Building LDMS ===
 * Obtain the submodules for the source
- cd Source
+ cd <absolute_path>/Source
  cd ovis-master
  git submodule init
  git submodule update sos
 * Run autogen.sh
  ./autogen.sh
-* Create config file with the following: -- in this example configure.sh
- #!/bin/bash
- #
- # SYNOPSIS: Remove existing build directories, do the automake routine, rebuild,
- #           and install everything.
- #
- # REMARK: This script doesn't do uninstall. If you wish to uninstall (e.g. make
- # uninstall), please go into each build directories ( */build-$HOSTNAME ) and
- # call make uninstall there, or just simply do the following
- #     for D in */build-$HOSTNAME; do pushd $D; make uninstall; popd; done;
- #
- #
- BUILD_PATH=<absolute path to builds>
- PREFIX=$BUILD_PATH/OVIS-3.3
- #
- # add --enable-FEATURE here
- ENABLE="--enable-ldms-python \
-        --enable-tsampler"
- #
- # add --disable-FEATURE here
- DISABLE="--disable-rpath \
-         --disable-readline \
-         --disable-baler \
-         --disable-sos \
-         --disable-mmap "
- #
- # libevent2 prefix
- LIBEVENT_PREFIX=$BUILD_PATH/libevent-2.0_build
- #
- #
- WITH=""
- #
- if [ -n "$LIBEVENT_PREFIX" ]; then
-     WITH="$WITH --with-libevent=$LIBEVENT_PREFIX"
- fi
- #
- # 
- CFLAGS='-g -O3 -Wl,-z,defs'
- #
- # Exit immediately if a command failed
- set -e
- set -x
- #
- ../configure --prefix=$PREFIX $ENABLE $DISABLE $WITH CFLAGS="$CFLAGS" LDFLAGS=$LDFLAGS CPPFLAGS=$CPPFLAGS
-
-* make configure.sh executable
- chmod +x configure.sh
 * Create a build directory
  mkdir build
-* cd to build directory and run configure.sh
+* cd to build directory and configure
  cd build
- ../configure.sh
+ ../configure --prefix=<absolute_path>/Build/OVIS-3.4 --enable-sos --enable-baler --enable-swig --enable-python 
 * Build and install ldms libs, executables, and includes
  make && make install
+
 
 === Running LDMS ===
 * README files and sample scripts reside in the '''ovis-master/util/sample_init_scripts/XXX''' directory.
