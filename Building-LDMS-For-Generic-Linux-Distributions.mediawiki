@@ -23,7 +23,7 @@
 
 
 == Building LDMS and support libraries and headers ==
-* Download ovis and gpcd from github.com/ovis-hpc
+* Download ovis and gpcd from github.com/ovis-hpc. For example, click the download button to obtain the directory "ovis-master".
 * Download libevent-2.0.x-stable from libevent.org, if it is not already installed on your system.
 * In this example source files are assumed to be in ~/Source and builds in ~/Build
 === Building libevent-2.0 ===
@@ -46,9 +46,8 @@
 * Build and install libevent-2.0 libs and includes
  make && make install
 === Building LDMS ===
-* <nowiki> cp <path>/ovis-master.zip ~/Source </nowiki>
-* cd ~/Source
-* unzip ovis-master.zip
+* cd Source
+* obtain the source from github. For example, click the download button. You will obtain a directory called ovis-master
 * cd ovis-master
 * Run autogen.sh
  ./autogen.sh
