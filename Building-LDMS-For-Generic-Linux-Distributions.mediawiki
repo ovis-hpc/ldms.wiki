@@ -67,7 +67,7 @@
  make && make install
 
 
-=== Running LDMS ===
+== Running LDMS ==
 * README files and sample scripts reside in the '''ovis-master/util/sample_init_scripts/XXX''' directory.
 ** '''Note that the scripts must be modified, as described in the README file, to fit a particular deployment configuration.
 
