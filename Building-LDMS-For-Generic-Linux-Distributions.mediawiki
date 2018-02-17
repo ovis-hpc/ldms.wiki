@@ -70,3 +70,33 @@
 === Running LDMS ===
 * README files and sample scripts reside in the '''ovis-master/util/sample_init_scripts/XXX''' directory.
 ** '''Note that the scripts must be modified, as described in the README file, to fit a particular deployment configuration.
+
+QuickStart Example:
+
+* Set up environment
+ TOP=<absolute_path>/Build/OVIS-3.4
+ export LD_LIBRARY_PATH=$TOP/lib/:$TOP/lib:$LD_LIBRARY_PATH
+ export LDMSD_PLUGIN_LIBPATH=$TOP/lib/ovis-ldms/
+ export ZAP_LIBPATH=$TOP/lib/ovis-lib/
+ export PATH=$TOP/sbin:$TOP/bin:$PATH
+ export PYTHONPATH=$TOP/lib/python2.7/site-packages/
+* Use this if using shared secret authentication
+ export LDMS_AUTH_FILE=<absolulte_path>/ldmsauth.conf
+* Make a configuration file to load the meminfo sampler (called meminfo.conf) with the following contents:
+ load name=meminfo
+ config name=meminfo producer=${HOSTNAME} instance=${HOSTNAME}/meminfo component_id=${COMPONENT_ID} schema=meminfo job_set=${HOSTNAME}/jobinfo
+ start name=meminfo interval=${SAMPLE_INTERVAL} offset=${SAMPLE_OFFSET}
+* Set up environment variables for configuration file
+ export COMPONENT_ID=2
+ export SAMPLE_INTERVAL=1000000
+ export SAMPLE_OFFSET=50000
+* Run a daemon
+ ldmsd -x sock:10444 -c meminfo.conf -l /tmp/demo_ldmsd_log -v DEBUG
+* Run ldms_ls to see set, meta-data, and contents
+ ldms_ls -h localhost -x sock -p 10444
+ ldms_ls -h localhost -x sock -p 10444 -v
+ ldms_ls -h localhost -x sock -p 10444​ -l
+
+
+
+
