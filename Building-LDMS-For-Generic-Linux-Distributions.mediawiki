@@ -47,8 +47,9 @@
  make && make install
 === Building LDMS ===
 * cd Source
-* obtain the source from github. For example, click the download button. You will obtain a directory called ovis-master
 * cd ovis-master
+* git submodule init
+* git submodule update sos
 * Run autogen.sh
  ./autogen.sh
 * Create config file with the following: -- in this example configure.sh
