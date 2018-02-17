@@ -28,10 +28,11 @@
 * In this example source files are assumed to be in ~/Source and builds in ~/Build
 === Building libevent-2.0 ===
 <i>If libevent-2.0 is already installed on your system, you may skip this step. </i>
-* <nowiki> cp <path>/libevent-2.0.x-stable.tar.gz ~/Source </nowiki>
-* cd ~/Source
-* untar libevent-2.0.x-stable.tar.gz
-* cd libevent-2.0.x-stable
+* Unpack the libevent source:
+  cp <path>/libevent-2.0.x-stable.tar.gz ~/Source 
+  cd ~/Source
+  untar libevent-2.0.x-stable.tar.gz
+  cd libevent-2.0.x-stable
 * Run autogen.sh
  ./autogen.sh
 * Create config file with the following: -- in this example configure.sh
