@@ -7,11 +7,11 @@ LDMS has been shown to have no significant impact on applications at collection 
 * <b><i>Optimized data structures</i></b> - data and metadata in memory are laid out to enable efficient data access. Metadata is only transported upon change, with most aggregation consisting of only the data values, which are smaller in size.
 * <b><i>Efficient transport</i></b> - LDMS supports multiple transports including RDMA, IB, and socket. RDMA enables fetch with minimal CPU interruption. 
 
-=== Synchronized system-wide data collection ===
+=== Synchronized system snapshots ===
 LDMS enables coherent whole-system analysis by collecting data as synchronized <i>snapshots</i> across the system. Data on all components is collected at the same time relative to each component's clock.
 
 === Flexible transport topology with high fan-in ===
 LDMS can collect and transport data on large node-count systems, with only a few aggregation points required. Multiple transports can be combined -- for instance data can be aggregated from compute nodes via RDMA over the high speed network and then transported off system via socket. In addition, arbitrary aggregation topologies are supported (not just tree-based) which can enable redirection and use of data anywhere, including exposure on compute nodes.
 
-=== Modular, plugin architecture ===
+=== Adding collectors and directing data to your data stores is easy ===
 LDMS is easily extensible. Its plugin architecture makes the creation of additional samplers and stores simple and encapsulated. In addition, store plugins enable easy direction of LDMS output to different formats and consumers.
