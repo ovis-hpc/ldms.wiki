@@ -3,6 +3,7 @@
 * [[News|News]]
 ## Documentation 
 ### Basic
+* [[Getting Started|Getting-Started]]
 ### Reference Docs
  * [[Building for Generic Linux|Building-LDMS-For-Generic-Linux-Distributions]]
  * [[Building for Cray with CLE6|Building-LDMS-with-gpcd-on-the-XC40-with-Rhine-Redwood]]
