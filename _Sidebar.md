@@ -3,6 +3,7 @@
 * [[News|News]]
 ## Documentation 
 ### Basic
+* [[Feature Overview|Feature-Overview]]
 * [[Getting Started|Getting-Started]]
 ### Reference Docs
  * [[Building for Generic Linux|Building-LDMS-For-Generic-Linux-Distributions]]
