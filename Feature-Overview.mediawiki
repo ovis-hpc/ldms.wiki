@@ -1,3 +1,5 @@
+__NOTOC__
+
 LDMS provides an unprecedented ability to collect system data at resolutions necessary for detecting features and events of interest and to respond on meaningful timescales. Key features of LDMS are described here.
 
 == No significant application impact ==
