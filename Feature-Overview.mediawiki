@@ -5,6 +5,10 @@ LDMS provides an unprecedented ability to collect system data at resolutions nec
 === No significant application impact ===
 LDMS has been shown to have no significant impact on applications at collection rates (1Hz) necessary for resolving resource utilization features. This is enabled by:
 * <b><i>Optimized data structures</i></b> - data and metadata in memory are laid out to enable efficient data access. Metadata is only transported upon change, with most aggregation consisting of only the data values, which are smaller in size.
+
+<!-- still can't figure out caption and border -->
+[[/images/MetricSet.png |  width=400px | caption ]]<br>
+<font size=-2><i>LDMS Metric Set layout enables efficient data collection. Meta data is typically larger than data and is transported only when necessary.</i></font>
 * <b><i>Efficient transport</i></b> - LDMS supports multiple transports including RDMA, IB, and socket. RDMA enables fetch with minimal CPU interruption. 
 
 === Synchronized system snapshots ===
@@ -16,6 +20,3 @@ LDMS can collect and transport data on large node-count systems, with only a few
 === Adding collectors and directing data to your data stores is easy ===
 LDMS is easily extensible. Its plugin architecture makes the creation of additional samplers and stores simple and encapsulated. In addition, store plugins enable easy direction of LDMS output to different formats and consumers.
 <br><br>
-<!-- still can't figure out caption and border -->
-[[/images/MetricSet.png |  width=400px | caption ]]<br>
-<font size=-2><i>LDMS Metric Set layout enables efficient data collection. Meta data is typically larger than data and is transported only when necessary.</i></font>
