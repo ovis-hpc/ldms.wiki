@@ -14,6 +14,9 @@ LDMS has been shown to have no significant impact on applications at collection 
 === Synchronized system snapshots ===
 LDMS enables coherent whole-system analysis by collecting data as synchronized <i>snapshots</i> across the system. Data on all components is collected at the same time relative to each component's clock.
 
+=== Small, bounded on-node footprint ===
+LDMS stores data on-node in a user-specified memory region. This can be set to store only the most data sample in order to minimize the memory footprint.
+
 === Flexible transport topology with high fan-in ===
 LDMS can collect and transport data on large node-count systems, with only a few aggregation points required. Multiple transports can be combined -- for instance data can be aggregated from compute nodes via RDMA over the high speed network and then transported off system via socket. In addition, arbitrary aggregation topologies are supported (not just tree-based) which can enable redirection and use of data anywhere, including exposure on compute nodes.
 
