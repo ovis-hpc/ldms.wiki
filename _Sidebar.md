@@ -14,6 +14,5 @@
  * [[Protection Domain Tags|Protection-Domain-Tags-(Cray-Specific)]]
 #### Configuring
 #### Running
-#### Man Pages
 ## Related Links 
  * [Publications and Presentations](https://ovis.ca.sandia.gov/index.php/Publications_and_presentations) - Includes LDMS Tutorial Materials
