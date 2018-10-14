@@ -7,10 +7,12 @@
 * [[Getting Started|Getting-Started]]
 ### Reference Docs
 #### Building
+##### General
  * [[Building for Generic Linux|Building-LDMS-For-Generic-Linux-Distributions]]
+ * [[Building RPMS for various Linux]]
+##### Cray Specific
  * [[Building for Cray with CLE6|Building-LDMS-with-gpcd-on-the-XC40-with-Rhine-Redwood]]
  * [[Building for Cray with CLE5]]
- * [[Building RPMS for various Linux]]
  * [[Protection Domain Tags|Protection-Domain-Tags-(Cray-Specific)]]
 #### Configuring
 #### Running
