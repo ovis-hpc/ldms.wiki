@@ -17,7 +17,7 @@
 #### Configuring
 #### Running
 #### ManPages
- * [Man Pages] 
+ * [Man Pages] - External Link 
 ## Related Links 
  * [Publications and Presentations](https://ovis.ca.sandia.gov/index.php/Publications_and_presentations) - Includes LDMS Tutorial Materials
 
