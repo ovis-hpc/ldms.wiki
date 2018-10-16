@@ -17,6 +17,6 @@
 #### Configuring
 #### Running
 #### ManPages
- * [[Index | manpages/index]]
+ * [[Index | /manpages/index]]
 ## Related Links 
  * [Publications and Presentations](https://ovis.ca.sandia.gov/index.php/Publications_and_presentations) - Includes LDMS Tutorial Materials
