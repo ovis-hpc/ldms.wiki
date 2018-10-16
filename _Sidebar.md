@@ -17,8 +17,8 @@
 #### Configuring
 #### Running
 #### ManPages
- * [Man Pages] - External Link 
-## Related Links 
+ * [Man Pages] - (ovis-hpc/ldms_documentation github pages) 
+## Related Links
  * [Publications and Presentations](https://ovis.ca.sandia.gov/index.php/Publications_and_presentations) - Includes LDMS Tutorial Materials
 
 [Man Pages]: https://ovis-hpc.github.io/ldms_documentation
