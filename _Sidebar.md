@@ -21,4 +21,4 @@
 ## Related Links 
  * [Publications and Presentations](https://ovis.ca.sandia.gov/index.php/Publications_and_presentations) - Includes LDMS Tutorial Materials
 
-[ManIndex]: https://github.com/ovis-hpc/ovis/wiki/manpages
+[ManIndex]: https://github.com/ovis-hpc/ovis/wiki/manpages/index.html
