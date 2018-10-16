@@ -5,15 +5,17 @@
  PDomainID         Type    Uid   PTag     Cookie
  LDMS              system      0       84 0xa9380000
 
-'''To see current ptags (XC):'''
- > apstat -P
+'''To see current configured RDMA credentials (XC CLE6 or greater):'''
+ <!--> apstat -P
  PDomainID   Type   Uid     Cookie    Cookie2
  LDMS      system     0 0x86b80000          0
+-->
+ > module load rdma-credentials
+ > drccli list
+ Credential Sys_Id       Name          uid      gid  wlmid     Cookie1     Cookie2   State       Refs
+     1 	    29979        LDMS            0        0      0     0x759a0000        0    READY       1
 
-'''To create a userspace ptag (XE/XK/XC):'''
- apmgr pdomain -c <somenamehere>
-
-'''Example (XE/XK):'''
+'''To create a userspace ptag (XE/XK):'''
  > apmgr pdomain -c foo
  > apstat -P
  PDomainID         Type    Uid     PTag     Cookie
@@ -28,22 +30,29 @@
  # List of system protection domains used by all applications
         pDomainIDs      sys1,sys2
 
-'''Example (XC):'''
- > apmgr pdomain -c foo
- > apstat -P
- PDomainID   Type   Uid     Cookie    Cookie2
- LDMS      system     0 0x86b80000          0
- foo             user 20596 0x86bb0000 0x86bc0000
+'''To create userspace RDMA credentials (XC CLE6 or greater):'''
+ A system administrator will have to do the following, possibly on an internal login node, depending on your system setup.
+ > module load rdma-credentials
+ > drccli acquire -n LDMS 
+ > drccli list
+ Credential Sys_Id       Name          uid      gid  wlmid     Cookie1     Cookie2   State       Refs
+     1 	    29979        LDMS            0        0      0     0x759a0000        0    READY       1
 
-'''To remove a userspace ptag (XE/XK/XC):'''
+'''To remove a userspace ptag (XE/XK):'''
  apmgr pdomain -r <somenamehere>
+'''Note:''' The userid of the ptag being removed must match that of the user running the command or root
+
+'''To remove a userspace ptag (XC CLE6 or greater):'''
+ > module load rdma-credentials
+ > drccli release 1
+'''Note:''' argument of release is the Credential number from drccli list
 '''Note:''' The userid of the ptag being removed must match that of the user running the command or root
 
 '''Set the following environment variables for either user or system ptags (example shows user ptag values) (XE/XK):'''
  export LDMS_UGNI_PTAG 233
  export LDMS_UGNI_COOKIE 0xa1230000
 
-'''Set the following environment variables for either user or system ptags (example shows user ptag values) (XC):'''
+'''Set the following environment variables for either user or system ptags (example shows user ptag values) (XC CLE6 or greater):'''
  export LDMS_UGNI_PTAG 0
  export LDMS_UGNI_COOKIE 0x86bb0000
 
