@@ -1,0 +1,127 @@
+<!-- Creator     : groff version 1.19.2 -->
+<!-- CreationDate: Mon Oct 15 19:33:47 2018 -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+"http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta name="generator" content="groff -Thtml, see www.gnu.org">
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<meta name="Content-Style" content="text/css">
+<style type="text/css">
+       p     { margin-top: 0; margin-bottom: 0; }
+       pre   { margin-top: 0; margin-bottom: 0; }
+       table { margin-top: 0; margin-bottom: 0; }
+</style>
+<title>man</title>
+
+</head>
+<body>
+
+<h1 align=center>man</h1>
+
+<a href="#NAME">NAME</a><br>
+<a href="#DESCRIPTION">DESCRIPTION</a><br>
+<a href="#LIST OF LDMS_AUTH PLUGINS">LIST OF LDMS_AUTH PLUGINS</a><br>
+<a href="#SEE ALSO">SEE ALSO</a><br>
+
+<hr>
+
+
+<a name="NAME"></a>
+<h2>NAME</h2>
+
+
+
+<p style="margin-left:11%; margin-top: 1em">ldms_authentication
+&minus; Authentication in LDMS transports</p>
+
+<a name="DESCRIPTION"></a>
+<h2>DESCRIPTION</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">LDMS
+applications use authentication plugins in LDMS transports
+to authenticate the peers. In other words, not only
+<b>ldmsd</b> authenticates the client connections, the
+clients (<b>ldms_ls</b>, <b>ldmsctl</b>,
+<b>ldmsd_controller</b>, and other <b>ldmsd</b>)
+authenticate the <b>ldmsd</b> too.</p>
+
+<p style="margin-left:11%; margin-top: 1em"><b>ldmsd</b>,
+<b>ldms_ls</b>, <b>ldmsd_controller</b>, and <b>ldmsctl</b>
+use the following options for authentication purpose:
+<b><br>
+&minus;a</b> <i>AUTH_PLUGIN</i></p>
+
+<p style="margin-left:22%;">Specifying the name of the
+authentication plugin. The default is &quot;none&quot; (no
+authentication).</p>
+
+<p style="margin-left:11%;"><b>&minus;A</b>
+<i>NAME</i><b>=</b><i>VALUE</i></p>
+
+<p style="margin-left:22%;">Specifying options to the
+authentication plugin. This option can be given multiple
+times.</p>
+
+<p style="margin-left:11%; margin-top: 1em">Please consult
+the manual of the plugin for more details.</p>
+
+<a name="LIST OF LDMS_AUTH PLUGINS"></a>
+<h2>LIST OF LDMS_AUTH PLUGINS</h2>
+
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="7%">
+
+
+<p style="margin-top: 1em" valign="top"><b>ovis</b></p></td>
+<td width="4%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">The shared secret
+authentication using ovis_lib (see
+<b>ldms_auth_ovis</b>(7)).</p> </td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="7%">
+
+
+<p><b>naive</b></p></td>
+<td width="4%"></td>
+<td width="78%">
+
+
+<p>The naive authentication for testing. (see
+<b>ldms_auth_naive</b>(7)).</p> </td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="7%">
+
+
+<p><b>munge</b></p></td>
+<td width="4%"></td>
+<td width="78%">
+
+
+<p>User credential authentication using Munge (will be
+available soon).</p></td>
+</table>
+
+<a name="SEE ALSO"></a>
+<h2>SEE ALSO</h2>
+
+
+
+<p style="margin-left:11%; margin-top: 1em"><b>ldms_auth_ovis</b>(7),
+<b>ldms_auth_naive</b>(7), <b>ldmsctl</b>(8),
+<b>ldmsd</b>(8), <b>ldms_ls</b>(8),
+<b>ldmsd_controller</b>(8), <b>ldms_quickstart</b>(7),
+<b>ldms_build_install</b>(7)</p>
+<hr>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!-- Creator     : groff version 1.19.2 -->
+<!-- CreationDate: Mon Oct 15 19:33:45 2018 -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+"http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta name="generator" content="groff -Thtml, see www.gnu.org">
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<meta name="Content-Style" content="text/css">
+<style type="text/css">
+       p     { margin-top: 0; margin-bottom: 0; }
+       pre   { margin-top: 0; margin-bottom: 0; }
+       table { margin-top: 0; margin-bottom: 0; }
+</style>
+<title>man</title>
+
+</head>
+<body>
+
+<h1 align=center>man</h1>
+
+<a href="#NAME">NAME</a><br>
+<a href="#SYNOPSIS">SYNOPSIS</a><br>
+<a href="#DESCRIPTION">DESCRIPTION</a><br>
+<a href="#CONFIGURATION ATTRIBUTE SYNTAX">CONFIGURATION ATTRIBUTE SYNTAX</a><br>
+<a href="#BUGS">BUGS</a><br>
+<a href="#EXAMPLES">EXAMPLES</a><br>
+<a href="#NOTES">NOTES</a><br>
+<a href="#SEE ALSO">SEE ALSO</a><br>
+
+<hr>
+
+
+<a name="NAME"></a>
+<h2>NAME</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">Plugin_opa2 -
+man page for the LDMS opa2 OmniPath network plugin</p>
+
+<a name="SYNOPSIS"></a>
+<h2>SYNOPSIS</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">Within
+ldmsd_controller or a configuration file: <br>
+load name=opa2 config name=opa2 [ &lt;attr&gt;=&lt;value&gt;
+]</p>
+
+<a name="DESCRIPTION"></a>
+<h2>DESCRIPTION</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">The opa2 plugin
+provides local port counters from OmniPath hardware. A
+separate data set is created for each port. All sets use the
+same schema.</p>
+
+<a name="CONFIGURATION ATTRIBUTE SYNTAX"></a>
+<h2>CONFIGURATION ATTRIBUTE SYNTAX</h2>
+
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em" valign="top"><b>config</b></p></td>
+<td width="2%"></td>
+<td width="78%">
+
+
+
+<p style="margin-top: 1em" valign="top">name=&lt;plugin_name&gt;
+producer=&lt;pname&gt; instance=&lt;instance&gt;
+[schema=&lt;sname&gt;] [component_id=&lt;compid&gt;]
+[ports=&lt;portlist&gt;]</p> </td>
+</table>
+
+<p style="margin-left:22%;">configuration line <br>
+name=&lt;plugin_name&gt;</p>
+
+<p style="margin-left:32%;">This MUST be opa2.</p>
+
+<p style="margin-left:22%;">producer=&lt;pname&gt;</p>
+
+<p style="margin-left:32%;">The producer string value.</p>
+
+<p style="margin-left:22%;">instance=&lt;set_name&gt;</p>
+
+<p style="margin-left:32%;">The set_name supplied is
+ignored, and the name $producer/$CA/$port is used.</p>
+
+<p style="margin-left:22%;">schema=&lt;schema&gt;</p>
+
+<p style="margin-left:32%;">Optional schema name. Default
+opa2. The same schema is used for all sets.</p>
+
+
+<p style="margin-left:22%;">component_id=&lt;compid&gt;</p>
+
+<p style="margin-left:32%;">Optional component identifier.
+Defaults to zero.</p>
+
+<p style="margin-left:22%;">ports=&lt;portlist&gt;</p>
+
+<p style="margin-left:32%;">Port list is a comma separated
+list of ca_name.portnum or a &rsquo;*&rsquo;. The default is
+&rsquo;*&rsquo;, which collects a set for every host fabric
+interface port.</p>
+
+<a name="BUGS"></a>
+<h2>BUGS</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">None known.</p>
+
+<a name="EXAMPLES"></a>
+<h2>EXAMPLES</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">Within
+ldmsd_controller or a configuration file: <br>
+load name=opa2 <br>
+config name=opa2 producer=compute1 instance=compute1/opa2
+component_id=1 <br>
+start name=opa2 interval=1000000</p>
+
+<a name="NOTES"></a>
+<h2>NOTES</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">This sampler
+will be expanded in the future to capture additional
+metrics.</p>
+
+<a name="SEE ALSO"></a>
+<h2>SEE ALSO</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">ldmsd(8),
+ldms_quickstart(7), ldmsd_controller(8)</p>
+<hr>
+</body>
+</html>

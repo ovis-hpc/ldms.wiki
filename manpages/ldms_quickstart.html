@@ -1,0 +1,1345 @@
+<!-- Creator     : groff version 1.19.2 -->
+<!-- CreationDate: Mon Oct 15 19:33:48 2018 -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+"http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta name="generator" content="groff -Thtml, see www.gnu.org">
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<meta name="Content-Style" content="text/css">
+<style type="text/css">
+       p     { margin-top: 0; margin-bottom: 0; }
+       pre   { margin-top: 0; margin-bottom: 0; }
+       table { margin-top: 0; margin-bottom: 0; }
+</style>
+<title>man</title>
+
+</head>
+<body>
+
+<h1 align=center>man</h1>
+
+<a href="#NAME">NAME</a><br>
+<a href="#INTRODUCTION">INTRODUCTION</a><br>
+<a href="#DESCRIPTION">DESCRIPTION</a><br>
+<a href="#Arrangement of this document">Arrangement of this document</a><br>
+<a href="#1) PREREQUISITES">1) PREREQUISITES</a><br>
+<a href="#2) BUILD/INSTALL:">2) BUILD/INSTALL:</a><br>
+<a href="#3) CONFIGURING AND STARTING AN LDMSD">3) CONFIGURING AND STARTING AN LDMSD</a><br>
+<a href="#4) EXAMPLE: CONFIGURE AN LDMSD WITH SAMPLER PLUGINS">4) EXAMPLE: CONFIGURE AN LDMSD WITH SAMPLER PLUGINS</a><br>
+<a href="#5) EXAMPLE: CONFIGURE AN AGGREGATOR USING LDMSD_CONTROLLER">5) EXAMPLE: CONFIGURE AN AGGREGATOR USING LDMSD_CONTROLLER</a><br>
+<a href="#6) EXAMPLE: CONFIGURE AN LDMS AGGREGATOR WITH A STORAGE PLUGIN">6) EXAMPLE: CONFIGURE AN LDMS AGGREGATOR WITH A STORAGE PLUGIN</a><br>
+<a href="#7) EXAMPLES: USING LDMS_LS TO DISPLAY SETS/METRICS FROM AN LDMSD">7) EXAMPLES: USING LDMS_LS TO DISPLAY SETS/METRICS FROM AN LDMSD</a><br>
+<a href="#7-2d) Query for a non-existent set:">7-2d) Query for a non-existent set:</a><br>
+<a href="#7-2e) Display metadata about sets contained by vm1 ldmsd listening on port60000">7-2e) Display metadata about sets contained by vm1 ldmsd listening on port60000</a><br>
+<a href="#8) STOP AN LDMSD">8) STOP AN LDMSD</a><br>
+<a href="#9) PROTECTION DOMAIN TAGS (Cray)">9) PROTECTION DOMAIN TAGS (Cray)</a><br>
+<a href="#10) TROUBLESHOOTING">10) TROUBLESHOOTING</a><br>
+<a href="#11) MAN PAGES">11) MAN PAGES</a><br>
+<a href="#NOTES">NOTES</a><br>
+<a href="#BUGS">BUGS</a><br>
+<a href="#SEE ALSO">SEE ALSO</a><br>
+
+<hr>
+
+
+<a name="NAME"></a>
+<h2>NAME</h2>
+
+
+
+<p style="margin-left:11%; margin-top: 1em">LDMS_QuickStart
+- man page for Quick Start of LDMS</p>
+
+<a name="INTRODUCTION"></a>
+<h2>INTRODUCTION</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">LDMS is the
+Lightweight Distributed Metric Service. LDMS is a
+distributed data collection, transport, and storage tool
+that supports a wide variety of configuration options. There
+are three main functional components described below.</p>
+
+
+<p style="margin-left:11%; margin-top: 1em"><i>Samplers</i>
+run one or more plugins that periodically sample data of
+interest. Each plugin defines a group of metrics called a
+metric set. The sampling frequency is user defined and can
+be dynamically changed. A host can simultaneously run
+multiple plugins. Configuration flags determine whether the
+sampling plugins run synchronously or asynchonously (both on
+a host and across hosts). Memory allocated for a particular
+metric set is overwritten by each successive sampling. The
+host daemon does not retain sample history; plugins do not
+typically retain history, but can be written to do so.</p>
+
+
+<p style="margin-left:11%; margin-top: 1em"><i>Aggregators</i>
+collect data in a pull fashion from samplers and/or other
+aggregators. The collection frequency is user defined and
+operates independently of other collection operations and
+sampling operations. Distinct metric sets can be collected
+at different frequencies. Once started, the aggregation
+schedule cannot be altered without restarting the
+aggregator. Fan-in refers to the number of hosts collected
+from by a single aggregator. Maximum fan-in varies by
+transport but is roughly 9,000:1 for the socket transport
+and for the RDMA transport over Infiniband. It is &gt;
+15000:1 for RDMA over the Cray Gemini transport. Daisy
+chaining is not limited to two levels; multiple aggregators
+may aggregate from the same sampler or aggregator ldmsd.
+Fan-in at higher levels is limited by the aggregator host
+capabilities (CPU, memory, network bandwidth, and storage
+bandwidth).</p>
+
+<p style="margin-left:11%; margin-top: 1em"><i>Storage</i>
+plugins write in a variety of formats. Comma Separated Value
+(CSV) file storage of metric sets plugins are provided.
+Storage occurs when a valid updated metric set data is
+collected by an aggregator that has been configured to write
+that data to storage. Collection of a metric set whose data
+has not been updated or is incomplete does not result in a
+write to storage in any format.</p>
+
+<p style="margin-left:11%; margin-top: 1em">The host daemon
+is the same base code in all cases; differentiation is based
+on configuration of plugins for sampling or storage and on
+configuring aggregation of data from other host daemons.</p>
+
+<a name="DESCRIPTION"></a>
+<h2>DESCRIPTION</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">Quick Start
+instructions for LDMS (Lightweight Distributed Metric
+Service).</p>
+
+<p style="margin-left:11%; margin-top: 1em">This man page
+describes how to configure and run LDMS daemons (ldmsd) to
+perform the following tasks:</p>
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="53%">
+
+
+<p style="margin-top: 1em" valign="top">collect data</p></td>
+<td width="25%">
+</td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="53%">
+
+
+<p style="margin-top: 1em" valign="top">aggregate data from
+multiple ldmsds</p></td>
+<td width="25%">
+</td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="53%">
+
+
+<p style="margin-top: 1em" valign="top">store collected
+data to files.</p></td>
+<td width="25%">
+</td>
+</table>
+
+<p style="margin-left:11%; margin-top: 1em">There are three
+basic configurations that will be addressed:</p>
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">configuring an
+ldmsd with collector plugins</p></td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">configuring a ldmsd
+to aggregate information from other ldmsds</p></td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">configuring a
+store_csv storage plugin on an ldmsd.</p></td>
+</table>
+
+<p style="margin-left:11%; margin-top: 1em">The order in
+which these configurations should be performed does not
+matter with respect to collectors and aggregators.</p>
+
+<p style="margin-left:11%; margin-top: 1em">While a
+complete listing of flags and parameters can be seen by
+running ldmsd and the configuration tools with the --help
+directive, this document describes the flags and parameters
+required for running a basic setup.</p>
+
+<p style="margin-left:11%; margin-top: 1em">There are no
+run scripts provided in the current release; the examples
+here can be used in the creation of such.</p>
+
+<a name="Arrangement of this document"></a>
+<h2>Arrangement of this document</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">This document
+is arranged as follows:</p>
+
+<p style="margin-left:22%; margin-top: 1em">1)
+Prerequisites</p>
+
+<p style="margin-left:22%; margin-top: 1em">2) Build and
+install</p>
+
+<p style="margin-left:22%; margin-top: 1em">3) Configuring
+and Starting an ldmsd (general)</p>
+
+<p style="margin-left:22%; margin-top: 1em">4) through 8)
+Example ldmsd configurations and queries</p>
+
+<p style="margin-left:22%; margin-top: 1em">9) Protection
+Domain Tags (Cray Only)</p>
+
+<p style="margin-left:22%; margin-top: 1em">10)
+Troubleshooting</p>
+
+<p style="margin-left:22%; margin-top: 1em">11) About the
+man pages</p>
+
+<a name="1) PREREQUISITES"></a>
+<h2>1) PREREQUISITES</h2>
+
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">All sections below
+assume the build directory is /tmp/opt/ovis.</p></td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">libevent-2.0 is a
+requirement.</p> </td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">Python 2.7 or
+Python 2.6 with the argparse module is required for
+ldmsd_controller</p> </td>
+</table>
+
+<a name="2) BUILD/INSTALL:"></a>
+<h2>2) BUILD/INSTALL:</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">There is a
+separate document with build/install instructions.</p>
+
+<p style="margin-left:11%; margin-top: 1em">The default
+ldms build in v3 has authentication turned on. This document
+does not include use of the authentication flags; the
+instructions here are as if you had built with
+--disable_ovis_auth. For more information on authentication,
+see the ldms_authentication man page.</p>
+
+<a name="3) CONFIGURING AND STARTING AN LDMSD"></a>
+<h2>3) CONFIGURING AND STARTING AN LDMSD</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em"><b>3-1)
+Environment Variables for LDMS</b> <br>
+You will need to set the following environment variables
+when running LDMS daemons. This assumes that ldms has been
+installed in to /tmp/opt/ovis.</p>
+
+<p style="margin-left:22%;">export
+LD_LIBRARY_PATH=/tmp/opt/ovis/lib/:/tmp/opt/ovis/lib/ovis-ldms/:&lt;path
+to libevent-2.0&gt;/lib:$LD_LIBRARY_PATH <br>
+export ZAP_LIBPATH=/tmp/opt/ovis/lib/ovis-ldms <br>
+export LDMSD_PLUGIN_LIBPATH=/tmp/opt/ovis/lib/ovis-ldms <br>
+export PATH=/tmp/opt/ovis/sbin/:/tmp/opt/ovis/bin:$PATH <br>
+export LDMSD_SOCKPATH=/tmp/run/ldmsd</p>
+
+<p style="margin-left:11%; margin-top: 1em">LDMSD_SOCKPATH
+determines the location for the unix domain socket
+(described in the ldmsd args below). The default is
+/var/run/ldmsd. Make sure you use a location that is
+writeable if you are running as non-root.</p>
+
+<p style="margin-left:11%; margin-top: 1em"><b>3-2) Options
+for Configuring Plugins of an ldmsd</b> <br>
+Plugins for an ldmsd can be configured via a configuration
+file specified as an argument to the &quot;-c&quot; flag.
+Also, ldmsd_controller is a configuration tool that can work
+in interactive mode and can also can be directed
+commands/scripts to a socket. The plugin configuration
+commands are the same in all cases.</p>
+
+<p style="margin-left:11%; margin-top: 1em">In the
+instructions below, we briefly illustrate use of the
+configuration script to ldmsd vs ldmsd_controller. Some
+environmental variables have been supressed in this section
+for clarity. In all subsequent examples (Sections 4+), we
+provide versbose detail for the ldmsd configuration script
+method only. Altering this to use the other methods should
+then be obvious.</p>
+
+<p style="margin-left:11%; margin-top: 1em"><b>3-2a)
+Configuring an ldmsd via a configuration script</b> <br>
+This is the most usual mode of configuring ldms in
+production scenarios and can also be used for test
+scenarios.</p>
+
+<p style="margin-left:11%; margin-top: 1em">Example
+commands for configuring a sampler:</p>
+
+<p style="margin-left:22%;">&gt; more config.file</p>
+
+<p style="margin-left:22%; margin-top: 1em">load
+name=meminfo <br>
+config name=meminfo producer=vm1_1 instance=vm1_1/meminfo
+<br>
+start name=meminfo interval=1000000</p>
+
+<p style="margin-left:11%; margin-top: 1em">The path to the
+configuration script is then provided to the ldmsd via the
+&quot;-c&quot; flag when it is started:</p>
+
+<p style="margin-left:11%; margin-top: 1em">Example ldmsd
+start command with a configuration script:</p>
+
+<p style="margin-left:22%;">ldmsd -x sock:60000 -S
+tmp/ldmsd/sock1 -l /tmp/log/logfile -v DEBUG -c
+./config.file</p>
+
+<p style="margin-left:11%; margin-top: 1em"><b>3-2b)
+Configuring ldmsd via ldmsd_controller</b> <br>
+You can use ldmsd_controller to connect to the ldmsd at any
+time to issue plugin commands. This is most often used for
+dynamically issuing commands to a running ldmsd.</p>
+
+<p style="margin-left:11%; margin-top: 1em">Example ldmsd
+start command without a configuration script:</p>
+
+<p style="margin-left:22%;">ldmsd -x sock:60000 -S
+tmp/ldmsd/sock1 -l /tmp/log/logfile -v DEBUG</p>
+
+<p style="margin-left:11%; margin-top: 1em">Call the
+ldmsd_controller interactively and enter the same commands
+as you would in the configuration script.</p>
+
+<p style="margin-left:22%;">ldmsd_controller --host vm1_1
+--port=61000 <br>
+ldmsd_controller&gt; load name=meminfo <br>
+ldmsd_controller&gt; config name=meminfo producer=vm1_1
+instance=vm1_1/meminfo <br>
+ldmsd_controller&gt; start name=meminfo interval=1000000
+<br>
+ldmsd_controller&gt; quit</p>
+
+<p style="margin-left:11%; margin-top: 1em">Relatedly, you
+can run ldmsd_controller with the commands in script form.
+For example:</p>
+
+<p style="margin-left:22%; margin-top: 1em">&gt; more
+config.sh</p>
+
+<p style="margin-left:22%; margin-top: 1em">#!/bin/bash
+<br>
+echo &quot;load name=meminfo&quot; <br>
+echo &quot;config name=meminfo producer=vm1_1
+instance=vm1_1/meminfo&quot; <br>
+echo &quot;start name=meminfo interval=1000000&quot;</p>
+
+<p style="margin-left:11%; margin-top: 1em">Call the
+ldmsd_controller with the script:</p>
+
+<p style="margin-left:22%;">ldmsd_controller --host vm1_1
+--port=60000 --script ./config.sh</p>
+
+
+<p style="margin-left:11%; margin-top: 1em">ldmsd_contoller
+may be executed multiple times to issues different commands
+to the same ldmsd.</p>
+
+<p style="margin-left:11%; margin-top: 1em"><b>3-3)
+Starting an ldmsd</b> <br>
+3-3a) Set environment variables, as described above.</p>
+
+<p style="margin-left:11%; margin-top: 1em">3-3b) Run
+ldmsd:</p>
+
+<p style="margin-left:22%;">&lt;path to
+executable&gt;/ldmsd -x &lt;transport&gt;:&lt;listen
+port&gt; -S &lt;unix domain socket path/name&gt; -l &lt;log
+file path/name&gt; -v &lt;LOG_LEVEL&gt; -c config.file</p>
+
+<p style="margin-left:11%; margin-top: 1em">Notes:</p>
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">Transport is one
+of: sock, rdma, ugni (ugni is Cray specific for using RDMA
+over the Gemini/Aries network)</p></td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">The configuration
+file contains the commands to configure the plugins.</p></td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">The unix domain
+socket can be used to communicate configuration information
+to an ldmsd. The default path for this is /var/run/ldmsd/.
+To change this the environment variable LDMSD_SOCKPATH must
+be set to the desired path (e.g. export
+LDMSD_SOCKPATH=/tmp/run/ldmsd)</p> </td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">No log can be can
+be obtained by using LOG_LEVEL QUIET, or specifying
+/dev/null for the log file, or using command line
+redirection.</p> </td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">The default is to
+run as a background process but the -F flag can be specified
+for foreground</p></td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">A script can be
+made to start ldmsd and collectors on a host where that
+script contains the information to execute the command.</p></td>
+</table>
+
+<p style="margin-left:11%; margin-top: 1em">3-3c) Examples
+for launching ldmsd:</p>
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">Start an ldmsd on
+the socket transport with a log file and a configuration
+file.</p> </td>
+</table>
+
+<p style="margin-left:22%;">/tmp/opt/ovis/sbin/ldmsd -x
+sock:60000 -S /var/run/ldmsd/metric_socket -l
+/tmp/opt/ovis/logs/1 -c config.file</p>
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="44%">
+
+
+<p style="margin-top: 1em" valign="top">Same but with log
+level QUIET</p></td>
+<td width="34%">
+</td>
+</table>
+
+<p style="margin-left:22%;">/tmp/opt/ovis/sbin/ldmsd -x
+sock:60000 -S /var/run/ldmsd/metric_socket -l
+/tmp/opt/ovis/logs/1 -c config.file -V QUIET</p>
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="58%">
+
+
+<p style="margin-top: 1em" valign="top">Start 2 instances
+of ldmsd on host vm1</p></td>
+<td width="20%">
+</td>
+</table>
+
+<p style="margin-left:22%;">Note: Make sure to use
+different socket names and listen on different ports if you
+are on the same host. <br>
+/tmp/opt/ovis/sbin/ldmsd -x sock:60000 -S
+/var/run/ldmsd/metric_socket_vm1_1 -l
+/tmp/opt/ovis/logs/vm_1 -c config.file <br>
+/tmp/opt/ovis/sbin/ldmsd -x sock:60001 -S
+/var/run/ldmsd/metric_socket_vm1_2 -l
+/tmp/opt/ovis/logs/vm_2 -c config.file</p>
+
+<a name="4) EXAMPLE: CONFIGURE AN LDMSD WITH SAMPLER PLUGINS"></a>
+<h2>4) EXAMPLE: CONFIGURE AN LDMSD WITH SAMPLER PLUGINS</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em"><b>4-1) Create
+the configuration file for the sampler plugins:</b> <br>
+Configure a &quot;meminfo&quot; collector plugin to collect
+every second.</p>
+
+<p style="margin-left:22%;">load name=meminfo <br>
+config name=meminfo producer=vm1_1 instance=vm1_1/meminfo
+<br>
+start name=meminfo interval=1000000</p>
+
+<p style="margin-left:11%; margin-top: 1em">Notes:</p>
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">For synchronous
+operation include &quot;offset=&lt;#usec&gt;&quot; in start
+line (e.g. start name=meminfo interval=xxx offset=yyy).</p></td>
+</table>
+
+<p style="margin-left:22%;">This will cause the sampler to
+target interval + yyy aligned to the second and micro second
+<br>
+(e.g. every 5 seconds with an offset of 0 usec would ideally
+result in collections at 00:00:00, 00:00:05, 00:00:10, etc.
+<br>
+whereas with an offset of 100,000 usec it would be
+00:00:00.1, 00:00:05.1, 00:00:10.1, etc)</p>
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">Different plugins
+may have additional configuration parameters.</p></td>
+</table>
+
+<p style="margin-left:11%; margin-top: 1em"><b>4-2) Set
+environment variables, as described above. <br>
+4-3) Start the ldmsd with the config file, as described
+above. e.g.,</b></p>
+
+<p style="margin-left:22%;">ldmsd -x sock:60000 -S
+tmp/ldmsd/sock1 -l /tmp/log/logfile -v DEBUG -c
+./config.file</p>
+
+<p style="margin-left:11%; margin-top: 1em"><b>4-4)
+Verifying the collector</b> <br>
+At this point the ldmsd collector should be checked using
+the utility ldms_ls (See Using ldms_ls below)</p>
+
+<a name="5) EXAMPLE: CONFIGURE AN AGGREGATOR USING LDMSD_CONTROLLER"></a>
+<h2>5) EXAMPLE: CONFIGURE AN AGGREGATOR USING LDMSD_CONTROLLER</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em"><b>5-1) Start 2
+separate ldmsds, one on host vm1_1 and one on host vm1_2,
+with sampler plugins, as described above <br>
+5-2) Write a script to add producers and start collecting
+from them:</b> <br>
+This adds vm1_1 as a producer with its sets collected at 2
+second intervals and vm1_2 as a producer with its sets
+collected at 5 second intervals. Here the &quot;name&quot;
+of the producer must match the &quot;producer&quot; name
+given to the sampler.</p>
+
+<p style="margin-left:11%; margin-top: 1em">The first set
+of lines adds the producers. The second set of lines
+establishes the aggregation from them. at the specified
+intervals.</p>
+
+<p style="margin-left:11%; margin-top: 1em">&gt; more
+add_prdcr.config <br>
+prdcr_add name=vm1_2 host=vm1 type=active xprt=sock
+port=60001 interval=20000000 <br>
+prdcr_start name=vm1_2 <br>
+prdcr_add name=vm1_1 host=vm1 type=active xprt=sock
+port=60000 interval=20000000 <br>
+prdcr_start name=vm1_1 <br>
+updtr_add name=policy2_h1 interval=2000000 offset=0 <br>
+updtr_prdcr_add name=policy2_h1 regex=vm1_1 <br>
+updtr_start name=policy2_h1 <br>
+updtr_add name=policy5_h2 interval=5000000 offset=0 <br>
+updtr_prdcr_add name=policy5_h2 regex=vm1_2 <br>
+updtr_start name=policy5_h2</p>
+
+<p style="margin-left:11%; margin-top: 1em"><b>5-3) Set
+environment variables, as described above <br>
+5-4) Start an ldmsd on your host to aggregate using the
+configuration file</b></p>
+
+<p style="margin-left:22%;">/tmp/opt/ovis/sbin/ldmsd -x
+sock:60002 -S /var/run/ldmsd/metric_socket_agg -l
+/tmp/opt/ovis/logs/vm1_agg -c ./add_prdcr.sh</p>
+
+<p style="margin-left:11%; margin-top: 1em">Notes:</p>
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">There is no
+requirement that aggregator intervals match collection
+intervals</p> </td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">Because the
+collection and aggregation processes operate asynchronously
+there is the potential for duplicate data collection as well
+as missed samples. The first is handled by the storage
+plugins by comparing generation numbers and not storing
+duplicates. The second implies either a loss in fidelity (if
+collecting counter data) or a loss of data points here and
+there (if collecting differences of counter values or non
+counter values). This can be handled using the synchronous
+option on both collector and aggregator but is not covered
+here.</p> </td>
+</table>
+
+<p style="margin-left:11%; margin-top: 1em"><b>5-4) At this
+point the ldmsd collector should be checked using the
+utility ldms_ls</b> <br>
+(See Using ldms_ls below). In this case you should see
+metric sets for both vm1_1 and vm1_2 displayed when you
+query the aggregator ldmsd using ldms_ls.</p>
+
+<a name="6) EXAMPLE: CONFIGURE AN LDMS AGGREGATOR WITH A STORAGE PLUGIN"></a>
+<h2>6) EXAMPLE: CONFIGURE AN LDMS AGGREGATOR WITH A STORAGE PLUGIN</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em"><b>6-1) Add
+storage configuration lines to the configuration file
+described above.</b> <br>
+This adds a store_csv to store sets whose schema are meminfo
+or vmstat and whose instance name matches the regex. A
+set&rsquo;s schema and instance names will be seen in the
+output of ldms_ls (described below).</p>
+
+<p style="margin-left:11%; margin-top: 1em">&gt; more
+add_store.sh load name=store_csv config name=store_csv
+path=&lt;&lt;STORE_PATH&gt;&gt; action=init altheader=0
+rollover=30 rolltype=1 strgp_add name=policy_mem
+plugin=store_csv container=csv schema=meminfo
+strgp_prdcr_add name=policy_mem regex=vm* strgp_start
+name=policy_vmstat strgp_add name=policy_vmstat
+plugin=store_csv container=csv schema=vmstat strgp_prdcr_add
+name=policy_vmstat regex=vm* strgp_start
+name=policy_vmstat</p>
+
+<p style="margin-left:11%; margin-top: 1em">Notes:</p>
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">For the csv store,
+the whole path must pre-exist.</p></td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">See the
+Plugin_store_csv man page for more info on the plugin
+configuration arguments.</p></td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">If you want to
+collect on a host and store that data on the same host, run
+two ldmsd&rsquo;s: one with a collector plugin only and one
+as an aggegrator with a store plugin only.</p></td>
+</table>
+
+<p style="margin-left:11%; margin-top: 1em"><b>6-2) Set
+environment variables, as described above <br>
+6-3) Start the aggregator with the full configuration file
+(both aggregator and store lines), as described above <br>
+6-4) Verify the store</b> <br>
+Go to data store and verify files have been created and are
+being written to</p>
+
+<p style="margin-left:22%;">cd
+&lt;&lt;STORE_PATH&gt;&gt;/&lt;container&gt; <br>
+ls -ltr</p>
+
+<p style="margin-left:11%;">You can now utilize this
+data.</p>
+
+<p style="margin-left:11%; margin-top: 1em">Data will flush
+to the store when the OS flushes data unless an advanced
+flag is used. Thus, in a default configuration, if you have
+a small number of nodes and/or a long interval, you may not
+see data appear in the store for a few minutes.</p>
+
+<a name="7) EXAMPLES: USING LDMS_LS TO DISPLAY SETS/METRICS FROM AN LDMSD"></a>
+<h2>7) EXAMPLES: USING LDMS_LS TO DISPLAY SETS/METRICS FROM AN LDMSD</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em"><b>7-1) Set
+environment variables, as described above <br>
+7-2a) Query ldmsd on host vm1 listening on port 60000
+(sampler) using the sock transport for metric sets being
+served by that ldmsd</b></p>
+
+<p style="margin-left:22%;">ldms_ls -h vm1 -x sock -p 60000
+<br>
+Should return: <br>
+vm1_1/meminfo <br>
+vm1_1/vmstat</p>
+
+<p style="margin-left:11%; margin-top: 1em"><b>7-2b) Query
+ldmsd on host vm1 listening on port 60002 (aggregator) using
+the sock transport for metric sets being served by that
+ldmsd</b></p>
+
+<p style="margin-left:22%;">ldms_ls -h vm1 -x sock -p 60002
+<br>
+Should return: <br>
+vm1_1/meminfo <br>
+vm1_1/vmstat <br>
+vm1_2/meminfo <br>
+vm1_2/vmstat</p>
+
+<p style="margin-left:11%; margin-top: 1em"><b>7-2c) Query
+ldmsd on host vm1 listening on port 60000 using the sock
+transport for the names and contents of metric sets being
+served by that ldmsd.</b> <br>
+Should return: Set names (vm1_1/meminfo and vm1_1/vmstat in
+this case) as well as all names and values associated with
+each set respectively. Only vm1_1/meminfo shown here.</p>
+
+<p style="margin-left:22%;">&gt; ldms_ls -h vm1 -x sock -p
+60000 -l <br>
+vm1_1/meminfo: consistent, last update: Wed Jul 31 21:51:08
+2013 [246540us] <br>
+U64 33084652 MemTotal <br>
+U64 32092964 MemFree <br>
+U64 0 Buffers <br>
+U64 49244 Cached <br>
+U64 0 SwapCached <br>
+U64 13536 Active <br>
+U64 39844 Inactive <br>
+U64 5664 Active(anon) <br>
+U64 13540 Inactive(anon) <br>
+U64 7872 Active(file) <br>
+U64 26304 Inactive(file) <br>
+U64 2996 Unevictable <br>
+U64 2988 Mlocked <br>
+U64 0 SwapTotal <br>
+U64 0 SwapFree <br>
+U64 0 Dirty <br>
+U64 0 Writeback <br>
+U64 7164 AnonPages <br>
+U64 6324 Mapped <br>
+U64 12544 Shmem <br>
+U64 84576 Slab <br>
+U64 3948 SReclaimable <br>
+U64 80628 SUnreclaim <br>
+U64 1608 KernelStack <br>
+U64 804 PageTables <br>
+U64 0 NFS_Unstable <br>
+U64 0 Bounce <br>
+U64 0 WritebackTmp <br>
+U64 16542324 CommitLimit <br>
+U64 73764 Committed_AS <br>
+U64 34359738367 VmallocTotal <br>
+U64 3467004 VmallocUsed <br>
+U64 34356268363 VmallocChunk <br>
+U64 0 HugePages_Total <br>
+U64 0 HugePages_Free <br>
+U64 0 HugePages_Rsvd <br>
+U64 0 HugePages_Surp <br>
+U64 2048 Hugepagesize <br>
+U64 565248 DirectMap4k <br>
+U64 5726208 DirectMap2M <br>
+U64 27262976 DirectMap1G</p>
+
+<a name="7-2d) Query for a non-existent set:"></a>
+<h2>7-2d) Query for a non-existent set:</h2>
+
+
+<p style="margin-left:22%; margin-top: 1em">ldms_ls -h vm1
+-x sock -p 60000 -l vm1_1/foo <br>
+ldms_ls: No such file or directory <br>
+ldms_ls: lookup failed for set &rsquo;vm1_1/foo&rsquo;</p>
+
+<a name="7-2e) Display metadata about sets contained by vm1 ldmsd listening on port60000"></a>
+<h2>7-2e) Display metadata about sets contained by vm1 ldmsd listening on port60000</h2>
+
+
+<p style="margin-left:22%; margin-top: 1em">ldms_ls -h vm1
+-x sock -p 60000 -v <br>
+vm1_1/meminfo: consistent, last update: Fri Dec 16 17:12:08
+2016 [5091us] <br>
+METADATA -------- <br>
+Producer Name : vm1_1 <br>
+Instance Name : vm1_1/meminfo <br>
+Schema Name : meminfo <br>
+Size : 1816 <br>
+Metric Count : 43 <br>
+GN : 2 <br>
+DATA ------------ <br>
+Timestamp : Fri Dec 16 17:12:08 2016 [5091us] <br>
+Duration : [0.000072s] <br>
+Consistent : TRUE <br>
+Size : 384 <br>
+GN : 985 <br>
+-----------------</p>
+
+<a name="8) STOP AN LDMSD"></a>
+<h2>8) STOP AN LDMSD</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em"><b>To kill all
+ldmsd on a host</b></p>
+
+<p style="margin-left:22%;">killall ldmsd</p>
+
+<a name="9) PROTECTION DOMAIN TAGS (Cray)"></a>
+<h2>9) PROTECTION DOMAIN TAGS (Cray)</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em"><b>9-1) Cray
+XE/XK:</b> <br>
+If you are going to be using the &quot;ugni&quot; transport
+(RDMA over Gemini) you will need to run with either system
+(as root) or user (as user) ptags. While root CAN run using
+any ptag the fact that its use is unknown to ALPS could
+cause collisions with applications.</p>
+
+<p style="margin-left:11%; margin-top: 1em"><b>To see
+current ptags:</b></p>
+
+<p style="margin-left:22%;">&gt; apstat -P <br>
+PDomainID Type Uid PTag Cookie <br>
+LDMS system 0 84 0xa9380000</p>
+
+<p style="margin-left:11%; margin-top: 1em"><b>To create a
+userspace ptag:</b></p>
+
+<p style="margin-left:22%;">apmgr pdomain -c
+&lt;somenamehere&gt;</p>
+
+<p style="margin-left:22%; margin-top: 1em">Example: <br>
+&gt; apmgr pdomain -c foo <br>
+&gt; apstat -P <br>
+PDomainID Type Uid PTag Cookie <br>
+LDMS system 0 84 0xa9380000 <br>
+foo user 12345 233 0xa1230000</p>
+
+<p style="margin-left:11%;">Note: A system administrator
+will have to setup system ptags and/or enable users to set
+up ptags.</p>
+
+<p style="margin-left:11%; margin-top: 1em"><b>To remove a
+userspace ptag:</b></p>
+
+<p style="margin-left:22%;">apmgr pdomain -r
+&lt;somenamehere&gt;</p>
+
+<p style="margin-left:11%;">Note: The userid of the ptag
+being removed must match that of the user running the
+command or root</p>
+
+
+<p style="margin-left:11%; margin-top: 1em"><b>PTAG-Related
+Enviroment variables for ldms (XE/XK)</b> <br>
+Set the following environment variables for either user or
+system ptags (example shows user ptag values):</p>
+
+<p style="margin-left:22%;">export ZAP_UGNI_PTAG 233 <br>
+export ZAP_UGNI_COOKIE 0xa1230000</p>
+
+<p style="margin-left:11%; margin-top: 1em"><b>Starting
+ldms from aprun with ptags</b> <br>
+When running with user space ptags you must specify the ptag
+name when using aprun</p>
+
+<p style="margin-left:22%;">aprun &lt;&lt;usual aprun args
+here&gt;&gt; -p foo ldmsd &lt;&lt;usual ldmsd flags
+here&gt;&gt; <br>
+or <br>
+aprun &lt;&lt;usual aprun args here&gt;&gt; -p foo ldms_ls
+&lt;&lt;usual ldms_ls flags here&gt;&gt;</p>
+
+<p style="margin-left:11%;">Note: On some systems you will
+run aprun after a qsub -I or within a script specified in
+qsub or similiar.</p>
+
+<p style="margin-left:11%; margin-top: 1em"><b>9-2) Cray
+XC, CLE &lt;= 5.2:</b> <br>
+If you are going to be using the &quot;ugni&quot; transport
+(RDMA over Aries) you will need to run with either system
+(as root) or user (as user) ptags. While root CAN run using
+any ptag the fact that its use is unknown to ALPS could
+cause collisions with applications.</p>
+
+<p style="margin-left:11%; margin-top: 1em"><b>To see
+current ptags:</b></p>
+
+<p style="margin-left:22%;">&gt; apstat -P <br>
+PDomainID Type Uid Cookie Cookie2 <br>
+LDMS system 0 0x86b80000 0</p>
+
+<p style="margin-left:11%; margin-top: 1em"><b>To create a
+userspace ptag:</b></p>
+
+<p style="margin-left:22%;">apmgr pdomain -c
+&lt;somenamehere&gt;</p>
+
+<p style="margin-left:22%; margin-top: 1em">Example: <br>
+&gt; apmgr pdomain -c foo <br>
+&gt; apstat -P <br>
+PDomainID Type Uid Cookie Cookie2 <br>
+LDMS system 0 0x86b80000 0 <br>
+foo user 20596 0x86bb0000 0x86bc0000</p>
+
+<p style="margin-left:11%;">Note: A system administrator
+will have to setup system ptags and/or enable users to set
+up ptags.</p>
+
+<p style="margin-left:11%; margin-top: 1em"><b>To remove a
+userspace ptag:</b></p>
+
+<p style="margin-left:22%;">apmgr pdomain -r
+&lt;somenamehere&gt;</p>
+
+<p style="margin-left:11%;">Note: The userid of the ptag
+being removed must match that of the user running the
+command or root</p>
+
+
+<p style="margin-left:11%; margin-top: 1em"><b>PTAG-Related
+Enviroment variables for ldms (XC)</b> <br>
+Set the following environment variables. On XC the ptag
+value doesn&rsquo;t matter but ZAP_UGNI_PTAG must be
+defined. Set the Cookie (not Cookie2) for either user or
+system ptag.</p>
+
+<p style="margin-left:22%;">export ZAP_UGNI_PTAG=0 <br>
+export ZAP_UGNI_COOKIE=0x86bb0000</p>
+
+<p style="margin-left:11%; margin-top: 1em"><b>Starting
+ldms from aprun with ptags</b> <br>
+When running with user space ptags you must specify the ptag
+name when using aprun</p>
+
+<p style="margin-left:22%;">aprun &lt;&lt;usual aprun args
+here&gt;&gt; -p foo ldmsd &lt;&lt;usual ldmsd flags
+here&gt;&gt; <br>
+or <br>
+aprun &lt;&lt;usual aprun args here&gt;&gt; -p foo ldms_ls
+&lt;&lt;usual ldms_ls flags here&gt;&gt;</p>
+
+<p style="margin-left:11%;">Note: On some systems you will
+run aprun after a qsub -I or within a script specified in
+qsub or similiar.</p>
+
+<a name="10) TROUBLESHOOTING"></a>
+<h2>10) TROUBLESHOOTING</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em"><b>What causes
+the following error: libibverbs: Warning: RLIMIT_MEMLOCK is
+32768 bytes?</b> <br>
+Running as a user with &quot;max locked memory&quot; set too
+low. The following is an example of trying to run ldms_ls as
+a user with &quot;max locked memory&quot; set to 32k:</p>
+
+<p style="margin-left:22%;">ldms_ls -h &lt;hostname&gt; -x
+rdma -p &lt;portnum&gt; <br>
+libibverbs: Warning: RLIMIT_MEMLOCK is 32768 bytes. <br>
+This will severely limit memory registrations. <br>
+RDMA: recv_buf reg_mr failed: error 12 <br>
+ldms_ls: Cannot allocate memory</p>
+
+<p style="margin-left:11%; margin-top: 1em"><b>Why
+doesn&rsquo;t my ldmsd start?</b> <br>
+Possible options:</p>
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">Check for existing
+/var/run/ldms/metric_socket or similar. Sockets can be left
+if an ldmsd did not clean up upon termination. kill -9 may
+leave the socket hanging around.</p></td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">The port you are
+trying to use may already be in use on the node. The
+following shows the logfile output of such a case:</p></td>
+</table>
+
+<p style="margin-left:22%;">Tue Sep 24 08:36:54 2013:
+Started LDMS Daemon version 2.1.0 <br>
+Tue Sep 24 08:36:54 2013: Process 123456 listening on
+transport ugni:60020 <br>
+Tue Sep 24 08:36:54 2013: EV_WARN: Can&rsquo;t change
+condition callbacks once they have been initialized. <br>
+Tue Sep 24 08:36:54 2013: Error 12 listening on the
+&rsquo;ugni&rsquo; transport. <br>
+Tue Sep 24 08:36:54 2013: LDMS Daemon exiting...status 7</p>
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">If using the -l
+flag make sure that your log directory exists prior to
+running</p> </td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">If writing to a
+store with this particular lmdsd make sure that your store
+directory exists prior to running</p></td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">If you are running
+on a Cray with transport ugni using a user space PTag, check
+that you called aprun with the -p flag</p></td>
+</table>
+
+<p style="margin-left:22%;">aprun -N 1 -n &lt;number of
+nodes&gt; -p &lt;ptag name&gt; run_my_ldmsd.sh</p>
+
+<p style="margin-left:11%; margin-top: 1em"><b>How can I
+find what process is using the port?</b></p>
+
+<p style="margin-left:22%;">netstat -abno</p>
+
+<p style="margin-left:11%; margin-top: 1em"><b>Why arent
+all my hosts/sets adding to the aggregator?</b> <br>
+Possible options:</p>
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">use -m flag on the
+aggregator to use more memory when adding a lot of hosts</p></td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">use -p on the
+aggregator to use more processors</p></td>
+</table>
+
+<p style="margin-left:11%; margin-top: 1em"><b>Why
+isn&rsquo;t my ldmsd storing its own set to the store?</b>
+<br>
+Currently, this is not supported. You can use a separate
+ldmsd on the same host to gather another ldmsd&rsquo;s data
+for that host.</p>
+
+<p style="margin-left:11%; margin-top: 1em"><b>Why is my
+aggregator not responding (CRAY XE/XK)?</b> <br>
+Running a ldmsd aggregator as a user but trying to aggregate
+from a ldmsd that uses a system ptag can result in the
+aggregator hanging (alive but not responding and not writing
+to the store). The following is the logfile output of such
+an aggregator:</p>
+
+<p style="margin-left:22%;">Tue Sep 24 08:42:40 2013:
+Connected to host &rsquo;nid00081:60020&rsquo; <br>
+Tue Sep 24 08:42:42 2013: cq_thread_proc: Error 11
+monitoring the CQ.</p>
+
+<a name="11) MAN PAGES"></a>
+<h2>11) MAN PAGES</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">ldms comes with
+man pages. In the build process these will be installed in
+&lt;build_path&gt;/ovis/share/man. Man pages are in the
+following catagories:</p>
+
+<p style="margin-left:11%; margin-top: 1em"><b>General</b>
+<br>
+General pages address information, such as
+ldms_build_install, ldms_quickstart, and
+ldms_authentication.</p>
+
+
+<p style="margin-left:11%; margin-top: 1em"><b>Utilities</b>
+<br>
+Utilities pages address the various utilities and commands
+such as ldmsd, ldmsd_controller, and ldms_ls.</p>
+
+<p style="margin-left:11%; margin-top: 1em"><b>Plugins</b>
+<br>
+Plugin pages address all plugins, both samplers and stores.
+Naming convention for these pages is Plugin_XXX. For
+example: Plugin_aries_mmr,
+Plugin_cray_system_sampler_variants, Plugin_kgnilnd,
+Plugin_meminfo, Plugin_procinterrupts, Plugin_procnetdev,
+Plugin_procnfs, Plugin_store_csv, Plugin_store_function_csv,
+Plugin_store_sos, and Plugin_vmstat.</p>
+
+<a name="NOTES"></a>
+<h2>NOTES</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">As part of the
+install, test scripts are placed in /tmp/opt/ovis/bin. These
+scripts may serve as additional examples. These are being
+converted from using the obsolete ldmsctl tool to the
+ldmsd_controller tool, so they may not be fully updated at
+any given time.</p>
+
+<a name="BUGS"></a>
+<h2>BUGS</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">No known
+bugs.</p>
+
+<a name="SEE ALSO"></a>
+<h2>SEE ALSO</h2>
+
+
+
+<p style="margin-left:11%; margin-top: 1em">ldms_build_install(7),
+ldmsd(8), ldmsd_controller(8), ldms_authentication(7),
+ldms_build_install(7), ldms_ls(8)</p>
+<hr>
+</body>
+</html>

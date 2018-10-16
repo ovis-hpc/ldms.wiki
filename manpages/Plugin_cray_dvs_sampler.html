@@ -1,0 +1,201 @@
+<!-- Creator     : groff version 1.19.2 -->
+<!-- CreationDate: Mon Oct 15 19:33:44 2018 -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+"http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta name="generator" content="groff -Thtml, see www.gnu.org">
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<meta name="Content-Style" content="text/css">
+<style type="text/css">
+       p     { margin-top: 0; margin-bottom: 0; }
+       pre   { margin-top: 0; margin-bottom: 0; }
+       table { margin-top: 0; margin-bottom: 0; }
+</style>
+<title>man</title>
+
+</head>
+<body>
+
+<h1 align=center>man</h1>
+
+<a href="#NAME">NAME</a><br>
+<a href="#SYNOPSIS">SYNOPSIS</a><br>
+<a href="#DESCRIPTION">DESCRIPTION</a><br>
+<a href="#CONFIGURATION ATTRIBUTE SYNTAX">CONFIGURATION ATTRIBUTE SYNTAX</a><br>
+<a href="#DATA AND THE CONFIGURATION FILE">DATA AND THE CONFIGURATION FILE</a><br>
+<a href="#NOTES">NOTES</a><br>
+<a href="#BUGS">BUGS</a><br>
+<a href="#EXAMPLES">EXAMPLES</a><br>
+<a href="#SEE ALSO">SEE ALSO</a><br>
+
+<hr>
+
+
+<a name="NAME"></a>
+<h2>NAME</h2>
+
+
+
+<p style="margin-left:11%; margin-top: 1em">Plugin_cray_dvs_sampler
+- man page for the LDMS cray_dvs_sampler plugin</p>
+
+<a name="SYNOPSIS"></a>
+<h2>SYNOPSIS</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">Within
+ldmsd_controller or a configuration file: <br>
+config name=cray_dvs_sampler [ &lt;attr&gt;=&lt;value&gt;
+]</p>
+
+<a name="DESCRIPTION"></a>
+<h2>DESCRIPTION</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">With LDMS
+(Lightweight Distributed Metric Service), plugins for the
+ldmsd (ldms daemon) are configured via ldmsd_controller or a
+configuration file.</p>
+
+<p style="margin-left:11%; margin-top: 1em">The
+cray_dvs_sampler plugin provides memory info from
+/proc/fs/dvs/mount/[mount-id]/stats. A separate metric set
+is produced for each mount point. Metric set names are of
+the form &lsquo;XXX&rsquo;.</p>
+
+<p style="margin-left:11%; margin-top: 1em">See section
+&lsquo;DATA AND THE CONFIGURATION FILE&rsquo; for
+information on the variables and configuration file.</p>
+
+<p style="margin-left:11%; margin-top: 1em">This sampler is
+for Cray systems only.</p>
+
+<a name="CONFIGURATION ATTRIBUTE SYNTAX"></a>
+<h2>CONFIGURATION ATTRIBUTE SYNTAX</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">The
+cray_dvs_sampler plugin uses the sampler_base base class.
+This man page covers only the configuration attributes, or
+those with default values, specific to the this plugin; see
+ldms_sampler_base.man for the attributes of the base
+class.</p>
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em" valign="top"><b>config</b></p></td>
+<td width="2%"></td>
+<td width="78%">
+
+
+
+<p style="margin-top: 1em" valign="top">name=&lt;plugin_name&gt;
+[schema=&lt;sname&gt; conffile=&lt;cfile&gt;]</p></td>
+</table>
+
+<p style="margin-left:22%;">configuration line <br>
+name=&lt;plugin_name&gt;</p>
+
+<p style="margin-left:32%;">This MUST be
+cray_dvs_sampler</p>
+
+<p style="margin-left:22%;">schema=&lt;schema&gt;</p>
+
+<p style="margin-left:32%;">Optional schema name. It is
+intended that the same sampler on different nodes with
+different metrics have a different schema. If not specified,
+will default to &lsquo;cray_dvs_sampler&lsquo;.</p>
+
+<p style="margin-left:22%;">conffile=&lt;cfile&gt;</p>
+
+<p style="margin-left:32%;">Optional path to the
+configuration file</p>
+
+<a name="DATA AND THE CONFIGURATION FILE"></a>
+<h2>DATA AND THE CONFIGURATION FILE</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">The data source
+is /proc/fs/dvs/mount/[mount-id]/stats. This file consists
+of a number of lines of the format <br>
+variablename: v1 v2 ... vN</p>
+
+<p style="margin-left:11%; margin-top: 1em">The number of
+values varies between 1 and 6. Each line will then produce
+between 1 and 6 metrics with names of the form variablename
+appended by an additional string associated with thr
+interpretation of that value (e.g, min, err).</p>
+
+<p style="margin-left:11%; margin-top: 1em">By default,
+this sampler will collect all the variables for all mount
+points. The number of metrics can be downselected by using a
+configuration file (see conffile argument). The format of
+this file is one variablename per line, comments start with
+&rsquo;#&rsquo; and blank lines are skipped. Note that the
+variablename from the dataline is what is specified in the
+configuration file, not the metricnames associated with that
+variablename in the data source file. As a result, all
+metrics associated with a give line in the dvs stats source
+are included or excluded together.</p>
+
+<a name="NOTES"></a>
+<h2>NOTES</h2>
+
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">In the config, the
+sampler is called cray_dvs_sampler. Also the library is
+called libcray_dvs_sampler. However, the source file is
+dvs_sampler.c</p> </td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p>&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p>This sampler is for Cray systems only.</p></td>
+</table>
+
+<a name="BUGS"></a>
+<h2>BUGS</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">None known.</p>
+
+<a name="EXAMPLES"></a>
+<h2>EXAMPLES</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">TBD</p>
+
+<a name="SEE ALSO"></a>
+<h2>SEE ALSO</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">ldmsd(8),
+ldms_quickstart(7), ldmsd_controller(8),
+ldms_sampler_base(7)</p>
+<hr>
+</body>
+</html>

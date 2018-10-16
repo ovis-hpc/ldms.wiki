@@ -1,0 +1,393 @@
+<!-- Creator     : groff version 1.19.2 -->
+<!-- CreationDate: Mon Oct 15 19:33:47 2018 -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+"http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta name="generator" content="groff -Thtml, see www.gnu.org">
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<meta name="Content-Style" content="text/css">
+<style type="text/css">
+       p     { margin-top: 0; margin-bottom: 0; }
+       pre   { margin-top: 0; margin-bottom: 0; }
+       table { margin-top: 0; margin-bottom: 0; }
+</style>
+<title>man</title>
+
+</head>
+<body>
+
+<h1 align=center>man</h1>
+
+<a href="#NAME">NAME</a><br>
+<a href="#SYNOPSIS">SYNOPSIS</a><br>
+<a href="#DESCRIPTION">DESCRIPTION</a><br>
+<a href="#CONFIGURATION ATTRIBUTE SYNTAX">CONFIGURATION ATTRIBUTE SYNTAX</a><br>
+<a href="#STORE ATTRIBUTE SYNTAX">STORE ATTRIBUTE SYNTAX</a><br>
+<a href="#AMQ event contents">AMQ event contents</a><br>
+<a href="#Optional AMQ event contents">Optional AMQ event contents</a><br>
+<a href="#PAYLOAD FORMAT">PAYLOAD FORMAT</a><br>
+<a href="#NOTES">NOTES</a><br>
+<a href="#BUGS">BUGS</a><br>
+<a href="#EXAMPLES">EXAMPLES</a><br>
+<a href="#SEE ALSO">SEE ALSO</a><br>
+
+<hr>
+
+
+<a name="NAME"></a>
+<h2>NAME</h2>
+
+
+
+<p style="margin-left:11%; margin-top: 1em">Plugin_store_rabbitv3
+- man page for the LDMS store_rabbitv3 plugin</p>
+
+<a name="SYNOPSIS"></a>
+<h2>SYNOPSIS</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">Within
+ldmsd_controller or in a configuration file <br>
+load name=store_rabbitv3 <br>
+config name=store_rabbitv3 [ &lt;attr&gt; = &lt;value&gt; ]
+<br>
+strgp_add name=store_rabbitv3 [ &lt;attr&gt; = &lt;value&gt;
+]</p>
+
+<a name="DESCRIPTION"></a>
+<h2>DESCRIPTION</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">The
+store_rabbitv3 plugin is a rabbitmq producer. Actual storage
+of data must be arranged separately by configuring some
+other amqp client.</p>
+
+<a name="CONFIGURATION ATTRIBUTE SYNTAX"></a>
+<h2>CONFIGURATION ATTRIBUTE SYNTAX</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">The
+configuration parameters root, host, port, exchange, vhost,
+user, and pwfile are shared across all metric sets.</p>
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em" valign="top"><b>config</b></p></td>
+<td width="2%"></td>
+<td width="78%">
+
+
+
+<p style="margin-top: 1em" valign="top">name=&lt;plugin_name&gt;
+root=&lt;root&gt; host=&lt;host&gt; port=&lt;port&gt;
+exchange=&lt;exch&gt; vhost=&lt;vhost&gt; user=&lt;user&gt;
+pwfile=&lt;auth&gt; extraprops=&lt;y/n&gt;
+metainterval=&lt;mint&gt;</p> </td>
+</table>
+
+<p style="margin-left:22%;">These parameters are: <br>
+name=&lt;plugin_name&gt;</p>
+
+<p style="margin-left:32%;">This MUST be
+store_rabbitv3.</p>
+
+<p style="margin-left:22%;">root=&lt;root&gt;</p>
+
+<p style="margin-left:32%;">The routing key prefix shared
+by all metric sets will be &lt;root&gt;.</p>
+
+<p style="margin-left:22%;">host=&lt;host&gt;</p>
+
+<p style="margin-left:32%;">The rabbitmq server host. The
+default is localhost.</p>
+
+<p style="margin-left:22%;">port=&lt;port number&gt;</p>
+
+<p style="margin-left:32%;">The server port on the nearest
+rabbitmq host. The default is 5672.</p>
+
+<p style="margin-left:22%;">exchange=&lt;exch&gt;</p>
+
+<p style="margin-left:32%;">The amqp exchange to publish
+with is &lt;exch&gt;. The default is amq.topic.</p>
+
+<p style="margin-left:22%;">vhost=&lt;vhost&gt;</p>
+
+<p style="margin-left:32%;">The virtual host to be used is
+&lt;vhost&gt;. The default is &quot;/&quot;.</p>
+
+<p style="margin-left:22%;">user=&lt;user&gt;</p>
+
+<p style="margin-left:32%;">The amqp username is
+&lt;user&gt;. The default is &quot;guest&quot;.</p>
+
+<p style="margin-left:22%;">pwfile=&lt;auth&gt;</p>
+
+<p style="margin-left:32%;">The file &lt;auth&gt; contains
+the amqp user password in the format
+&rsquo;secretword=password. The default password
+&quot;guest&quot; is assumed if no file is specified.</p>
+
+<p style="margin-left:22%;">extraprops=&lt;y/n&gt;</p>
+
+<p style="margin-left:32%;">Turn on (y) or off (n) the use
+of extra properties with all messages.</p>
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="22%"></td>
+<td width="6%">
+
+
+<p style="margin-top: 1em" valign="top">mint</p></td>
+<td width="4%"></td>
+<td width="68%">
+
+
+<p style="margin-top: 1em" valign="top">The number of
+seconds between emission of time and host invariant (meta)
+metrics.</p> </td>
+</table>
+
+<a name="STORE ATTRIBUTE SYNTAX"></a>
+<h2>STORE ATTRIBUTE SYNTAX</h2>
+
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="7%">
+
+
+<p style="margin-top: 1em" valign="top"><b>store</b></p></td>
+<td width="4%"></td>
+<td width="78%">
+
+
+
+<p style="margin-top: 1em" valign="top">name=&lt;plugin_name&gt;
+schema=&lt;schema_name&gt; policy=&lt;policy&gt;
+container=&lt;container&gt;</p> </td>
+</table>
+
+<p style="margin-left:22%;">name=&lt;plugin_name&gt;</p>
+
+<p style="margin-left:32%;">This MUST be
+store_rabbitv3.</p>
+
+<p style="margin-left:22%;">schema=&lt;schema_name&gt;</p>
+
+<p style="margin-left:32%;">The name of the metric group,
+independent of the host name.</p>
+
+<p style="margin-left:22%;">policy=&lt;policy&gt;</p>
+
+<p style="margin-left:32%;">Name of the policy filtering
+output.</p>
+
+
+<p style="margin-left:22%;">container=&lt;container&gt;</p>
+
+<p style="margin-left:32%;">The container will be used in
+the routing key. The current routing key patterns is:
+&lt;root&gt;.&lt;container&gt;.&lt;schema&gt;.&lt;metric_name_amqp&gt;.&lt;producer_name&gt;</p>
+
+<p style="margin-left:32%; margin-top: 1em">Use a unique
+container parameter for different metric sets coming from
+different sampler (e.g., do not use the same container for
+procstat and meminfo); however, use the same container for
+the same metric set coming from all hosts (e.g., for all
+meminfo).</p>
+
+<a name="AMQ event contents"></a>
+<h2>AMQ event contents</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">This store
+generates rabbitmq events. The message in each event is just
+the metric value in string form. The message properties of
+each event encode everything else.</p>
+
+<p style="margin-left:11%; margin-top: 1em">The properties
+follow the AMQP standard, with LDMS specific
+interpretations:</p>
+
+<p style="margin-left:22%;">timestamp</p>
+
+<p style="margin-left:32%;">The sample collection time in
+MICROSECONDS UTC. Divide by 1,000,000 to get seconds
+UTC.</p>
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="22%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em" valign="top">type</p></td>
+<td width="1%"></td>
+<td width="68%">
+
+
+<p style="margin-top: 1em" valign="top">The ldms metric
+data type.</p></td>
+<tr valign="top" align="left">
+<td width="22%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em" valign="top">app_id</p></td>
+<td width="1%"></td>
+<td width="68%">
+
+
+<p style="margin-top: 1em" valign="top">The app_id is the
+integer component_id, if it has been defined by the
+sampler.</p> </td>
+</table>
+
+<a name="Optional AMQ event contents"></a>
+<h2>Optional AMQ event contents</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">These fields
+and headers are present if extraprops=y is configured. <br>
+content_type</p>
+
+<p style="margin-left:22%;">&lt;&quot;text/plain&quot;&gt;
+for all.</p>
+
+<p style="margin-left:11%;">reply_to</p>
+
+<p style="margin-left:22%;">The producer name.</p>
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em" valign="top">metric</p></td>
+<td width="2%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">The label
+registered by the sampler plugin, which might be
+anything.</p> </td>
+</table>
+
+<p style="margin-left:11%;">metric_name_amqp</p>
+
+<p style="margin-left:22%;">The label modified to work as a
+routing key, not necessarily easily read.</p>
+
+<p style="margin-left:11%;">metric_name_least</p>
+
+<p style="margin-left:22%;">The label modified to work as a
+programming variable name, possibly shortened and including
+a hash suffix. Not expected to be fully human-readable in
+all cases. It will be the same across runs for metric sets
+whose content labels do not vary across runs.</p>
+
+<p style="margin-left:11%;">container</p>
+
+<p style="margin-left:22%;">The container configuration
+name.</p>
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em" valign="top">schema</p></td>
+<td width="2%"></td>
+<td width="46%">
+
+
+<p style="margin-top: 1em" valign="top">The schema
+configuration name.</p></td>
+<td width="32%">
+</td>
+</table>
+
+<a name="PAYLOAD FORMAT"></a>
+<h2>PAYLOAD FORMAT</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">Payloads are
+ASCII formatted.</p>
+
+<p style="margin-left:11%; margin-top: 1em">Scalar values
+are formatted in obvious C ways to ensure full precision is
+retained. Each is a doublet: type,value</p>
+
+<p style="margin-left:11%; margin-top: 1em">Array values
+are formatted as comma separated lists:
+type,array-length,value[,value]*.</p>
+
+<p style="margin-left:11%; margin-top: 1em">Char array
+values omit the commas in the value list, giving the
+appearance of a string. Note however that there may be
+embedded nul characters.</p>
+
+<a name="NOTES"></a>
+<h2>NOTES</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">The semantics
+of LDMS messages are not an extremely close match to network
+mail and news messages. The interpretations on message
+properties used here may be subject to change in major
+releases of LDMS.</p>
+
+<p style="margin-left:11%; margin-top: 1em">The
+authentication to AMQP server uses the SASL plaintext
+method. In HPC environments this is normally secure.
+Additional options enabling encryption are likely to appear
+in future work at a cost in CPU. Normally, an amqp server
+federation member should be hosted on or very near the LDMS
+aggregator host.</p>
+
+<a name="BUGS"></a>
+<h2>BUGS</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">The periodic
+emission of meta metrics should be per (producer,metric)
+pair, but the store API is not yet sufficient to make this a
+scalable and efficient operation. In the meanwhile, meta
+metrics are emitted on first definition and assumed to be
+identical for a metric set across all producers. The special
+case of component_id (if present) is handled correctly when
+extraprops=y is configured.</p>
+
+<a name="EXAMPLES"></a>
+<h2>EXAMPLES</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">See the LDMS
+test script ldms_local_amqptest.sh.</p>
+
+<a name="SEE ALSO"></a>
+<h2>SEE ALSO</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">ldmsd(8),
+rabbitmq-server(1), ldmsd_controller(8)</p>
+<hr>
+</body>
+</html>

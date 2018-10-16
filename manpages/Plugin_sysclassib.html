@@ -1,0 +1,114 @@
+<!-- Creator     : groff version 1.19.2 -->
+<!-- CreationDate: Mon Oct 15 19:33:47 2018 -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+"http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta name="generator" content="groff -Thtml, see www.gnu.org">
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<meta name="Content-Style" content="text/css">
+<style type="text/css">
+       p     { margin-top: 0; margin-bottom: 0; }
+       pre   { margin-top: 0; margin-bottom: 0; }
+       table { margin-top: 0; margin-bottom: 0; }
+</style>
+<title>man</title>
+
+</head>
+<body>
+
+<h1 align=center>man</h1>
+
+<a href="#NAME">NAME</a><br>
+<a href="#SYNOPSIS">SYNOPSIS</a><br>
+<a href="#DESCRIPTION">DESCRIPTION</a><br>
+<a href="#CONFIGURATION ATTRIBUTE SYNTAX">CONFIGURATION ATTRIBUTE SYNTAX</a><br>
+<a href="#BUGS">BUGS</a><br>
+<a href="#EXAMPLES">EXAMPLES</a><br>
+<a href="#SEE ALSO">SEE ALSO</a><br>
+
+<hr>
+
+
+<a name="NAME"></a>
+<h2>NAME</h2>
+
+
+
+<p style="margin-left:11%; margin-top: 1em">Plugin_sysclassib
+- man page for the LDMS sysclassib plugin</p>
+
+<a name="SYNOPSIS"></a>
+<h2>SYNOPSIS</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">Within
+ldmsd_controller or in a configuration file <br>
+config name=sysclassib [ &lt;attr&gt; = &lt;value&gt; ]</p>
+
+<a name="DESCRIPTION"></a>
+<h2>DESCRIPTION</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">The sysclassib
+plugin provides IB metric information in raw and rate (per
+second) forms.</p>
+
+<a name="CONFIGURATION ATTRIBUTE SYNTAX"></a>
+<h2>CONFIGURATION ATTRIBUTE SYNTAX</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">The sysclassib
+plugin uses the sampler_base base class. This man page
+covers only the configuration attributes, or those with
+default values, specific to the this plugin; see
+ldms_sampler_base.man for the attributes of the base class.
+<b><br>
+
+config</b>name=&lt;plugin_name&gt;<b>[schema=&lt;sname&gt;]</b>ports=&lt;ports&gt;<b>[metrics_type=&lt;mtype&gt;]</b></p>
+
+<p style="margin-left:22%;">configuration line <br>
+name=&lt;plugin_name&gt;</p>
+
+<p style="margin-left:32%;">This MUST be sysclassib.</p>
+
+
+<p style="margin-left:22%;">metrics_type=&lt;metrics_type&gt;</p>
+
+<p style="margin-left:32%;">Values are 0 or 1. 0 = counter
+data only. 1 = include rate data (per second) in addition.
+Default is 0.</p>
+
+<p style="margin-left:22%;">ports=&lt;ports&gt;</p>
+
+<p style="margin-left:32%;">CSV list of the form
+CARD1.PORT1,CARD2.PORT2. Default is all discovered
+values.</p>
+
+<a name="BUGS"></a>
+<h2>BUGS</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">No known
+bugs.</p>
+
+<a name="EXAMPLES"></a>
+<h2>EXAMPLES</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">Within
+ldmsd_controller or a configuration file: <br>
+load name=sysclassib <br>
+config name=sysclassib component_id=1 producer=vm1_1
+instance=vm1_1/sysclassib metric_type=1 <br>
+start name=sysclassib interval=1000000 offset=0</p>
+
+<a name="SEE ALSO"></a>
+<h2>SEE ALSO</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">ldms(7),
+Plugin_procnetdev(7), ldms_sampler_base(7)</p>
+<hr>
+</body>
+</html>

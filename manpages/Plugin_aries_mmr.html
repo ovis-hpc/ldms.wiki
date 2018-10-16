@@ -1,0 +1,281 @@
+<!-- Creator     : groff version 1.19.2 -->
+<!-- CreationDate: Mon Oct 15 19:33:44 2018 -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+"http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta name="generator" content="groff -Thtml, see www.gnu.org">
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<meta name="Content-Style" content="text/css">
+<style type="text/css">
+       p     { margin-top: 0; margin-bottom: 0; }
+       pre   { margin-top: 0; margin-bottom: 0; }
+       table { margin-top: 0; margin-bottom: 0; }
+</style>
+<title>man</title>
+
+</head>
+<body>
+
+<h1 align=center>man</h1>
+
+<a href="#NAME">NAME</a><br>
+<a href="#SYNOPSIS">SYNOPSIS</a><br>
+<a href="#DESCRIPTION">DESCRIPTION</a><br>
+<a href="#CONFIGURATION ATTRIBUTE SYNTAX">CONFIGURATION ATTRIBUTE SYNTAX</a><br>
+<a href="#NOTES">NOTES</a><br>
+<a href="#BUGS">BUGS</a><br>
+<a href="#EXAMPLES">EXAMPLES</a><br>
+<a href="#SEE ALSO">SEE ALSO</a><br>
+
+<hr>
+
+
+<a name="NAME"></a>
+<h2>NAME</h2>
+
+
+
+<p style="margin-left:11%; margin-top: 1em">Plugin_aries_mmr
+- man page for the aries_mmr sampler and variants.</p>
+
+<a name="SYNOPSIS"></a>
+<h2>SYNOPSIS</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">Within
+ldmsd_controller or in a configuration file <br>
+config name=aries_mmr [ &lt;attr&gt; = &lt;value&gt; ] <br>
+config name=aries_nic_mmr [ &lt;attr&gt; = &lt;value&gt; ]
+<br>
+config name=aries_rtr_mmr [ &lt;attr&gt; = &lt;value&gt;
+]</p>
+
+<a name="DESCRIPTION"></a>
+<h2>DESCRIPTION</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">With LDMS
+(Lightweight Distributed Metric Service), plugins for the
+ldmsd (ldms daemon) are configured via ldmsd_controller or a
+configuration file. The aries_XXX_mmr sampler variants.
+provides aries network counter information. The particular
+counters to be read are specified by configuration files. No
+functional combinations of the counters are supported
+(.i.e., does not sum or scale values).</p>
+
+<p style="margin-left:11%; margin-top: 1em">The
+aries_XXX_mmr samplers depend on Cray&rsquo;s libgpcd, built
+with aries options. This library is currently unreleased and
+you cannot build this sampler if you do not have the
+libraries and headers. If you have the code to build the
+library, be sure to build with <b>CFLAGS=-fPIC</b></p>
+
+<p style="margin-left:11%; margin-top: 1em">The difference
+between the variants is that aries_nic_mmr will skip any
+counters in the inputfile that do NOT begin with AR_NIC_;
+aries_rtr_mmr does the opposite; and aries_mmr does NO name
+filtering. You can run all 3 simultaneously.</p>
+
+<p style="margin-left:11%; margin-top: 1em">Different types
+of metrics are added to separate gpcd_contexts. The order of
+the metrics in the output is the contexts in a particular
+order, with the metrics in each context as they are
+specified in the file.</p>
+
+<p style="margin-left:11%; margin-top: 1em">For the config
+file, all counter names must be fully spelled out (i.e.,
+does not resolve the shorthand given in the documentation
+for the counters).</p>
+
+<p style="margin-left:11%; margin-top: 1em">To build the
+aries_mmr sampler, build with the following flags:
+<b>--enable-aries_mmr
+--with-aries-libgpcd=&lt;full_path_to_libgpcd.a&gt;,&lt;full_path_to_lib_gpcd.h&gt;</b></p>
+
+<a name="CONFIGURATION ATTRIBUTE SYNTAX"></a>
+<h2>CONFIGURATION ATTRIBUTE SYNTAX</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">The aries_mmr
+plugin uses the sampler_base base class. This man page
+covers only the configuration attributes, or those with
+default values, specific to the this plugin; see
+ldms_sampler_base.man for the attributes of the base
+class.</p>
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em" valign="top"><b>config</b></p></td>
+<td width="2%"></td>
+<td width="78%">
+
+
+
+<p style="margin-top: 1em" valign="top">name=&lt;plugin_name&gt;
+file=&lt;file&gt; [aries_rtr_id=&lt;rtrid&gt;
+schema=&lt;sname&gt;]</p> </td>
+</table>
+
+<p style="margin-left:22%;">configuration line <br>
+name=&lt;plugin_name&gt;</p>
+
+<p style="margin-left:32%;">This MUST be aries_mmr,
+aries_nic_mmr, or aries_rtr_mmr.</p>
+
+<p style="margin-left:22%;">schema=&lt;sname&gt;</p>
+
+<p style="margin-left:32%;">Optional schema name. It is
+intended that the same sampler on different nodes with
+different metrics have a different schema. This will default
+to cray_aries_r or cray_gemini_r as appropriate, if
+unspecified.</p>
+
+<p style="margin-left:22%;">aries_rtr_id=&lt;rtrid&gt;</p>
+
+<p style="margin-left:32%;">Optional aries router
+identifier. Defaults to 0 length string.</p>
+
+<p style="margin-left:22%;">file=&lt;file&gt;</p>
+
+<p style="margin-left:32%;">Configuration file of aries
+performance counter names that will be added in exactly as
+they are specified. At least one file must be specified.</p>
+
+<a name="NOTES"></a>
+<h2>NOTES</h2>
+
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">This is entirely
+independent of the cray_aries_r_sampler.</p></td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">At the moment, no
+functions of the data (either in the sampler or in a store)
+are supported.</p></td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">Counters whose
+names do not resolve are left out.</p></td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">If you start this
+sampler on a node for which the counters cannot be obtained
+(e.g., an external login node), the set may still get
+created, however the sample function will fail and the
+plugin will be stopped.</p></td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">A non-sampler,
+standalone version of this code is in the Source in
+util/aries/mmr_reader. It is not built via the build.</p></td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">These samplers may
+change at any time.</p></td>
+</table>
+
+<a name="BUGS"></a>
+<h2>BUGS</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">No known
+bugs.</p>
+
+<a name="EXAMPLES"></a>
+<h2>EXAMPLES</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">&gt; cat
+metrics.txt <br>
+#RAW METRICS <br>
+AR_NIC_NETMON_ORB_EVENT_CNTR_REQ_FLITS</p>
+
+
+<p style="margin-left:11%; margin-top: 1em">AR_NIC_RSPMON_NPT_EVENT_CNTR_NL_FLITS
+<br>
+# this is a test <br>
+AR_RTR_1_2_INQ_PRF_INCOMING_FLIT_VC0</p>
+
+<p style="margin-left:11%; margin-top: 1em">load
+name=aries_mmr <br>
+config name=aries_mmr producer=localhost2
+instance=localhost2/aries_mmr schema=aries_mmr
+file=/home/XXX/metrics.txt <br>
+start name=aries_mmr interval=1000000</p>
+
+<p style="margin-left:11%; margin-top: 1em">&gt; ldms_ls
+localhost2/aries_mmr: consistent, last update: Wed Oct 28
+08:48:36 2015 [153343us] <br>
+u64 0 AR_RTR_1_2_INQ_PRF_INCOMING_FLIT_VC0 <br>
+u64 5968204876 AR_NIC_RSPMON_NPT_EVENT_CNTR_NL_FLITS <br>
+u64 4182142522 AR_NIC_NETMON_ORB_EVENT_CNTR_REQ_FLITS</p>
+
+<a name="SEE ALSO"></a>
+<h2>SEE ALSO</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">ldmsd(8),
+ldms_sampler_base(7), Plugin_cray_sampler_variants(7),
+Plugin_aries_linkstatus(7), ldms_quickstart(7),
+ldmsd_controller(8)</p>
+<hr>
+</body>
+</html>

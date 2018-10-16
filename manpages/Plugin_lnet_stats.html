@@ -1,0 +1,135 @@
+<!-- Creator     : groff version 1.19.2 -->
+<!-- CreationDate: Mon Oct 15 19:33:45 2018 -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+"http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta name="generator" content="groff -Thtml, see www.gnu.org">
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<meta name="Content-Style" content="text/css">
+<style type="text/css">
+       p     { margin-top: 0; margin-bottom: 0; }
+       pre   { margin-top: 0; margin-bottom: 0; }
+       table { margin-top: 0; margin-bottom: 0; }
+</style>
+<title>man</title>
+
+</head>
+<body>
+
+<h1 align=center>man</h1>
+
+<a href="#NAME">NAME</a><br>
+<a href="#SYNOPSIS">SYNOPSIS</a><br>
+<a href="#DESCRIPTION">DESCRIPTION</a><br>
+<a href="#CONFIGURATION ATTRIBUTE SYNTAX">CONFIGURATION ATTRIBUTE SYNTAX</a><br>
+<a href="#BUGS">BUGS</a><br>
+<a href="#EXAMPLES">EXAMPLES</a><br>
+<a href="#SEE ALSO">SEE ALSO</a><br>
+
+<hr>
+
+
+<a name="NAME"></a>
+<h2>NAME</h2>
+
+
+
+<p style="margin-left:11%; margin-top: 1em">Plugin_lnet_stats
+- man page for the LDMS lnet_stats plugin</p>
+
+<a name="SYNOPSIS"></a>
+<h2>SYNOPSIS</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">Within ldmsctl
+<br>
+ldmsctl&gt; config name=lnet_stats [
+&lt;attr&gt;=&lt;value&gt; ]</p>
+
+<a name="DESCRIPTION"></a>
+<h2>DESCRIPTION</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">With LDMS
+(Lightweight Distributed Metric Service), plugins for the
+ldmsd (ldms daemon) are configured via ldmsd_controller or a
+configuration file. The lnet_stats plugin provides memory
+info from /proc/sys/lnet/stats or equivalent.</p>
+
+<a name="CONFIGURATION ATTRIBUTE SYNTAX"></a>
+<h2>CONFIGURATION ATTRIBUTE SYNTAX</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">The lnet_stats
+plugin uses the sampler_base base class. This man page
+covers only the configuration attributes, or those with
+default values, specific to the this plugin; see
+ldms_sampler_base.man for the attributes of the base
+class.</p>
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em" valign="top"><b>config</b></p></td>
+<td width="2%"></td>
+<td width="78%">
+
+
+
+<p style="margin-top: 1em" valign="top">name=&lt;plugin_name&gt;
+[schema=&lt;sname&gt; file=&lt;stats_path&gt;]</p></td>
+</table>
+
+<p style="margin-left:22%;">ldmsctl configuration line <br>
+name=&lt;plugin_name&gt;</p>
+
+<p style="margin-left:32%;">This MUST be lnet_stats.</p>
+
+<p style="margin-left:22%;">schema=&lt;schema&gt;</p>
+
+<p style="margin-left:32%;">Optional schema name. It is
+intended that the same sampler on different nodes with
+different metrics have a different schema. If not specified,
+will default to &lsquo;lnet_stats&lsquo;.</p>
+
+<p style="margin-left:22%;">file=&lt;stats_path&gt;</p>
+
+<p style="margin-left:32%;">Optional full path name of
+stats file if not in default location.</p>
+
+<a name="BUGS"></a>
+<h2>BUGS</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">Assumes file
+name instead of looking it up from the Lustre runtime
+libraries, to avoid compile time dependence on Lustre. This
+will not be fixed. Does not define meta metrics as it
+should.</p>
+
+<a name="EXAMPLES"></a>
+<h2>EXAMPLES</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">Within
+ldmsd_controller or a configuration file: <br>
+load name=lnet_stats <br>
+config name=lnet_stats producer=vm1_1
+instance=vm1_1/lnet_stats component_id=10 <br>
+start name=lnet_stats interval=1000000</p>
+
+<a name="SEE ALSO"></a>
+<h2>SEE ALSO</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">ldmsd(8),
+ldms_quickstart(7), ldmsd_controller(8),
+ldms_sampler_base(7)</p>
+<hr>
+</body>
+</html>

@@ -1,0 +1,544 @@
+<!-- Creator     : groff version 1.19.2 -->
+<!-- CreationDate: Mon Oct 15 19:33:47 2018 -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+"http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta name="generator" content="groff -Thtml, see www.gnu.org">
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<meta name="Content-Style" content="text/css">
+<style type="text/css">
+       p     { margin-top: 0; margin-bottom: 0; }
+       pre   { margin-top: 0; margin-bottom: 0; }
+       table { margin-top: 0; margin-bottom: 0; }
+</style>
+<title>man</title>
+
+</head>
+<body>
+
+<h1 align=center>man</h1>
+
+<a href="#NAME">NAME</a><br>
+<a href="#SYNOPSIS">SYNOPSIS</a><br>
+<a href="#DESCRIPTION">DESCRIPTION</a><br>
+<a href="#STORE_SOS INIT CONFIGURATION ATTRIBUTE SYNTAX">STORE_SOS INIT CONFIGURATION ATTRIBUTE SYNTAX</a><br>
+<a href="#STRGP_ADD ATTRIBUTE SYNTAX">STRGP_ADD ATTRIBUTE SYNTAX</a><br>
+<a href="#USING SOS COMMANDS TO MANAGE PARTITIONS">USING SOS COMMANDS TO MANAGE PARTITIONS</a><br>
+<a href="#USING SOS COMMANDS TO LOOK AT DATA IN A PARTITION">USING SOS COMMANDS TO LOOK AT DATA IN A PARTITION</a><br>
+<a href="#NOTES">NOTES</a><br>
+<a href="#BUGS">BUGS</a><br>
+<a href="#EXAMPLES">EXAMPLES</a><br>
+<a href="#SEE ALSO">SEE ALSO</a><br>
+
+<hr>
+
+
+<a name="NAME"></a>
+<h2>NAME</h2>
+
+
+
+<p style="margin-left:11%; margin-top: 1em">Plugin_store_sos
+- man page for the LDMS store_sos plugin</p>
+
+<a name="SYNOPSIS"></a>
+<h2>SYNOPSIS</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">Within
+ldmsd_controller script: <br>
+ldmsd_controller&gt; load name=store_sos <br>
+ldmsd_controller&gt; config name=store_sos path=path <br>
+ldmsd_controller&gt; strgp_add plugin=store_sos [
+&lt;attr&gt; = &lt;value&gt; ]</p>
+
+<a name="DESCRIPTION"></a>
+<h2>DESCRIPTION</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">With LDMS
+(Lightweight Distributed Metric Service), store plugins for
+the ldmsd (ldms daemon) are configured via the
+ldmsd_controller. The store_sos plugin is a sos store.</p>
+
+<p style="margin-left:11%; margin-top: 1em">To build the
+store_sos, build with the following flag:
+<b>--enable_sos</b></p>
+
+<a name="STORE_SOS INIT CONFIGURATION ATTRIBUTE SYNTAX"></a>
+<h2>STORE_SOS INIT CONFIGURATION ATTRIBUTE SYNTAX</h2>
+
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em" valign="top"><b>config</b></p></td>
+<td width="2%"></td>
+<td width="46%">
+
+
+
+<p style="margin-top: 1em" valign="top">name=&lt;plugin_name&gt;
+path=&lt;path&gt;</p> </td>
+<td width="32%">
+</td>
+</table>
+
+<p style="margin-left:22%;">ldmsd_controller configuration
+line <br>
+name=&lt;plugin_name&gt;</p>
+
+<p style="margin-left:32%;">This MUST be store_sos.</p>
+
+<p style="margin-left:22%;">path=&lt;path&gt;</p>
+
+<p style="margin-left:32%;">The store will be put into a
+directory whose root is specified by the path argument. This
+directory must exist; the store will be created. The full
+path to the store will be &lt;path&gt;/&lt;container&gt;.
+The schema(s) determine the schemas of the data base.
+Container and schema are set when the strgp is added.</p>
+
+<a name="STRGP_ADD ATTRIBUTE SYNTAX"></a>
+<h2>STRGP_ADD ATTRIBUTE SYNTAX</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">The strgp_add
+sets the policies being added. This line identifies the
+container and schema for a store. <b><br>
+strgp_add</b></p>
+
+<p style="margin-left:22%;">plugin=store_sos
+name=&lt;policy_name&gt; schema=&lt;schema&gt;
+container=&lt;container&gt; <br>
+ldmsd_controller strgp_add line <br>
+plugin=&lt;plugin_name&gt;</p>
+
+<p style="margin-left:32%;">This MUST be store_sos.</p>
+
+<p style="margin-left:22%;">name=&lt;policy_name&gt;</p>
+
+<p style="margin-left:32%;">The policy name for this
+strgp.</p>
+
+
+<p style="margin-left:22%;">container=&lt;container&gt;</p>
+
+<p style="margin-left:32%;">The container and schema define
+the store as described above (see path).</p>
+
+<p style="margin-left:22%;">schema=&lt;schema&gt;</p>
+
+<p style="margin-left:32%;">The container and schema define
+the store as described above (see path). You can have
+multiples of the same path and container, but with different
+schema (which means they will have different metrics) and
+they will be stored in the same store.</p>
+
+<a name="USING SOS COMMANDS TO MANAGE PARTITIONS"></a>
+<h2>USING SOS COMMANDS TO MANAGE PARTITIONS</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">Some of the
+basic sos commands are given below. SOS tools will be built
+into XXX. Any commands given with no argument, will return
+usage info. <b><br>
+sos_part_query</b></p>
+
+<p style="margin-left:22%;">&lt;container&gt; <br>
+List the partitions defined in a container.</p>
+
+<p style="margin-left:11%;"><b>sos_part_create</b></p>
+
+<p style="margin-left:22%;">-C &lt;path&gt;
+[&lt;attr&gt;=&lt;value&gt;] part_name <br>
+Create a partition. <b><br>
+-C</b> <i>&lt;path&gt;</i></p>
+
+<p style="margin-left:32%;">Path to the container</p>
+
+<p style="margin-left:22%;"><b>-s</b> <i>state</i></p>
+
+<p style="margin-left:32%;">State of the new partition
+(case insensitive). Default is OFFLINE. Optional parameter.
+Valid options are:</p>
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="22%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="9%"></td>
+<td width="68%">
+
+
+<p style="margin-top: 1em" valign="top">PRIMARY: all new
+allocations go in this partition</p></td>
+<tr valign="top" align="left">
+<td width="22%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="9%"></td>
+<td width="68%">
+
+
+<p style="margin-top: 1em" valign="top">ONLINE: objects are
+accessible, but the partition does not grow</p></td>
+<tr valign="top" align="left">
+<td width="22%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="9%"></td>
+<td width="68%">
+
+
+<p style="margin-top: 1em" valign="top">OFFLINE: object
+references are invalid; the partition may be moved or
+deleted.</p> </td>
+</table>
+
+<p style="margin-left:22%;"><b>part_name</b></p>
+
+<p style="margin-left:32%;">Name of the partition</p>
+
+<p style="margin-left:11%;"><b>sos_part_delete</b></p>
+
+<p style="margin-left:22%;">-C &lt;path&gt; &lt;name&gt;
+<br>
+Delete a partition in a container. The partition must be in
+the OFFLINE state to be deleted. <b><br>
+-C</b> <i>&lt;path&gt;</i></p>
+
+<p style="margin-left:32%;">Path to the container</p>
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="22%"></td>
+<td width="6%">
+
+
+<p style="margin-top: 1em" valign="top"><b>name</b></p></td>
+<td width="4%"></td>
+<td width="31%">
+
+
+<p style="margin-top: 1em" valign="top">Name of the
+parition</p> </td>
+<td width="37%">
+</td>
+</table>
+
+<p style="margin-left:11%;"><b>sos_part_modify</b></p>
+
+<p style="margin-left:22%;">-C &lt;path&gt;
+[&lt;attr&gt;=&lt;value&gt;] part_name <br>
+Modify the state of a partition. <b><br>
+-C</b> <i>&lt;path&gt;</i></p>
+
+<p style="margin-left:32%;">Path to the container</p>
+
+<p style="margin-left:22%;"><b>-s</b> <i>state</i></p>
+
+<p style="margin-left:32%;">State of the new partition
+(case insensitive). Default is OFFLINE. Optional parameter.
+Valid options are:</p>
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="22%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="9%"></td>
+<td width="68%">
+
+
+<p style="margin-top: 1em" valign="top">PRIMARY: all new
+allocations go in this partition</p></td>
+<tr valign="top" align="left">
+<td width="22%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="9%"></td>
+<td width="68%">
+
+
+<p style="margin-top: 1em" valign="top">ONLINE: objects are
+accessible, but the partition does not grow</p></td>
+<tr valign="top" align="left">
+<td width="22%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="9%"></td>
+<td width="68%">
+
+
+<p style="margin-top: 1em" valign="top">OFFLINE: object
+references are invalid; the partition may be moved or
+deleted.</p> </td>
+</table>
+
+<p style="margin-left:22%;"><b>part_name</b></p>
+
+<p style="margin-left:32%;">Name of the partition</p>
+
+<p style="margin-left:11%;"><b>sos_part_move</b></p>
+
+<p style="margin-left:22%;">Move a partition to another
+storage location. -C &lt;path&gt; -p &lt;new_path&gt;
+part_name <b><br>
+-C</b> <i>&lt;path&gt;</i></p>
+
+<p style="margin-left:32%;">Path to the container</p>
+
+<p style="margin-left:22%;"><b>-p</b>
+<i>&lt;new_path&gt;</i></p>
+
+<p style="margin-left:32%;">The new path.</p>
+
+<p style="margin-left:22%;"><b>part_name</b></p>
+
+<p style="margin-left:32%;">Name of the partition</p>
+
+<a name="USING SOS COMMANDS TO LOOK AT DATA IN A PARTITION"></a>
+<h2>USING SOS COMMANDS TO LOOK AT DATA IN A PARTITION</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">sos_cmd can be
+used to get data from an sos instance. Some relevant command
+options are below. Example usage is in the example section.
+<b><br>
+sos_cmd</b></p>
+
+<p style="margin-left:22%;">-C &lt;path&gt; -l <br>
+Print a directory of the schemas. <b><br>
+-C</b> <i>&lt;path&gt;</i></p>
+
+<p style="margin-left:32%;">Path to the container</p>
+
+<p style="margin-left:11%;"><b>sos_cmd</b></p>
+
+<p style="margin-left:22%;">-C &lt;path&gt; -i <br>
+Show debug information for the container <b><br>
+-C</b> <i>&lt;path&gt;</i></p>
+
+<p style="margin-left:32%;">Path to the container</p>
+
+<p style="margin-left:11%;"><b>sos_cmd</b></p>
+
+<p style="margin-left:22%;">-C &lt;path&gt; -q -S
+&lt;schema&gt; -X &lt;index&gt; -V &lt;var1&gt; -V
+&lt;var2&gt;.... <br>
+Print data from a container <b><br>
+-C</b> <i>&lt;path&gt;</i></p>
+
+<p style="margin-left:32%;">Path to the container</p>
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="22%"></td>
+<td width="3%">
+
+
+<p style="margin-top: 1em" valign="top"><b>-q</b></p></td>
+<td width="7%"></td>
+<td width="20%">
+
+
+<p style="margin-top: 1em" valign="top">Used to query</p></td>
+<td width="48%">
+</td>
+</table>
+
+<p style="margin-left:22%;"><b>-S</b>
+<i>&lt;schema&gt;</i></p>
+
+<p style="margin-left:32%;">Schema querying against</p>
+
+<p style="margin-left:22%;"><b>-X</b>
+<i>&lt;index&gt;</i></p>
+
+<p style="margin-left:32%;">Variable that is indexed to use
+in the query.</p>
+
+<p style="margin-left:22%;"><b>-V</b>
+<i>&lt;var&gt;</i></p>
+
+<p style="margin-left:32%;">One or more vars to output.</p>
+
+<a name="NOTES"></a>
+<h2>NOTES</h2>
+
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">The configuration
+lines do not allow specification of the partition, that is
+done automatically (by default this is the epoch
+timestamp).</p> </td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">Management of
+partitions is done outside of LDMS (e.g., cron script that
+calls creation of new partitions and changes from PRIMARY to
+ACTIVE).</p> </td>
+</table>
+
+<a name="BUGS"></a>
+<h2>BUGS</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">No known
+bugs.</p>
+
+<a name="EXAMPLES"></a>
+<h2>EXAMPLES</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em"><b>Configuring
+store_sos:</b> <br>
+ldmsd_controller&gt; load name=store_sos <br>
+ldmsd_controller&gt; config name=store_sos
+path=/XXX/storedir <br>
+ldmsd_controller&gt; strgp_add name=sos_mem_policy
+plugin=store_sos container=sos schema=meminfo</p>
+
+<p style="margin-left:11%; margin-top: 1em"><b>Querying a
+container&rsquo;s partitions:</b> <br>
+$ sos_part /NVME/0/SOS_ROOT/Test <br>
+Partition Name RefCount Status Size Modified Accessed Path
+<br>
+-------------------- -------- ---------------- --------
+---------------- ---------------- ---------------- <br>
+00000000 3 ONLINE 1M 2015/08/25 13:49 2015/08/25 13:51
+/SOS_STAGING/Test <br>
+00000001 3 ONLINE 2M 2015/08/25 11:54 2015/08/25 13:51
+/NVME/0/SOS_ROOT/Test <br>
+00000002 3 ONLINE 2M 2015/08/25 11:39 2015/08/25 13:51
+/NVME/0/SOS_ROOT/Test <br>
+00000003 3 ONLINE PRIMARY 2M 2015/08/25 11:39 2015/08/25
+13:51 /NVME/0/SOS_ROOT/Test</p>
+
+<p style="margin-left:11%; margin-top: 1em"><b>Looking at a
+container&rsquo;s directory:</b> <br>
+Variables that are options for -X in the sos_cmd will have
+indexed = 1 <br>
+$ sos_cmd -C /NVME/0/LDMS -l <br>
+schema : <br>
+name : aries_nic_mmr <br>
+schema_sz : 1944 <br>
+obj_sz : 192 <br>
+id : 129 <br>
+-attribute : timestamp <br>
+type : TIMESTAMP <br>
+idx : 0 <br>
+indexed : 1 <br>
+offset : 8 <br>
+-attribute : comp_time <br>
+type : UINT64 <br>
+idx : 1 <br>
+indexed : 1 <br>
+offset : 16 <br>
+-attribute : job_time <br>
+type : UINT64 <br>
+idx : 2 <br>
+indexed : 1 <br>
+offset : 24 <br>
+-attribute : component_id <br>
+type : UINT64 <br>
+idx : 3 <br>
+indexed : 0 <br>
+offset : 32 <br>
+-attribute : job_id <br>
+type : UINT64 <br>
+idx : 4 <br>
+indexed : 0 <br>
+offset : 40 <br>
+-attribute : AR_NIC_NETMON_ORB_EVENT_CNTR_REQ_PKTS <br>
+type : UINT64 <br>
+idx : 5 <br>
+indexed : 0 <br>
+offset : 48 <br>
+-attribute : AR_NIC_NETMON_ORB_EVENT_CNTR_REQ_FLITS <br>
+type : UINT64 <br>
+idx : 6 <br>
+indexed : 0 <br>
+offset : 56 <br>
+-attribute : AR_NIC_NETMON_ORB_EVENT_CNTR_REQ_STALLED <br>
+type : UINT64 <br>
+idx : 7 <br>
+indexed : 0 <br>
+offset : 64 <br>
+...</p>
+
+<p style="margin-left:11%; margin-top: 1em"><b>Looking at
+variable values in a container:</b> <br>
+$ sos_cmd -C /NVME/0/LDMS -q -S aries_nic_mmr -X timestamp
+-V timestamp -V AR_NIC_NETMON_ORB_EVENT_CNTR_REQ_PKTS <br>
+timestamp AR_NIC_NETMON_ORB_EVENT_CNTR_REQ_PKTS <br>
+-------------------------------- ------------------ <br>
+1447449560.003480 1642207034 <br>
+1447449630.002155 1642213993 <br>
+1447449630.003115 88703749 <br>
+1447449630.003673 74768272 <br>
+1447449640.002818 74768367 <br>
+1447449640.003201 88703844 <br>
+1447449640.003249 1642214024 <br>
+1447449650.002885 74768402 <br>
+1447449650.003263 1642214059 <br>
+1447449650.003325 88703874 <br>
+1447449660.002954 74768511 <br>
+1447449660.003308 1642214174 <br>
+1447449660.003444 88703993 <br>
+1447449670.003015 74768547 <br>
+1447449670.003361 1642214205 <br>
+1447449670.003601 88704024 <br>
+1447449680.003081 74768582</p>
+
+<a name="SEE ALSO"></a>
+<h2>SEE ALSO</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">ldms(7),
+Plugin_store_csv(7)</p>
+<hr>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!-- Creator     : groff version 1.19.2 -->
+<!-- CreationDate: Mon Oct 15 19:33:46 2018 -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+"http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta name="generator" content="groff -Thtml, see www.gnu.org">
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<meta name="Content-Style" content="text/css">
+<style type="text/css">
+       p     { margin-top: 0; margin-bottom: 0; }
+       pre   { margin-top: 0; margin-bottom: 0; }
+       table { margin-top: 0; margin-bottom: 0; }
+</style>
+<title>man</title>
+
+</head>
+<body>
+
+<h1 align=center>man</h1>
+
+<a href="#NAME">NAME</a><br>
+<a href="#SYNOPSIS">SYNOPSIS</a><br>
+<a href="#DESCRIPTION">DESCRIPTION</a><br>
+<a href="#STRGP_ADD ATTRIBUTE SYNTAX">STRGP_ADD ATTRIBUTE SYNTAX</a><br>
+<a href="#NOTES">NOTES</a><br>
+<a href="#BUGS">BUGS</a><br>
+<a href="#EXAMPLES">EXAMPLES</a><br>
+<a href="#SEE ALSO">SEE ALSO</a><br>
+
+<hr>
+
+
+<a name="NAME"></a>
+<h2>NAME</h2>
+
+
+
+<p style="margin-left:11%; margin-top: 1em">Plugin_store_flatfile
+- man page for the LDMS store_flatfile plugin</p>
+
+<a name="SYNOPSIS"></a>
+<h2>SYNOPSIS</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">Within
+ldmsd_controller script or a configuration file: <br>
+load name=store_flatfile <br>
+config name=store_flatfile path=datadir <br>
+strgp_add plugin=store_flatfile [ &lt;attr&gt; =
+&lt;value&gt; ]</p>
+
+<a name="DESCRIPTION"></a>
+<h2>DESCRIPTION</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">The flatfile
+store generates one file per metric with time, producer,
+component id, and value columns separated by spaces. The
+file name is $datadir/$container/$schema/$metric_name.</p>
+
+<a name="STRGP_ADD ATTRIBUTE SYNTAX"></a>
+<h2>STRGP_ADD ATTRIBUTE SYNTAX</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">The strgp_add
+sets the policies being added. This line determines the
+output files via identification of the container and schema.
+<b><br>
+strgp_add</b></p>
+
+<p style="margin-left:22%;">plugin=store_flatfile
+name=&lt;policy_name&gt; schema=&lt;schema&gt;
+container=&lt;container&gt; <br>
+ldmsd_controller strgp_add line <br>
+plugin=&lt;plugin_name&gt;</p>
+
+<p style="margin-left:32%;">This MUST be
+store_flatfile.</p>
+
+<p style="margin-left:22%;">name=&lt;policy_name&gt;</p>
+
+<p style="margin-left:32%;">The policy name for this
+strgp.</p>
+
+
+<p style="margin-left:22%;">container=&lt;container&gt;</p>
+
+<p style="margin-left:32%;">The container and the schema
+determine where the output files will be written (see path
+above). They also are used to match any action=custom
+configuration.node/meminfo.</p>
+
+<p style="margin-left:22%;">schema=&lt;schema&gt;</p>
+
+<p style="margin-left:32%;">The container and schema
+determines where the output files will be written (see path
+above).</p>
+
+<a name="NOTES"></a>
+<h2>NOTES</h2>
+
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">We expect to
+develop additional options controlling output files and
+output file format.</p></td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">Please note the
+argument changes from v2.</p></td>
+</table>
+
+<a name="BUGS"></a>
+<h2>BUGS</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">Numeric array
+metrics are not presently supported. There is a maximum of
+20 concurrent flatfile stores. The store is brittle to
+schema with multiple definitions, though it ought not to be.
+Unchanged meta-metrics are always written anyway. There is
+no option to quote string values, handle rollover, or handle
+buffering.</p>
+
+<a name="EXAMPLES"></a>
+<h2>EXAMPLES</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">Within
+ldmsd_controller or in a configuration file <br>
+load name=store_flatfile <br>
+config name=store_flatfile path=/XXX/datadir</p>
+
+<p style="margin-left:11%; margin-top: 1em"># log only
+Active from the meminfo sampler <br>
+strgp_add name=store_flatfile_meminfo plugin=store_flatfile
+schema=meminfo container=flat <br>
+strgp_prdcr_add name=store_flatfile_meminfo regex=localhost1
+<br>
+strgp_metric_add name=store_flatfile_meminfo metric=Active
+<br>
+strgp_start name=store_flatfile_meminfo regex=localhost1</p>
+
+<p style="margin-left:11%; margin-top: 1em"># log all from
+vmstat <br>
+strgp_add name=store_flatfile_vmstat plugin=store_flatfile
+schema=vmstat container=flat <br>
+strgp_prdcr_add name=store_flatfile_vmstat regex=localhost1
+<br>
+strgp_start name=store_flatfile_vmstat regex=localhost1</p>
+
+<a name="SEE ALSO"></a>
+<h2>SEE ALSO</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">ldmsd(8),
+ldms_quickstart(7), ldmsd_controller(8)</p>
+<hr>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!-- Creator     : groff version 1.19.2 -->
+<!-- CreationDate: Mon Oct 15 19:33:47 2018 -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+"http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta name="generator" content="groff -Thtml, see www.gnu.org">
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<meta name="Content-Style" content="text/css">
+<style type="text/css">
+       p     { margin-top: 0; margin-bottom: 0; }
+       pre   { margin-top: 0; margin-bottom: 0; }
+       table { margin-top: 0; margin-bottom: 0; }
+</style>
+<title>man</title>
+
+</head>
+<body>
+
+<h1 align=center>man</h1>
+
+<a href="#NAME">NAME</a><br>
+<a href="#SYNOPSIS">SYNOPSIS</a><br>
+<a href="#DESCRIPTION">DESCRIPTION</a><br>
+<a href="#OPTIONS">OPTIONS</a><br>
+<a href="#EXAMPLES">EXAMPLES</a><br>
+<a href="#NOTES">NOTES</a><br>
+<a href="#SEE ALSO">SEE ALSO</a><br>
+
+<hr>
+
+
+<a name="NAME"></a>
+<h2>NAME</h2>
+
+
+
+<p style="margin-left:11%; margin-top: 1em">ldms-plugins.sh
+&minus; Display information on installed LDMSD plugins.</p>
+
+<a name="SYNOPSIS"></a>
+<h2>SYNOPSIS</h2>
+
+
+
+<p style="margin-left:11%; margin-top: 1em">ldms-plugins.sh
+[OPTION] [NAME]</p>
+
+<a name="DESCRIPTION"></a>
+<h2>DESCRIPTION</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">The
+ldms-plugins.sh command is used to query ldmsd for
+information on installed plugins.</p>
+
+<a name="OPTIONS"></a>
+<h2>OPTIONS</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">If the NAME is
+specified, only information for that plugin is displayed.
+The names all, store, and sampler are interpreted as
+described in ldmsd(8).</p>
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="3%">
+
+
+<p style="margin-top: 1em" valign="top">-b</p></td>
+<td width="8%"></td>
+<td width="58%">
+
+
+<p style="margin-top: 1em" valign="top">Produce brief
+output, omitting usages.</p></td>
+<td width="20%">
+</td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="3%">
+
+
+<p style="margin-top: 1em" valign="top">-n</p></td>
+<td width="8%"></td>
+<td width="58%">
+
+
+<p style="margin-top: 1em" valign="top">Produce names
+only.</p> </td>
+<td width="20%">
+</td>
+</table>
+
+<a name="EXAMPLES"></a>
+<h2>EXAMPLES</h2>
+
+
+
+<p style="margin-left:11%; margin-top: 1em">ldms-plugins.sh
+-b</p>
+
+
+<p style="margin-left:11%; margin-top: 1em">ldms-plugins.sh
+vmstat</p>
+
+
+<p style="margin-left:11%; margin-top: 1em">ldms-plugins.sh
+-n sampler</p>
+
+
+<p style="margin-left:11%; margin-top: 1em">ldms-plugins.sh
+-n store</p>
+
+<a name="NOTES"></a>
+<h2>NOTES</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">Error messages
+from attempting to load plugins may appear if additionally
+needed libraries cannot be found. This is usually a bug in
+the setting of LD_LIBRARY_PATH.</p>
+
+<a name="SEE ALSO"></a>
+<h2>SEE ALSO</h2>
+
+ 
+<p style="margin-left:11%; margin-top: 1em">ldmsd(8)</p>
+<hr>
+</body>
+</html>

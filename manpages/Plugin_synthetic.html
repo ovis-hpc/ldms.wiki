@@ -1,0 +1,144 @@
+<!-- Creator     : groff version 1.19.2 -->
+<!-- CreationDate: Mon Oct 15 19:33:47 2018 -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+"http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta name="generator" content="groff -Thtml, see www.gnu.org">
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<meta name="Content-Style" content="text/css">
+<style type="text/css">
+       p     { margin-top: 0; margin-bottom: 0; }
+       pre   { margin-top: 0; margin-bottom: 0; }
+       table { margin-top: 0; margin-bottom: 0; }
+</style>
+<title>man</title>
+
+</head>
+<body>
+
+<h1 align=center>man</h1>
+
+<a href="#NAME">NAME</a><br>
+<a href="#SYNOPSIS">SYNOPSIS</a><br>
+<a href="#DESCRIPTION">DESCRIPTION</a><br>
+<a href="#CONFIGURATION ATTRIBUTE SYNTAX">CONFIGURATION ATTRIBUTE SYNTAX</a><br>
+<a href="#NOTES">NOTES</a><br>
+<a href="#BUGS">BUGS</a><br>
+<a href="#EXAMPLES">EXAMPLES</a><br>
+<a href="#SEE ALSO">SEE ALSO</a><br>
+
+<hr>
+
+
+<a name="NAME"></a>
+<h2>NAME</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">Plugin_fptrans
+- man page for the LDMS synthetic plugin</p>
+
+<a name="SYNOPSIS"></a>
+<h2>SYNOPSIS</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">Within
+ldmsd_controller or a configuration file: <br>
+config name=synthetic [ &lt;attr&gt;=&lt;value&gt; ]</p>
+
+<a name="DESCRIPTION"></a>
+<h2>DESCRIPTION</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">The synthetic
+plugin provides metrics yielding waves offset by
+component_id</p>
+
+<a name="CONFIGURATION ATTRIBUTE SYNTAX"></a>
+<h2>CONFIGURATION ATTRIBUTE SYNTAX</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">The fptrans
+plugin uses the sampler_base base class. This man page
+covers only the configuration attributes, or those with
+default values, specific to the this plugin; see
+ldms_sampler_base.man for the attributes of the base
+class.</p>
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em" valign="top"><b>config</b></p></td>
+<td width="2%"></td>
+<td width="78%">
+
+
+
+<p style="margin-top: 1em" valign="top">name=&lt;plugin_name&gt;
+[schema=&lt;sname&gt;] [origin=&lt;f&gt; height=&lt;f&gt;
+period=&lt;f&gt;]</p> </td>
+</table>
+
+<p style="margin-left:22%;">configuration line <br>
+name=&lt;plugin_name&gt;</p>
+
+<p style="margin-left:32%;">This MUST be synthetic</p>
+
+<p style="margin-left:22%;">schema=&lt;schema&gt;</p>
+
+<p style="margin-left:32%;">Optional schema name. It is
+intended that the same sampler on different nodes with
+different metrics have a different schema. If not specified,
+it will default to &lsquo;synthetic&lsquo;.</p>
+
+<p style="margin-left:22%;">origin=&lt;origin&gt;</p>
+
+<p style="margin-left:32%;">The zero time for periodic
+functions.</p>
+
+<p style="margin-left:22%;">height=&lt;height&gt;</p>
+
+<p style="margin-left:32%;">The amplitude of functions.</p>
+
+<p style="margin-left:22%;">period=&lt;period&gt;</p>
+
+<p style="margin-left:32%;">The function period.</p>
+
+<a name="NOTES"></a>
+<h2>NOTES</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">None.</p>
+
+<a name="BUGS"></a>
+<h2>BUGS</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">No known
+bugs.</p>
+
+<a name="EXAMPLES"></a>
+<h2>EXAMPLES</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">Within
+ldmsd_controller or a configuration file: <br>
+load name=synthetic <br>
+config name=synthetic producer=vm1_1
+instance=vm1_1/synthetic <br>
+start name=synthetic interval=1000000</p>
+
+<a name="SEE ALSO"></a>
+<h2>SEE ALSO</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">ldmsd(8),
+ldms_quickstart(7), ldmsd_controller(8),
+ldms_sampler_base(7)</p>
+<hr>
+</body>
+</html>

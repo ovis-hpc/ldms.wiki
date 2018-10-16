@@ -1,0 +1,856 @@
+<!-- Creator     : groff version 1.19.2 -->
+<!-- CreationDate: Mon Oct 15 19:33:47 2018 -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+"http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta name="generator" content="groff -Thtml, see www.gnu.org">
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<meta name="Content-Style" content="text/css">
+<style type="text/css">
+       p     { margin-top: 0; margin-bottom: 0; }
+       pre   { margin-top: 0; margin-bottom: 0; }
+       table { margin-top: 0; margin-bottom: 0; }
+</style>
+<title>man</title>
+
+</head>
+<body>
+
+<h1 align=center>man</h1>
+
+<a href="#NAME">NAME</a><br>
+<a href="#SYNOPSIS">SYNOPSIS</a><br>
+<a href="#DESCRIPTION">DESCRIPTION</a><br>
+<a href="#CONFIGURATION ATTRIBUTE SYNTAX">CONFIGURATION ATTRIBUTE SYNTAX</a><br>
+<a href="#STORE_FUNCTION_CSV CONFIGURATION FILE">STORE_FUNCTION_CSV CONFIGURATION FILE</a><br>
+<a href="#SUPPORTED FUNCTIONS">SUPPORTED FUNCTIONS</a><br>
+<a href="#STORE COLUMN ORDERING">STORE COLUMN ORDERING</a><br>
+<a href="#STRGP_ADD ATTRIBUTE SYNTAX">STRGP_ADD ATTRIBUTE SYNTAX</a><br>
+<a href="#NOTES">NOTES</a><br>
+<a href="#BUGS">BUGS</a><br>
+<a href="#EXAMPLES">EXAMPLES</a><br>
+<a href="#SEE ALSO">SEE ALSO</a><br>
+
+<hr>
+
+
+<a name="NAME"></a>
+<h2>NAME</h2>
+
+
+
+<p style="margin-left:11%; margin-top: 1em">Plugin_store_function_csv
+- man page for the LDMS store_function_csv plugin</p>
+
+<a name="SYNOPSIS"></a>
+<h2>SYNOPSIS</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">Within
+ldmsd_controller or a configuration file: <br>
+load name=store_function_csv <br>
+config name=store_function_csv [ &lt;attr&gt; =
+&lt;value&gt; ] <br>
+strgp_add plugin=store_function_csv [ &lt;attr&gt; =
+&lt;value&gt; ]</p>
+
+<a name="DESCRIPTION"></a>
+<h2>DESCRIPTION</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">With LDMS
+(Lightweight Distributed Metric Service), store plugins for
+the ldmsd (ldms daemon) are configured via the
+ldmsd_controller. The store_function_csv plugin is a CSV
+store.</p>
+
+<a name="CONFIGURATION ATTRIBUTE SYNTAX"></a>
+<h2>CONFIGURATION ATTRIBUTE SYNTAX</h2>
+
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em" valign="top"><b>config</b></p></td>
+<td width="2%"></td>
+<td width="78%">
+
+
+
+<p style="margin-top: 1em" valign="top">name=&lt;plugin_name&gt;
+path=&lt;path&gt; derivedconf=&lt;confname&gt;[
+altheader=&lt;0/!0&gt; ageusec=&lt;ageusec&gt;
+buffer=&lt;0/1/N&gt; buffertype=&lt;3/4&gt;
+rolltype=&lt;rolltype&gt; rollover=&lt;rollover&gt;]</p></td>
+</table>
+
+<p style="margin-left:22%;">ldmsd_controller configuration
+line <br>
+name=&lt;plugin_name&gt;</p>
+
+<p style="margin-left:32%;">This MUST be
+store_function_csv.</p>
+
+<p style="margin-left:22%;">path=&lt;path&gt;</p>
+
+<p style="margin-left:32%;">The output files will be put
+into a directory whose root is specified by the path
+argument. This directory must exist; the subdirectories and
+files will be created. The full path to the output files
+will be &lt;path&gt;/&lt;container&gt;/&lt;schema&gt;.
+Typically these are chosen to make output files like:
+XXX/store_function_csv/meminfo. If you choose a rollover
+option, then the filename will also be postpended by
+&quot;-&quot; followed by the epochtime e.g.,
+XXX/store_function_csv/meminfo-123456789.</p>
+
+
+<p style="margin-left:22%;">derivedconf=&lt;confname&gt;</p>
+
+<p style="margin-left:32%;">Path to the derived
+configuration file(s). If more than 1 is given, separate by
+commas. Format information is given elsewhere in this
+document.</p>
+
+<p style="margin-left:22%;">altheader=&lt;0/!0&gt;</p>
+
+<p style="margin-left:32%;">Distinguishes whether or not to
+write the header to a separate file than the data file. 0 =
+same file. Any non-zero is a separate file. Default is the
+same file.If a separate file is used then, if the data file
+is called &quot;meminfo&quot; the additional header file
+will be called &quot;meminfo.HEADER&quot;). If you choose a
+rollover option, the header file name will be postpended
+with the epochtime, similar to the data file, and a new one
+will be written at each rollover. Default is
+altheader=0.</p>
+
+<p style="margin-left:22%;">ageusec=&lt;ageusec&gt;</p>
+
+<p style="margin-left:32%;">Set output data field Flag = 1
+if the interval between two successive data reports for the
+same host&rsquo;s same metric set is greater than ageusec.
+(NOTE: in v3 this is now usec, not sec).</p>
+
+<p style="margin-left:22%;">buffer=&lt;0/1/N&gt;</p>
+
+<p style="margin-left:32%;">Distinguishes whether or not to
+buffer the data for the writeout. 0 = does not buffer. 1
+enables buffering with the system determining the flush. N
+will flush after approximately N kB of data (&gt; 4) or N
+lines -- buffertype determines which of these it is. Default
+is system controlled buffering (1).</p>
+
+<p style="margin-left:22%;">buffertype=&lt;3/4&gt;</p>
+
+<p style="margin-left:32%;">If buffer=N then buffertype
+determines if the buffer parameter refers to kB of writeout
+or number of lines. The values are the same as in rolltype,
+so only 3 and 4 are applicable.</p>
+
+<p style="margin-left:22%;">rolltype=&lt;rolltype&gt;</p>
+
+<p style="margin-left:32%;">By default, the store does not
+rollover and the data is written to a continously open
+filehandle. Rolltype and rollover are used in conjunction to
+enable the store to manage rollover, including flushing
+before rollover. The header will be rewritten when a roll
+occurs. Valid options are:</p>
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="32%"></td>
+<td width="2%">
+
+
+<p style="margin-top: 1em" valign="top">1</p></td>
+<td width="9%"></td>
+<td width="57%">
+
+
+<p style="margin-top: 1em" valign="top">wake approximately
+every rollover seconds and roll.</p></td>
+<tr valign="top" align="left">
+<td width="32%"></td>
+<td width="2%">
+
+
+<p style="margin-top: 1em" valign="top">2</p></td>
+<td width="9%"></td>
+<td width="57%">
+
+
+<p style="margin-top: 1em" valign="top">wake daily at
+rollover seconds after midnight (&gt;=0) and roll.</p></td>
+<tr valign="top" align="left">
+<td width="32%"></td>
+<td width="2%">
+
+
+<p style="margin-top: 1em" valign="top">3</p></td>
+<td width="9%"></td>
+<td width="57%">
+
+
+<p style="margin-top: 1em" valign="top">roll after
+approximately rollover records are written.</p></td>
+<tr valign="top" align="left">
+<td width="32%"></td>
+<td width="2%">
+
+
+<p style="margin-top: 1em" valign="top">4</p></td>
+<td width="9%"></td>
+<td width="57%">
+
+
+<p style="margin-top: 1em" valign="top">roll after
+approximately rollover bytes are written.</p></td>
+</table>
+
+<p style="margin-left:22%;">rollover=&lt;rollover&gt;</p>
+
+<p style="margin-left:32%;">Rollover value controls the
+frequency of rollover (e.g., number of bytes, number of
+records, time interval, seconds after midnight). Note that
+these values are estimates.</p>
+
+<a name="STORE_FUNCTION_CSV CONFIGURATION FILE"></a>
+<h2>STORE_FUNCTION_CSV CONFIGURATION FILE</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">Format: schema
+new_metricname function num_dependent_metrics
+csv_list_of_dependent_metrics scale|thresh writeout.</p>
+
+<p style="margin-left:11%; margin-top: 1em">Whitespace
+delimits the fields in the configuration file; commas
+delimit the metric this new metric is dependent upon. One
+metric per line. No spaces are allowed within a metric
+name.</p>
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="22%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em" valign="top">schema</p></td>
+<td width="1%"></td>
+<td width="68%">
+
+
+<p style="margin-top: 1em" valign="top">The schema for this
+new metric. It will be dependent upon base metrics from this
+schema and/or new metrics which derive from these base
+metrics.</p> </td>
+</table>
+
+
+<p style="margin-left:22%;">new_metricname=&lt;name&gt;</p>
+
+<p style="margin-left:32%;">The name for this new metric.
+The name for a derived metric can be the same as that as a
+base metric (e.g., one provided innately by the metric set).
+Note that when searching the csv_list_of_dependent_metrics,
+the base metrics will searched before the derived metrics
+for a matching metric name. This is not to be relied on
+however; we recommend that you only reuse a metric name for
+the RAWTERM function.</p>
+
+<p style="margin-left:22%;">function=&lt;fct&gt;</p>
+
+<p style="margin-left:32%;">Identify the function for the
+calculation. Options are defined below.</p>
+
+<p style="margin-left:22%;">num_dependent_metrics</p>
+
+<p style="margin-left:32%;">Number of metrics that this new
+metric is derived from.</p>
+
+
+<p style="margin-left:22%;">csv_list_of_dependent_metrics</p>
+
+<p style="margin-left:32%;">Depedent metricname and schema
+uniquely identify the variable to match. Thus, if you have
+the same sampler on two different nodes having different
+schema, you can create a different derived metric for each.
+The dependent metrics must all belong to the same schema, or
+be derived metrics which are then based on the base metrics
+of the same schema.</p>
+
+<p style="margin-left:22%; margin-top: 1em">There is a
+special option for handling base msr_interlagos metrics.
+These metrics have a generic name, CtrN_c or CtrN_n, with a
+special metric, CtrN_name, that is a char array of the
+counter name. You can use CtrN (e.g., CtrN7_n) as a metric
+in the csv list in the usual way. You can also use the
+countername:BYMSRNAME in the csv list instead, in which case
+the correct numbered metric will be discovered. Note that
+the dependencies are discovered only when reading the
+config. If the metrics or metric order change later, the
+associations will not be redetermined. <br>
+scale|thresh</p>
+
+<p style="margin-left:32%;">A float scale value or thresh
+value is included as part of every function. Value is scale
+except for thresh functions. Use 1 if you want no scale.
+Currently the details of the scale multiplication are being
+worked out.</p>
+
+<p style="margin-left:22%;">writeout</p>
+
+<p style="margin-left:32%;">Values of either 0 or 1
+depending on whether or not this metric should be written
+out to the store (it may be an intermediate in a
+calculation).</p>
+
+<p style="margin-left:11%; margin-top: 1em">Derived
+configuration format example:</p>
+
+<p style="margin-left:22%;"># SCHEMA NEW_METRICNAME
+FUNCTION N_MET &lt;METS_CSV&gt; SCALE|THRESH WRITEOUT <br>
+meminfo RAW_ACTIVE RAW 1 Active 1 1 <br>
+meminfo DELTA_ACTIVE DELTA 1 Active 1 1 <br>
+meminfo RATE_ACTIVE RATE 1 Active 1 1</p>
+
+<p style="margin-left:22%; margin-top: 1em">meminfo ACT_TOT
+DIV_AB 2 Active,Total 1 1 <br>
+meminfo R_ACT_TOT RATE 1 ACT_TOT 1 1</p>
+
+<p style="margin-left:22%; margin-top: 1em">msr_interlagos
+flop_raw RAW 1 RETIRED_FLOPS:BYMSRNAME 1 0 <br>
+msr_interlagos flop_v_rate RATE 1 flop_raw .000001 0 <br>
+msr_interlagos flop_rate SUM 1 flop_v_rate 1 1</p>
+
+<p style="margin-left:11%; margin-top: 1em">Blank lines are
+allowed in the file as shown</p>
+
+<a name="SUPPORTED FUNCTIONS"></a>
+<h2>SUPPORTED FUNCTIONS</h2>
+
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em" valign="top">RAW</p></td>
+<td width="2%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">The raw value. This
+function is univariate. It operates on either a uint64_t or
+a vector of uint64_t. It returns the same type as it
+operates upon.</p></td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em" valign="top">DELTA</p></td>
+<td width="2%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">The difference
+between the current value and the last. This function is
+univariate. It operates on either a uint64_t or a vector of
+uint64_t. It returns the same type as it operates upon.</p></td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em" valign="top">RATE</p></td>
+<td width="2%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">The difference
+between the current value and the last divided by the time.
+This function is univariate. It operates on either a
+uint64_t or a vector of uint64_t. It returns the same type
+as it operates upon.</p></td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em" valign="top">SUM_N</p></td>
+<td width="2%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">The sum of N
+inputs. This function is multivariate. It operates on
+uint64_t&rsquo;s or a vectors of uint64_t. It returns the
+same type as it operates upon.</p></td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em" valign="top">AVG_N</p></td>
+<td width="2%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">The avg of N
+inputs. This function is multivariate. It operates on
+uint64_t&rsquo;s or a vectors of uint64_t. It returns the
+same type as it operates upon.</p></td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em" valign="top">SUB_AB</p></td>
+<td width="2%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">Subtract two inputs
+in the order they are listed. This function is bivariate. It
+operates on two uint64_t&rsquo;s or two vectors of uint64_t.
+It returns the same type as it operates upon.</p></td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em" valign="top">MUL_AB</p></td>
+<td width="2%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">Multiplies two
+inputs. This function is bivariate. It operates on two
+uint64_t&rsquo;s or two vectors of uint64_t. It returns the
+same type as it operates upon.</p></td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em" valign="top">DIV_AB</p></td>
+<td width="2%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">Divides input A by
+input B, in the order they are listed. This function is
+bivariate. It operates on two uint64_t&rsquo;s or two
+vectors of uint64_t. It returns the same type as it operates
+upon.</p> </td>
+</table>
+
+<p style="margin-left:11%;">THRESH_GE</p>
+
+<p style="margin-left:22%;">Returns 1 or 0 if a value is
+greater or equal to some threshold, specified by the scale
+value. This function is univariate. It operates on a
+uint64_t or a vector of uint64_t. It returns the same type
+as it operates upon.</p>
+
+<p style="margin-left:11%;">THRESH_LT</p>
+
+<p style="margin-left:22%;">Returns 1 or 0 if a value is
+greater or equal to some threshold, specified by the scale
+value. This function is univariate. It operates on a
+uint64_t or a vector of uint64_t. It returns the same type
+as it operates upon.</p>
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em" valign="top">MAX</p></td>
+<td width="2%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">Returns the max
+value. This function is univariate. It operates on a
+uint64_t or, most likely, a vector of uint64_t in which case
+it returns the max of all the values in the vector. It
+returns a uint64_t.</p></td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em" valign="top">MIN</p></td>
+<td width="2%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">Returns the min
+value. This function is univariate. It operates on a
+uint64_t or, most likely, a vector of uint64_t in which case
+it returns the min of all the values in the vector. It
+returns a uint64_t.</p></td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em" valign="top">SUM</p></td>
+<td width="2%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">Returns the sum.
+This function is univariate. It operates on a uint64_t or,
+most likely, a vector of uint64_t in which case it returns
+the SUM over all the values in the vector. It returns a
+uint64_t.</p> </td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em" valign="top">AVG</p></td>
+<td width="2%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">Returns the avg.
+This function is univariate. It operates on a uint64_t or,
+most likely, a vector of uint64_t in which case it returns
+the avg of all the values in the vector. It returns a
+uint64_t.</p> </td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em" valign="top">SUM_VS</p></td>
+<td width="2%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">Returns the sum of
+a vector and scalar value applied to each value in the
+vector. It operates on a vector of uint64_t and a scalar
+uint64_t specified in that order. It returns a vector of
+uint64_t of the same size as the input vector.</p></td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em" valign="top">SUB_VS</p></td>
+<td width="2%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">Returns the value
+of a scalar subtracted from each value of the vector. The
+vector and the scalar are specified in that order. The
+scalar and vector are of type uint64_t. It returns a vector
+of uint64_t of the same size as the input vector.</p></td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em" valign="top">SUB_SV</p></td>
+<td width="2%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">Returns a vector
+where each value is that of the difference of a scalar and
+an individual value of a vector. The scalar and the vector
+are specified in that order. The scalar and vector are of
+type uint64_t. It returns a vector of uint64_t of the same
+size as the input vector.</p></td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em" valign="top">MUL_VS</p></td>
+<td width="2%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">Returns the value
+of each value of a vector multiplied by a scalar. The vector
+and the scalar are specified in that order. The scalar and
+vector are of type uint64_t. It returns a vector of uint64_t
+of the same size as the input vector.</p></td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em" valign="top">DIV_VS</p></td>
+<td width="2%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">Returns the value
+of a each value of vector divided by a scalar. The vector
+and the scalar are specified in that order. The scalar and
+vector are of type uint64_t. It returns a vector of uint64_t
+of the same size as the input vector.</p></td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em" valign="top">DIV_SV</p></td>
+<td width="2%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">Returns the value
+of a scalar divided by each value of a vector. The scalar
+and the vector are specified in that order. The scalar and
+vector are of type uint64_t. It returns a vector of uint64_t
+of the same size as the input vector.</p></td>
+</table>
+
+<a name="STORE COLUMN ORDERING"></a>
+<h2>STORE COLUMN ORDERING</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">This store
+generates output columns in a sequence influenced by the
+sampler data registration. Specifically, the column ordering
+is</p>
+
+<p style="margin-left:22%; margin-top: 1em">Time,
+Time_usec, DT, DT_usec, ProducerName, &lt;new_metric &gt;*,
+&lt;new_metric.flag &gt;*,Flag</p>
+
+<p style="margin-left:11%; margin-top: 1em">Flag will be
+set if a) the dt is negative b) dt is greater than ageusec
+or c) in a rate or delta calculation, the second value is
+greater than the first. It is NOT set if the cast in the
+computation would result in an overflow.</p>
+
+<p style="margin-left:11%; margin-top: 1em">The column
+sequence of &lt;new_metrics&gt; is the order in which the
+metrics are added into the metric set by the derived csv
+store configuration file.</p>
+
+<a name="STRGP_ADD ATTRIBUTE SYNTAX"></a>
+<h2>STRGP_ADD ATTRIBUTE SYNTAX</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">The strgp_add
+sets the policies being added. This line determines the
+output files via identification of the container and schema.
+<b><br>
+strgp_add</b></p>
+
+<p style="margin-left:22%;">plugin=store_function_csv
+name=&lt;policy_name&gt; schema=&lt;schema&gt;
+container=&lt;container&gt; <br>
+ldmsd_controller strgp_add line <br>
+plugin=&lt;plugin_name&gt;</p>
+
+<p style="margin-left:32%;">This MUST be store_csv.</p>
+
+<p style="margin-left:22%;">name=&lt;policy_name&gt;</p>
+
+<p style="margin-left:32%;">The policy name for this
+strgp.</p>
+
+
+<p style="margin-left:22%;">container=&lt;container&gt;</p>
+
+<p style="margin-left:32%;">The container and the schema
+determine where the output files will be written (see path
+above).</p>
+
+<p style="margin-left:22%;">schema=&lt;schema&gt;</p>
+
+<p style="margin-left:32%;">The container and the schema
+determine where the output files will be written (see path
+above). The schema is also used to match the metric-schema
+combinations identified in the derived configuration
+file.</p>
+
+<a name="NOTES"></a>
+<h2>NOTES</h2>
+
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">A metric must be
+specified before it can be used as part of another
+metric.</p> </td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">Spaces in metric
+names are not supported.</p></td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">Derived metrics may
+be used as input into other metrics.</p></td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">The name for a
+derived metric can be the same as that as a base metric
+(e.g., one provided innately by the metric set). Note that
+when searching the csv_list_of_dependent_metrics, the base
+metrics will searched before the derived metrics for a
+matching metric name. This is not to be relied on however;
+we recommend that you only reuse a metric name for the
+RAWTERM function.</p></td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">Note that the
+dependencies are discovered only when reading the config. If
+the metrics or metric order change later, the associations
+will not be redetermined.</p></td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">Although scale is a
+float option, its placement in the calculation is being
+worked out. In the meantime, it may be cast into a uint64_t
+as part of the calculation.</p></td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">Thresh and scale
+currently use the same variable. Thresh may change to a
+uint64_t to match the variable types later.</p></td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">Flag will be set if
+a) the dt is negative or b) dt is greater than ageusec.
+Individual variable flags will be set if a) there is invalid
+input to the calculation or b) in a rate or subtraction
+calculation, the second value is greater than the first. It
+is NOT set if the cast in the computation would result in an
+overflow.</p> </td>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em" valign="top">&bull;</p></td>
+<td width="10%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">This store is
+speculative at the moment. This store replaces
+store_derived_csv.</p> </td>
+</table>
+
+<a name="BUGS"></a>
+<h2>BUGS</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">None.</p>
+
+<a name="EXAMPLES"></a>
+<h2>EXAMPLES</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">Within
+ldmsd_controller or a configuration file: <br>
+load name=store_function_csv <br>
+config name=store_function_csv altheader=1
+derivedconf=/XXX/der1.conf,/XXX/der2.conf path=/XXX/storedir
+<br>
+strgp_add name=csv_memRHeL6_policy plugin=store_function_csv
+container=data_der schema=meminfoRHeL6 <br>
+strgp_add name=csv_memRHeL7_policy plugin=store_function_csv
+container=data_der schema=meminfoRHeL7 <br>
+strgp_add name=csv_ps_policy plugin=store_function_csv
+container=data_der schema=procstat</p>
+
+<a name="SEE ALSO"></a>
+<h2>SEE ALSO</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">ldms(7),
+Plugin_store_csv(7), Plugin_msr_interlagos(7)</p>
+<hr>
+</body>
+</html>
