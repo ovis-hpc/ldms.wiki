@@ -1,6 +1,6 @@
 LDMS is designed to enable lightweight, reliable high-fidelity data collection and transport. In order to ensure this, particularly when you are collecting large amounts of data, or from large numbers of data sources, or at high-frequency, there are a number of configuration considerations and parameters you will want to be sure to set appropriately.
 
-=== LDMS Daemons with Samplers (aka <i>Samplers</i>===
+=== LDMS Daemons with Samplers (aka <i>Samplers</i>)===
 * Memory allocation
 * Collection frequency and offset
 You can determine your collection frequency based on how often you want the data values, which may be subject to the expected update frequency of the underlying source, the time resolution of features you are interested in, and the amount of data you want to handle. Note that the Aggregation interval can be set independently of the Sampling interval, so you could sample every second, and initially aggregate at minute intervals, until you decide to change the aggregation interval.
@@ -11,6 +11,7 @@ You can determine your collection frequency based on how often you want the data
 * Memory allocation
 * Fan-in of LDMS Daemons (both those with Samplers and multi-level aggregation)
 * Aggregation frequency and offset
+Aggregation frequency can be independent of the Sampling frequency, as previously described. The <i>offset</i> is an easy way to increase the probability that you are not trying to aggregate while the samplers are collecting (If this happens, the set will be marked <i>inconsistent</i> and will not be aggregated). The metadata of a metric set includes the duration of the sampling time; set the aggregation offset greater than these values, but less than the sampling interval. In practice, for collection intervals of 1 sec, an aggregation offset of milliseconds is fine.
 * LDMS daemon threads
 * Transport type
 A common architectural model is a system with a high-speed network, which can support RDMA, and an ultimate destination of a remote monitoring and analysis host(s). Often the remote host(s) are only reachable from certain hosts in the system and the only connectivity of those hosts is over ethernet or IB. LDMS supports mixed transports in the same overall set up. A multi-level aggregation setup may be desirable, in which the first level aggregator fetches data from the sampler daemons over RDMA, and the second level (remote) aggregator fetches data from the first level aggregators over Ethernet or IB.
