@@ -33,3 +33,6 @@ LDMS is designed to enable lightweight, reliable high-fidelity data collection a
 == Sampler Plugins ==
 * Metrics in a metric set
 :: Metrics grouped within a metric set provide benefits of: a) efficient memory layout and fetch all together and b) all metrics associated with the same timestamp. This latter aids in analysis. Many LDMS samplers have been written to collect all possible metrics from a data source (e.g., meminfo), even if you may not be interested in all those metrics to first order. Relatedly, you can write samplers to include metrics from multiple sources within the same sampler (as is done in the Cray system sampler) to get all desired metrics in the same dataset.
+
+== Misc ==
+:: Some of our early (2013-early 2016) experiences in production large-scale monitoring on Blue Waters, which motivated some design and configuration decisions are described in <a href="https://ovis.ca.sandia.gov/index.php/Publications_and_presentations">''Large-scale Persistent Numerical Data Source Monitoring System Experiences'' Brandt et. al. @HPCMASPA2016 </a>.
