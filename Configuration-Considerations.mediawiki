@@ -1,0 +1,20 @@
+LDMS is designed to enable lightweight, reliable high-fidelity data collection and transport. In order to ensure this, particularly when you are collecting large amounts of data, or from large numbers of data sources, or at high-frequency, there are a number of configuration considerations and parameters you will want to be sure to set appropriately.
+
+=== Samplers ===
+* Memory allocation
+* Collection frequency and offset
+* LDMS daemon threads
+* Logging
+
+=== Aggregators ===
+* Memory allocation
+* Fan-in of samplers
+* Aggregation frequency and offset
+* LDMS daemon threads
+* Transport type
+* Logging
+
+=== Aggregators with Stores ===
+* Store frequency 
+* Flush to store
+* Storage target types
