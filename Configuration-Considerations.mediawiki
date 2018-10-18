@@ -1,13 +1,13 @@
 LDMS is designed to enable lightweight, reliable high-fidelity data collection and transport. In order to ensure this, particularly when you are collecting large amounts of data, or from large numbers of data sources, or at high-frequency, there are a number of configuration considerations and parameters you will want to be sure to set appropriately.
 
-=== LDMS Daemons with Samplers (aka <i>Samplers</i>)===
+== LDMS Daemons with Samplers (aka <i>Samplers</i>)==
 * Memory allocation
 * Collection frequency and offset
 You can determine your collection frequency based on how often you want the data values, which may be subject to the expected update frequency of the underlying source, the time resolution of features you are interested in, and the amount of data you want to handle. Note that the Aggregation interval can be set independently of the Sampling interval, so you could sample every second, and initially aggregate at minute intervals, until you decide to change the aggregation interval.
 * LDMS daemon threads
 * Logging
 
-=== LDMS Daemons which are Aggregating (aka <i>Aggregators</i>) ===
+== LDMS Daemons which are Aggregating (aka <i>Aggregators</i>) ==
 * Memory allocation
 * Fan-in of LDMS Daemons (both those with Samplers and multi-level aggregation)
 * Aggregation frequency and offset
@@ -17,7 +17,7 @@ Aggregation frequency can be independent of the Sampling frequency, as previousl
 A common architectural model is a system with a high-speed network, which can support RDMA, and an ultimate destination of a remote monitoring and analysis host(s). Often the remote host(s) are only reachable from certain hosts in the system and the only connectivity of those hosts is over ethernet or IB. LDMS supports mixed transports in the same overall set up. A multi-level aggregation setup may be desirable, in which the first level aggregator fetches data from the sampler daemons over RDMA, and the second level (remote) aggregator fetches data from the first level aggregators over Ethernet or IB.
 * Logging
 
-=== LDMS Daemons which are Aggregating and Storing ===
+== LDMS Daemons which are Aggregating and Storing ==
 * Store frequency 
 * Flush to store
 * Storage target types
@@ -26,6 +26,6 @@ LDMS seeks to support flexible direction of data to your storage infrastructure.
 
 Multiple concurrent storage targets are supported. For instance, you may use the <i>function store</i> to store a subset of the metrics (of functions thereof) in a metric set which you want to access quickly (e.g., I/O rates) in one place, while also sending the full metric set to an alternate, long-term store.
 
-=== Sampler Plugins ===
+== Sampler Plugins ==
 * Metrics in a metric set
 Metrics grouped within a metric set provide benefits of: a) efficient memory layout and fetch all together and b) all metrics associated with the same timestamp. This latter aids in analysis. Many LDMS samplers have been written to collect all possible metrics from a data source (e.g., meminfo), even if you may not be interested in all those metrics to first order. Relatedly, you can write samplers to include metrics from multiple sources within the same sampler (as is done in the Cray system sampler) to get all desired metrics in the same dataset.
