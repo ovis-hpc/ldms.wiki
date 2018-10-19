@@ -1,6 +1,7 @@
 ## Main 
 * [[Home|Home]]
 * [[News|News]]
+* [[Help|Help]]
 ## LDMS Documentation (v4 - coming soon!)
 ### Basic
 * [[Feature Overview|Feature-Overview]]
