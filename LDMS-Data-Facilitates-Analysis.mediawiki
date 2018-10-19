@@ -11,3 +11,6 @@ In order to get a coherent picture of conditions, the data must be collected at 
 
 [[/images/SC14_BW_LustreOpens.png |  width=400px | caption ]]<br>
 <font size=-2><i>Lustre opens per node over a day on NCSA's Blue Waters. Significant opens at across system at the same time indicated by arrow. Horizontal lines are indicative of significant and sustained level of opens from a few nodes.</i></font><font size=-4>From <i><a href="https://ovis.ca.sandia.gov/images/6/66/SC14_Final.pdf">The Lightweight Distributed Metric Service: A Scalable Infrastructure for Continuous Monitoring of Large Scale Computing Systems and Applications</a></i> @ SC 2014.</font>
+
+=== Why is run time data collection and transport necessary? ===
+Run time data collection and transport enables analysis while applications are running and while the system is experiencing conditions of interest. Thus, problems can be discovered early and remediative action can be taken. Post-processing analysis does not solve problems as they occur and is rarely performed in practice. LDMS supports streaming analysis as part of the store plugins or on the output of the store (e.g., store feeding a named pipe). Analysis can also be performed on a database while LDMS data is being fed into it.
