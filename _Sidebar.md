@@ -8,6 +8,8 @@
 * New in v4
 ### Reference Docs
 #### Building
+##### General
+##### Cray Specific
 #### Configuring
 #### Running
 #### Man Pages
