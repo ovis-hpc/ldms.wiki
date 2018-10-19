@@ -31,8 +31,10 @@
  * [[Building for Cray with CLE5]]
  * [[Protection Domain Tags|Protection-Domain-Tags-(Cray-Specific)]]
 #### Configuring
+ * Configuring
  * [[Configuration Considerations|Configuration-Considerations]]
 #### Running
+ * Running
 #### ManPages
  * [Man Pages] - Man pages from (recent) master in html form hosted as ovis-hpc/ldms_documentation github pages. 
 #### Publications and Presentations
