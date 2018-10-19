@@ -7,7 +7,7 @@
 * [[Help|Help]]
 ## LDMS Documentation (v4 - coming soon!)
 ### Basic
-* Getting Started
+* QuickStart
 * New in v4
 ### Reference Docs
 #### Building
