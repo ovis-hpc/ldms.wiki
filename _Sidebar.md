@@ -4,6 +4,8 @@
 ## LDMS Documentation (v4 - coming soon!)
 ### Basic
 * [[Feature Overview|Feature-Overview]]
+* Getting Started
+* New in v4
 ### Reference Docs
 #### Building
 #### Configuring
