@@ -1,7 +1,8 @@
 ## Main 
 * [[Home|Home]]
 * [[News|News]]
-## LDMS Documentation (v3)
+## LDMS Documentation (v4 - coming soon!)
+## LDMS Documentation (v3 - github release)
 ### Basic
 * [[Feature Overview|Feature-Overview]]
 * [[Getting Started|Getting-Started]]
@@ -19,7 +20,6 @@
 #### Running
 #### ManPages
  * [Man Pages] - Man pages from (recent) master in html form hosted as ovis-hpc/ldms_documentation github pages. 
-## LDMS Documentation (v4)
 ## Related Links
  * [Publications and Presentations](https://ovis.ca.sandia.gov/index.php/Publications_and_presentations) - Includes LDMS Tutorial Materials
 
