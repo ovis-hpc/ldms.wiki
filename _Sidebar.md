@@ -15,6 +15,8 @@
 #### Configuring
 #### Running
 #### Man Pages
+#### Publications and Presentations
+ * [Publications and Presentations](https://ovis.ca.sandia.gov/index.php/Publications_and_presentations)
 ## LDMS Documentation (v3 - github release)
 ### Basic
 * [[Feature Overview|Feature-Overview]]
@@ -33,7 +35,7 @@
 #### Running
 #### ManPages
  * [Man Pages] - Man pages from (recent) master in html form hosted as ovis-hpc/ldms_documentation github pages. 
-## Related Links
- * [Publications and Presentations](https://ovis.ca.sandia.gov/index.php/Publications_and_presentations) - Includes LDMS Tutorial Materials
+#### Publications and Presentations
+ * [Publications and Presentations](https://ovis.ca.sandia.gov/index.php/Publications_and_presentations) - Includes LDMS v3 Tutorial
 
 [Man Pages]: https://ovis-hpc.github.io/ldms_documentation
