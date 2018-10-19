@@ -1,5 +1,6 @@
-v3 page is under construction.
+v3 page is currently under construction.
 Please see the following man pages for more information:
+* <a href="https://ovis-hpc.github.io/ldms_documentation/ldms_build_install.html">ldms_build_install</a>
 * <a href="https://ovis-hpc.github.io/ldms_documentation/ldms_quickstart.html">ldms_quickstart</a>
 
 == Prerequisites ==
