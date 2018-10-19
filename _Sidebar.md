@@ -37,7 +37,6 @@
  * Running
 #### ManPages
  * [Man Pages] - Man pages from (recent) master in html form hosted as ovis-hpc/ldms_documentation github pages. 
-#### Publications and Presentations
- * [Publications and Presentations](https://ovis.ca.sandia.gov/index.php/Publications_and_presentations) - Includes LDMS v3 Tutorial
-
+#### Tutorial
+ * [Tutorial](https://ovis.ca.sandia.gov/images/4/4d/LDMSV3Tutorial_SAND20175153.pdf)
 [Man Pages]: https://ovis-hpc.github.io/ldms_documentation
