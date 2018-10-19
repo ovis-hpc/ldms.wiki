@@ -3,6 +3,7 @@
 * [[News|News]]
 ## LDMS Documentation (v4 - coming soon!)
 ### Basic
+* [[Feature Overview|Feature-Overview]]
 ### Reference Docs
 #### Building
 #### Configuring
