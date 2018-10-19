@@ -9,7 +9,7 @@ LDMS is designed to enable lightweight, reliable high-fidelity data collection a
 :: You can set the offset the same or differently on all nodes, if desired. In practice, most people choose to set the offset the same, so that the data is most closely aligned in time to support analysis.
 === LDMS daemon threads ===
 === Logging ===
-:: LDMS daemons take configuration arguments for log level and target output. After testing, in production you may opt to turn logging off.
+:: LDMS daemons take configuration arguments for log level and target output, which can be a file, or syslog, or even /dev/null. Some levels (e.g., DEBUG) may be quite verbose. After testing, in production you may opt to turn logging off.
 
 == LDMS Daemons which are Aggregating (aka <i>Aggregators</i>) ==
 === Memory allocation ===
