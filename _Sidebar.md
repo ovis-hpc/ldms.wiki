@@ -1,7 +1,7 @@
 ## Main 
 * [[Home|Home]]
 * [[Feature Overview|Feature-Overview]]
-* [[LDMS Data Collection Features Facilitate Analysis|Using-the-Data]]
+* [[LDMS Data Collection Features Facilitate Analysis|LDMS-Data-Collection-Features-Facilitate-Analysis]]
 * [Publications and Presentations](https://ovis.ca.sandia.gov/index.php/Publications_and_presentations)
 * [[News|News]]
 * [[Help|Help]]
