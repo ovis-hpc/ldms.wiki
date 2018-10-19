@@ -20,7 +20,7 @@
 #### Man Pages
 ## LDMS Documentation (v3 - github release)
 ### Basic
-* [[Getting Started|Getting-Started]]
+* [[QuickStart|QuickStart-(v3)]]
 ### Reference Docs
 #### Building
 ##### General
