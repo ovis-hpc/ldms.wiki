@@ -1,10 +1,11 @@
 ## Main 
 * [[Home|Home]]
+* [[Feature Overview|Feature-Overview]]
+* [[LDMS Data Collection Facilitates Analysis|Using-the-Data]]
 * [[News|News]]
 * [[Help|Help]]
 ## LDMS Documentation (v4 - coming soon!)
 ### Basic
-* [[Feature Overview|Feature-Overview]]
 * Getting Started
 * New in v4
 ### Reference Docs
@@ -19,9 +20,7 @@
  * [Publications and Presentations](https://ovis.ca.sandia.gov/index.php/Publications_and_presentations)
 ## LDMS Documentation (v3 - github release)
 ### Basic
-* [[Feature Overview|Feature-Overview]]
 * [[Getting Started|Getting-Started]]
-* [[LDMS Data Collection Facilitates Analysis|Using-the-Data]]
 ### Reference Docs
 #### Building
 ##### General
