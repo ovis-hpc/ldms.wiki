@@ -32,7 +32,7 @@
  * [[Protection Domain Tags|Protection-Domain-Tags-(Cray-Specific)]]
 #### Configuring
  * Configuring
- * [[Configuration Considerations|Configuration-Considerations]]
+ * [[Configuration Considerations|Configuration-Considerations-(v3)]]
 #### Running
  * Running
 #### ManPages
