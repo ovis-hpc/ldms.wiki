@@ -1,3 +1,12 @@
 === Why is high frequency data necessary? ===
 [[/images/FeatureResolution.png |  width=400px | caption ]]<br>
 <font size=-2><i>IO wait profiles from LDMS data for a 64-node job: 1 sec interval (top), 60 sec interval (bottom). Higher fidelity sampling is needed to resolve details. Each line is a single node’s data (legend suppressed). The gray background shows times pre- and post-job.</i></font><font size=-4>From <i><a href="https://ovis.ca.sandia.gov/images/6/66/15_CLUSTER.pdf">Toward Rapid Understanding of Production HPC Applications and Systems</a></i> @ IEEECluster 2015.</font>
+
+=== Why is whole system data necessary? ===
+Full system data enables investigation of effects of conditions which cannot be understood from the data accessible from an application's perspective alone. For example, in shared networks conditions along the communication routes will affect the application's performance. That data is not available from the application's allocation.
+
+=== Why is synchronized data necessary? ===
+In order to get a coherent picture of conditions, the data must be collected at effectively the same time across possibly tens of thousands of disparate components.
+
+[[/images/SC14_BW_LustreOpens.png |  width=400px | caption ]]<br>
+<font size=-2><i>Lustre opens per node over a day on NCSA's Blue Waters. Significant opens across system indicated by arrow. Horizontal lines are indicative of significant and sustained level of opens from a few nodes.</i></font><font size=-4>From <i><a href="https://ovis.ca.sandia.gov/images/6/66/SC14_Final.pdf">The Lightweight Distributed Metric Service: A Scalable Infrastructure for Continuous Monitoring of Large Scale Computing Systems and Applications</a></i> @ SC 2014.</font>
