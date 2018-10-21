@@ -1,4 +1,5 @@
-== New in v4 ==
+New features in v4 described here.
+
 === Vector of sets ===
 A sampler can collect multiple sets (e.g., vector of sets)
 === Metric Set Groups ===
