@@ -11,7 +11,7 @@ More control over set access through munge-based per set permissions.
 [[/images/MetricSetMetaDatav4.png |  width=400px | caption ]]<br>
 <font size=-2><i>LDMS Metric Set meta data includes metric set update hint and munge-based permissions.</i></font>
 
-[[/images/MetricSetQueriesv4.png |  width=400px | caption ]]<br>
+[[/images/MetricSetQueriesv4.png |  width=500px | caption ]]<br>
 <font size=-2><i>Metric sets seen based on permissions via munge: root (top) sees more than user (bottom).</i></font>
 
 === More control over set Collection ===
