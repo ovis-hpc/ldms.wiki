@@ -1,27 +1,26 @@
 ## Main 
 * [[Home|Home]]
+* [[Feature Overview|Feature-Overview]]
+* [[LDMS Data Facilitates Analysis|LDMS-Data-Facilitates-Analysis]]
+* [Publications and Presentations](https://ovis.ca.sandia.gov/index.php/Publications_and_presentations)
 * [[News|News]]
 * [[Help|Help]]
 ## LDMS Documentation (v4 - coming soon!)
 ### Basic
-* [[Feature Overview|Feature-Overview]]
-* Getting Started
-* New in v4
+* QuickStart
+* [[New in v4|New-in-v4]]
 ### Reference Docs
 #### Building
 ##### General
 ##### Cray Specific
  * [[Protection Domain Tags|Protection-Domain-Tags-(Cray-Specific)]]
+##### RPMs
 #### Configuring
 #### Running
 #### Man Pages
-#### Publications and Presentations
- * [Publications and Presentations](https://ovis.ca.sandia.gov/index.php/Publications_and_presentations)
 ## LDMS Documentation (v3 - github release)
 ### Basic
-* [[Feature Overview|Feature-Overview]]
-* [[Getting Started|Getting-Started]]
-* [[Using the Data|Using-the-Data]]
+* [[QuickStart|QuickStart-(v3)]]
 ### Reference Docs
 #### Building
 ##### General
@@ -33,12 +32,13 @@
  * [[Protection Domain Tags|Protection-Domain-Tags-(Cray-Specific)]]
 #### Configuring
  * Configuring
- * [[Configuration Considerations|Configuration-Considerations]]
+ * [[Configuration Considerations|Configuration-Considerations-(v3)]]
 #### Running
  * Running
 #### ManPages
  * [Man Pages] - Man pages from (recent) master in html form hosted as ovis-hpc/ldms_documentation github pages. 
-#### Publications and Presentations
- * [Publications and Presentations](https://ovis.ca.sandia.gov/index.php/Publications_and_presentations) - Includes LDMS v3 Tutorial
+#### Tutorial
+ * [Tutorial](https://ovis.ca.sandia.gov/images/4/4d/LDMSV3Tutorial_SAND20175153.pdf)
+
 
 [Man Pages]: https://ovis-hpc.github.io/ldms_documentation
