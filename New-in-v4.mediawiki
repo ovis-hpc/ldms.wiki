@@ -1,3 +1,5 @@
+__NOTOC__
+
 New features in v4 described here.
 
 === Update Hint ===
@@ -5,6 +7,11 @@ Aggregator can automatically adjust to collection rate changes through update hi
 === Munge-based Set Permissions ===
 More control over set access through munge-based per set permissions
 
+[[/images/MetricSetMetaDatav4.png |  width=400px | caption ]]<br>
+<font size=-2><i>LDMS Metric Set meta data includes metric set update hint and munge-based permissions.</i></font>
+
+[[/images/MetricSetQueriesv4.png |  width=400px | caption ]]<br>
+<font size=-2><i>Metric sets seen based on permissions via munge: root (top) sees more than user (bottom).</i></font>
 
 === Vector of sets ===
 A sampler can collect multiple sets (e.g., vector of sets)
