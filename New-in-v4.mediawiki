@@ -1,5 +1,11 @@
 New features in v4 described here.
 
+=== Update Hint ===
+Aggregator can automatically adjust to collection rate changes through update hint in the metadata
+=== Munge-based Set Permissions ===
+More control over set access through munge-based per set permissions
+
+
 === Vector of sets ===
 A sampler can collect multiple sets (e.g., vector of sets)
 === Metric Set Groups ===
