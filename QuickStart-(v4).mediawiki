@@ -40,3 +40,36 @@ TDB
  ldms_ls -h localhost -x sock -p 10444
  ldms_ls -h localhost -x sock -p 10444 -v
  ldms_ls -h localhost -x sock -p 10444​ -l
+
+
+ ldms_ls -h localhost -x sock -p 10444​ -l -v
+ localhost/meminfo: consistent, last update: Sun Oct 21 21:24:45 2018 -0600 [1376us] 
+  APPLICATION SET INFORMATION ------
+             updt_hint_us : 1000000:0
+  METADATA --------
+    Producer Name : localhost
+    Instance Name : localhost/meminfo
+      Schema Name : meminfo
+             Size : 1952
+     Metric Count : 46
+               GN : 2
+             User : myuser(12345)
+            Group : myuser(12345)
+      Permissions : -rwxrwxrwx
+  DATA ------------
+        Timestamp : Sun Oct 21 21:24:45 2018 -0600 [1376us]
+         Duration : [0.000037s]
+       Consistent : TRUE
+             Size : 416
+               GN : 46
+  -----------------
+ M u64        component_id                               0
+ D u64        job_id                                     0
+ D u64        app_id                                     0
+ D u64        MemTotal                                   131899616
+ D u64        MemFree                                    130072132
+ D u64        MemAvailable                               129573608
+ D u64        Buffers                                    8328
+ ...
+ D u64        DirectMap2M                                1953792
+ D u64        DirectMap1G                                134217728
