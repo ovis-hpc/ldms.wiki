@@ -5,7 +5,7 @@ __NOTOC__
 === Viewing Current Ptags ===
 '''To see current ptags (XE/XK):'''
  > apstat -P
- PDomainID         Type    Uid   PTag     Cookie
+ PDomainID         Type      Uid     PTag     Cookie
  LDMS              system      0       84 0xa9380000
 
 '''To see current configured RDMA credentials (XC CLE6 or greater):'''
@@ -22,9 +22,9 @@ __NOTOC__
 '''To create a userspace ptag (XE/XK):'''
  > apmgr pdomain -c foo
  > apstat -P
- PDomainID         Type    Uid     PTag     Cookie
- LDMS              system      0          84 0xa9380000
- foo                     user     12345  233 0xa1230000
+ PDomainID         Type       Uid  PTag      Cookie
+ LDMS              system       0    84  0xa9380000
+ foo               user     12345   233  0xa1230000
 '''Note:''' A system administrator will have to setup system ptags and/or enable users to set up ptags in the following way.
 * In /etc/alps.conf file in sharedroot modify the following:
  # Variables to enable user/system protection domains
