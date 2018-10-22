@@ -30,7 +30,7 @@ TDB
  load name=meminfo
  config name=meminfo producer=${HOSTNAME} instance=${HOSTNAME}/meminfo component_id=${COMPONENT_ID} schema=meminfo job_set=${HOSTNAME}/jobinfo uid=12345 gid=12345 perm=0700
  start name=meminfo interval=${SAMPLE_INTERVAL} offset=${SAMPLE_OFFSET}
- 
+ #
  load name=vmstat
  config name=vmstat producer=${HOSTNAME} instance=${HOSTNAME}/vmstat component_id=${COMPONENT_ID} schema=vmstat job_set=${HOSTNAME}/jobinfo uid=0 gid=0 perm=0755
  start name=vmstat interval=${SAMPLE_INTERVAL} offset=${SAMPLE_OFFSET}
@@ -75,8 +75,7 @@ Example (note permissions and update hint):
  D u64        app_id                                     0
  D u64        nr_free_pages                              32522123
  ...
- D u64        pglazyfree                                 1082699829
- 
+ D u64        pglazyfree                                 1082699829 
  localhost1/meminfo: consistent, last update: Mon Oct 22 16:58:15 2018 -0600 [1278us] 
   APPLICATION SET INFORMATION ------
              updt_hint_us : 5000000:0
