@@ -16,7 +16,6 @@ TDB
  make install
 
 == Basic Configuration ==
-=== Environment ===
 * Set up environment.
  TOP=<absolute_path>/Build/OVIS-4.x
  export LD_LIBRARY_PATH=$TOP/lib/:$TOP/lib:$LD_LIBRARY_PATH
@@ -24,8 +23,6 @@ TDB
  export ZAP_LIBPATH=$TOP/lib/ovis-lib/
  export PATH=$TOP/sbin:$TOP/bin:$PATH
  export PYTHONPATH=$TOP/lib/python2.7/site-packages/
-=== Transport Architecture ===
-=== Samplers ===
 * Make a configuration file (called meminfo.conf) to load the meminfo sampler with the following contents:
  load name=meminfo
  config name=meminfo producer=${HOSTNAME} instance=${HOSTNAME}/meminfo component_id=${COMPONENT_ID} schema=meminfo job_set=${HOSTNAME}/jobinfo
@@ -34,10 +31,9 @@ TDB
  export COMPONENT_ID=2
  export SAMPLE_INTERVAL=1000000
  export SAMPLE_OFFSET=50000
-=== Stores ===
-== Basic Running LDMS ==
-=== Environment Variables ===
-See above
-=== Starting LDMS Daemons ===
-=== Querying LDMS Daemons ===
-=== Examining LDMS Stores ===
+* Run a daemon
+ ldmsd -x sock:10444 -c meminfo.conf -l /tmp/demo_ldmsd_log -v DEBUG
+* Run ldms_ls to see set, meta-data, and contents
+ ldms_ls -h localhost -x sock -p 10444
+ ldms_ls -h localhost -x sock -p 10444 -v
+ ldms_ls -h localhost -x sock -p 10444​ -l
