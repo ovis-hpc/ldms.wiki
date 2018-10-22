@@ -35,21 +35,16 @@
   cd libevent-2.0.x-stable
 * Run autogen.sh
  ./autogen.sh
-* Configure and Build
- mkdir build
- cd build
- ../configure --prefix=/Build/OVIS-3.4 --snable
-* Create config file with the following: -- in this example configure.sh
+* Create config file (in this example, call it configure.sh) with the following:
  ../configure --prefix=<absolute path>/Build/libevent-2.0_build
-* make configure.sh executable
+* Make configure.sh executable
  chmod +x configure.sh
-* Create a build directory
+* Configure, build, and install libevent-2.0 libs and includes
  mkdir build
-* cd to build directory and run configure.sh
  cd build
  ../configure.sh
-* Build and install libevent-2.0 libs and includes
- make && make install
+ make
+ make install
 === Building LDMS ===
 * Obtain the submodules for the source
  cd <absolute_path>/Source
@@ -96,7 +91,6 @@ QuickStart Example:
  ldms_ls -h localhost -x sock -p 10444
  ldms_ls -h localhost -x sock -p 10444 -v
  ldms_ls -h localhost -x sock -p 10444​ -l
-
 
 
 
