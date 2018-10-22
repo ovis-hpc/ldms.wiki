@@ -30,9 +30,14 @@ TDB
  load name=meminfo
  config name=meminfo producer=${HOSTNAME} instance=${HOSTNAME}/meminfo component_id=${COMPONENT_ID} schema=meminfo job_set=${HOSTNAME}/jobinfo
  start name=meminfo interval=${SAMPLE_INTERVAL} offset=${SAMPLE_OFFSET}
+* Set up environment variables for configuration file
+ export COMPONENT_ID=2
+ export SAMPLE_INTERVAL=1000000
+ export SAMPLE_OFFSET=50000
 === Stores ===
 == Basic Running LDMS ==
 === Environment Variables ===
+See above
 === Starting LDMS Daemons ===
 === Querying LDMS Daemons ===
 === Examining LDMS Stores ===
