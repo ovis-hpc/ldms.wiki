@@ -3,6 +3,7 @@ Please see the following man pages for more information:
 * <a href="https://ovis-hpc.github.io/ldms_documentation/ldms_build_install.html">ldms_build_install</a>
 * <a href="https://ovis-hpc.github.io/ldms_documentation/ldms_quickstart.html">ldms_quickstart</a>
 
+<!--
 == Prerequisites ==
 == Getting the Source ==
 == Building the Source ==
@@ -15,3 +16,4 @@ Please see the following man pages for more information:
 === Starting LDMS Daemons ===
 === Querying LDMS Daemons ===
 === Examining LDMS Stores ===
+-->
