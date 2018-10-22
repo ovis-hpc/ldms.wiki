@@ -26,10 +26,15 @@ TDB
  export PATH=$TOP/sbin:$TOP/bin:$PATH
  export PYTHONPATH=$TOP/lib/python2.7/site-packages/
 === Samplers ===
-* Make a configuration file (called meminfo.conf) to load the meminfo sampler with the following contents:
+* Make a configuration file (called sampler.conf) to load the meminfo and vmstat samplers with the following contents:
  load name=meminfo
- config name=meminfo producer=${HOSTNAME} instance=${HOSTNAME}/meminfo component_id=${COMPONENT_ID} schema=meminfo job_set=${HOSTNAME}/jobinfo uid=12345 gid=12345 perm=0755
+ config name=meminfo producer=${HOSTNAME} instance=${HOSTNAME}/meminfo component_id=${COMPONENT_ID} schema=meminfo job_set=${HOSTNAME}/jobinfo uid=12345 gid=12345 perm=0700
  start name=meminfo interval=${SAMPLE_INTERVAL} offset=${SAMPLE_OFFSET}
+ 
+ load name=vmstat
+ config name=vmstat producer=${HOSTNAME} instance=${HOSTNAME}/vmstat component_id=${COMPONENT_ID} schema=vmstat job_set=${HOSTNAME}/jobinfo uid=0 gid=0 perm=0755
+ start name=vmstat interval=${SAMPLE_INTERVAL} offset=${SAMPLE_OFFSET}
+
 Note the specification of munge-based permissions.
 * Set up environment variables for configuration file
  export COMPONENT_ID=2
@@ -45,33 +50,58 @@ Note the use of munge. Users will not be able to query a daemon launched with mu
 
 Example (note permissions and update hint):
  ldms_ls -h localhost -x sock -p 10444​ -l -v
- localhost/meminfo: consistent, last update: Sun Oct 21 21:24:45 2018 -0600 [1376us] 
+ localhost1/vmstat: consistent, last update: Mon Oct 22 16:58:15 2018 -0600 [1385us] 
   APPLICATION SET INFORMATION ------
-             updt_hint_us : 1000000:0
+             updt_hint_us : 5000000:0
   METADATA --------
-    Producer Name : localhost
-    Instance Name : localhost/meminfo
+    Producer Name : localhost1
+    Instance Name : localhost1/vmstat
+      Schema Name : vmstat
+             Size : 5008
+     Metric Count : 110
+               GN : 2
+             User : root(0)
+            Group : root(0)
+      Permissions : -rwxr-xr-x
+  DATA ------------
+        Timestamp : Mon Oct 22 16:58:15 2018 -0600 [1385us]
+         Duration : [0.000106s]
+       Consistent : TRUE
+             Size : 928
+               GN : 110
+  -----------------
+ M u64        component_id                               2
+ D u64        job_id                                     0
+ D u64        app_id                                     0
+ D u64        nr_free_pages                              32522123
+ ...
+ D u64        pglazyfree                                 1082699829
+ 
+ localhost1/meminfo: consistent, last update: Mon Oct 22 16:58:15 2018 -0600 [1278us] 
+  APPLICATION SET INFORMATION ------
+             updt_hint_us : 5000000:0
+  METADATA --------
+    Producer Name : localhost1
+    Instance Name : localhost1/meminfo
       Schema Name : meminfo
              Size : 1952
      Metric Count : 46
                GN : 2
              User : myuser(12345)
             Group : myuser(12345)
-      Permissions : -rwxr_xr_x
+      Permissions : -rwx------
   DATA ------------
-        Timestamp : Sun Oct 21 21:24:45 2018 -0600 [1376us]
-         Duration : [0.000037s]
+        Timestamp : Mon Oct 22 16:58:15 2018 -0600 [1278us]
+         Duration : [0.000032s]
        Consistent : TRUE
              Size : 416
                GN : 46
   -----------------
- M u64        component_id                               2
+ M u64        component_id                               0
  D u64        job_id                                     0
  D u64        app_id                                     0
  D u64        MemTotal                                   131899616
- D u64        MemFree                                    130072132
- D u64        MemAvailable                               129573608
- D u64        Buffers                                    8328
+ D u64        MemFree                                    130088492
+ D u64        MemAvailable                               129556912
  ...
- D u64        DirectMap2M                                1953792
  D u64        DirectMap1G                                134217728
