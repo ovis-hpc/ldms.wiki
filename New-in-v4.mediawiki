@@ -23,4 +23,4 @@ More control over set Collection and Aggregation through:
 * Cray dvs 
 * Slurm job id - single user per node (currently)
 
-== Deprecated in v4 ==
+<!-- == Deprecated in v4 == -->
