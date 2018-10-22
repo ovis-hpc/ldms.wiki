@@ -1,5 +1,8 @@
+__NOTOC__
+
 '''Note:''' If you are going to be using the '''"ugni"''' transport (RDMA over Gemini) you will need to run with either system (as root) or user (as user) ptags. While root CAN run using any ptag the fact that its use is unknown to ALPS could cause collisions with applications.
 
+=== Viewing Current Ptags ===
 '''To see current ptags (XE/XK):'''
  > apstat -P
  PDomainID         Type    Uid   PTag     Cookie
@@ -15,6 +18,7 @@
  Credential Sys_Id       Name          uid      gid  wlmid     Cookie1     Cookie2   State       Refs
      1 	    29979        LDMS            0        0      0     0x759a0000        0    READY       1
 
+=== Creating Ptags ===
 '''To create a userspace ptag (XE/XK):'''
  > apmgr pdomain -c foo
  > apstat -P
@@ -38,6 +42,7 @@
  Credential Sys_Id       Name          uid      gid  wlmid     Cookie1     Cookie2   State       Refs
      1 	    29979        LDMS            0        0      0     0x759a0000        0    READY       1
 
+=== Removing PTags ===
 '''To remove a userspace ptag (XE/XK):'''
  apmgr pdomain -r <somenamehere>
 '''Note:''' The userid of the ptag being removed must match that of the user running the command or root
@@ -48,6 +53,7 @@
 '''Note:''' argument of release is the Credential number from drccli list
 '''Note:''' The userid of the ptag being removed must match that of the user running the command or root
 
+=== LDMS Environment Variables Related to PTags ===
 '''Set the following environment variables for either user or system ptags (example shows user ptag values) (XE/XK):'''
  export LDMS_UGNI_PTAG 233
  export LDMS_UGNI_COOKIE 0xa1230000
@@ -57,6 +63,7 @@
  export LDMS_UGNI_COOKIE 0x86bb0000
 
 
+=== Running with PTags ===
 '''When running with user space ptags you must specify the ptag name when using aprun (XE/XK/XC):'''
  
  aprun <usual aprun args here> -p foo ldmsd <usual ldmsd flags here>
