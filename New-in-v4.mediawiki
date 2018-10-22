@@ -17,8 +17,9 @@ More control over set access through munge-based per set permissions.
 
 === More control over set Collection and Aggregation ===
 More control over set Collection and Aggregation through:
-* Vector of sets - A sampler can collect multiple sets (e.g., vector of sets). This includes storing the same set for multiple timestamps (e.g., for high frequency collection).
+* Vector of sets - A sampler can collect multiple sets (e.g., vector of sets). This includes storing the same set for multiple timestamps (e.g., for high frequency collection). 
 * Metric Set Groups - Single RDMA push/pull of multiple disparate sets (e.g., could be meminfo and vmstat). This also supports pulling a vector of sets, so that sets can be aggregated at lower frequency than collection, without losing any data.
+A particular benefit is increased reliability of data gathering, even when network events might impede the ability to gather data. Multiple historic metric sets can be retained on-node through such events and then subsequently pulled.
 === New Metric Sets ===
 * Cray dvs 
 * Slurm job id - single job per node (currently)
