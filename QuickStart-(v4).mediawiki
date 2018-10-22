@@ -1,3 +1,5 @@
+__NOTOC__
+
 v4 page is currently under construction.
 
 == Prerequisites ==
@@ -15,7 +17,7 @@ TDB
  make
  make install
 
-== Basic Configuration ==
+== Basic Configuration and Running ==
 * Set up environment.
  TOP=<absolute_path>/Build/OVIS-4.x
  export LD_LIBRARY_PATH=$TOP/lib/:$TOP/lib:$LD_LIBRARY_PATH
