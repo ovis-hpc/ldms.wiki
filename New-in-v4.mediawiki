@@ -1,5 +1,6 @@
 __NOTOC__
 
+== New in v4 ==
 New features in v4 described here.
 
 === Aggregator can automatically adjust to collection rate changes ===
@@ -21,3 +22,5 @@ More control over set Collection through:
 === New Metric Sets ===
 * Cray dvs 
 * Slurm job id - single user per node (currently)
+
+== Deprecated in v4 ==
