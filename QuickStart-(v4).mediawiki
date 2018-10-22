@@ -28,7 +28,7 @@ TDB
 === Samplers ===
 * Make a configuration file (called meminfo.conf) to load the meminfo sampler with the following contents:
  load name=meminfo
- config name=meminfo producer=${HOSTNAME} instance=${HOSTNAME}/meminfo component_id=${COMPONENT_ID} schema=meminfo job_set=${HOSTNAME}/jobinfo
+ config name=meminfo producer=${HOSTNAME} instance=${HOSTNAME}/meminfo component_id=${COMPONENT_ID} schema=meminfo job_set=${HOSTNAME}/jobinfo uid=12345 gid=12345 perm=0755
  start name=meminfo interval=${SAMPLE_INTERVAL} offset=${SAMPLE_OFFSET}
 * Set up environment variables for configuration file
  export COMPONENT_ID=2
@@ -37,9 +37,9 @@ TDB
 * Run a daemon
  ldmsd -x sock:10444 -c meminfo.conf -l /tmp/demo_ldmsd_log -v DEBUG
 * Run ldms_ls to see set, meta-data, and contents
- ldms_ls -h localhost -x sock -p 10444
- ldms_ls -h localhost -x sock -p 10444 -v
- ldms_ls -h localhost -x sock -p 10444​ -l
+ ldms_ls -h localhost -x sock -p 10444 -a munge
+ ldms_ls -h localhost -x sock -p 10444 -v -a munge
+ ldms_ls -h localhost -x sock -p 10444​ -l -a munge
 
 Example (note permissions and update hint):
  ldms_ls -h localhost -x sock -p 10444​ -l -v
@@ -55,7 +55,7 @@ Example (note permissions and update hint):
                GN : 2
              User : myuser(12345)
             Group : myuser(12345)
-      Permissions : -rwxrwxrwx
+      Permissions : -rwxr_xr_x
   DATA ------------
         Timestamp : Sun Oct 21 21:24:45 2018 -0600 [1376us]
          Duration : [0.000037s]
