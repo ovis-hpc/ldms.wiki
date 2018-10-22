@@ -41,7 +41,7 @@ Note the specification of munge-based permissions.
  export SAMPLE_INTERVAL=1000000
  export SAMPLE_OFFSET=50000
 * Run a daemon using munge authentication:
- ldmsd -x sock:10444 -c meminfo.conf -l /tmp/demo_ldmsd_log -v DEBUG -a munge
+ ldmsd -x sock:10444 -c sampler.conf -l /tmp/demo_ldmsd_log -v DEBUG -a munge
 * Run ldms_ls to see set, meta-data, and contents:
  ldms_ls -h localhost -x sock -p 10444 -a munge
  ldms_ls -h localhost -x sock -p 10444 -v -a munge
