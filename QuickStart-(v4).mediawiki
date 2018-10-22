@@ -30,16 +30,18 @@ TDB
  load name=meminfo
  config name=meminfo producer=${HOSTNAME} instance=${HOSTNAME}/meminfo component_id=${COMPONENT_ID} schema=meminfo job_set=${HOSTNAME}/jobinfo uid=12345 gid=12345 perm=0755
  start name=meminfo interval=${SAMPLE_INTERVAL} offset=${SAMPLE_OFFSET}
+Note the specification of munge-based permissions.
 * Set up environment variables for configuration file
  export COMPONENT_ID=2
  export SAMPLE_INTERVAL=1000000
  export SAMPLE_OFFSET=50000
-* Run a daemon
- ldmsd -x sock:10444 -c meminfo.conf -l /tmp/demo_ldmsd_log -v DEBUG
-* Run ldms_ls to see set, meta-data, and contents
+* Run a daemon using munge authentication:
+ ldmsd -x sock:10444 -c meminfo.conf -l /tmp/demo_ldmsd_log -v DEBUG -a munge
+* Run ldms_ls to see set, meta-data, and contents:
  ldms_ls -h localhost -x sock -p 10444 -a munge
  ldms_ls -h localhost -x sock -p 10444 -v -a munge
  ldms_ls -h localhost -x sock -p 10444​ -l -a munge
+Note the use of munge. Users will only be able to see their allowed sets.
 
 Example (note permissions and update hint):
  ldms_ls -h localhost -x sock -p 10444​ -l -v
