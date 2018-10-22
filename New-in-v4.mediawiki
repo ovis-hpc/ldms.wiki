@@ -21,6 +21,6 @@ More control over set Collection and Aggregation through:
 * Metric Set Groups - Single RDMA push/pull of multiple disparate sets (e.g., could be meminfo and vmstat). This also supports pulling a vector of sets, so that sets can be aggregated at lower frequency than collection, without losing any data.
 === New Metric Sets ===
 * Cray dvs 
-* Slurm job id - single user per node (currently)
+* Slurm job id - single job per node (currently)
 
 <!-- == Deprecated in v4 == -->
