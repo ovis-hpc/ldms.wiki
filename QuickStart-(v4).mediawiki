@@ -49,7 +49,7 @@ TDB
 :: Note the use of munge. Users will not be able to query a daemon launched with munge if not querying with munge. Users will only be able to see sets as allowed by the permissions in response to ldms_ls.
 
 Example (note permissions and update hint):
- > ldms_ls -h localhost -x sock -p 10444​ -l -v
+ > ldms_ls -h localhost -x sock -p 10444​ -l -v -a munge
  host1/vmstat: consistent, last update: Mon Oct 22 16:58:15 2018 -0600 [1385us] 
   APPLICATION SET INFORMATION ------
              updt_hint_us : 5000000:0
