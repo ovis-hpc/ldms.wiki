@@ -17,7 +17,7 @@ TDB
  make install
 
 == Basic Configuration and Running ==
-* Set up environment.
+* Set up environment
  TOP=<absolute_path>/Build/OVIS-4.x
  export LD_LIBRARY_PATH=$TOP/lib/:$TOP/lib:$LD_LIBRARY_PATH
  export LDMSD_PLUGIN_LIBPATH=$TOP/lib/ovis-ldms/
