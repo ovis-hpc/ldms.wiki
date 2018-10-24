@@ -39,9 +39,10 @@ Note the specification of munge-based permissions.
  export COMPONENT_ID=2
  export SAMPLE_INTERVAL=1000000
  export SAMPLE_OFFSET=50000
+This will set the samplers to collect at 1 second intervals.
 * Run a daemon using munge authentication:
  ldmsd -x sock:10444 -c sampler.conf -l /tmp/demo_ldmsd_log -v DEBUG -a munge
-* Run ldms_ls to see set, meta-data, and contents:
+* Run ldms_ls on that node to see set, meta-data, and contents:
  ldms_ls -h localhost -x sock -p 10444 -a munge
  ldms_ls -h localhost -x sock -p 10444 -v -a munge
  ldms_ls -h localhost -x sock -p 10444​ -l -a munge
@@ -49,12 +50,12 @@ Note the use of munge. Users will not be able to query a daemon launched with mu
 
 Example (note permissions and update hint):
  ldms_ls -h localhost -x sock -p 10444​ -l -v
- localhost1/vmstat: consistent, last update: Mon Oct 22 16:58:15 2018 -0600 [1385us] 
+ host1/vmstat: consistent, last update: Mon Oct 22 16:58:15 2018 -0600 [1385us] 
   APPLICATION SET INFORMATION ------
              updt_hint_us : 5000000:0
   METADATA --------
-    Producer Name : localhost1
-    Instance Name : localhost1/vmstat
+    Producer Name : host1
+    Instance Name : host1/vmstat
       Schema Name : vmstat
              Size : 5008
      Metric Count : 110
@@ -75,12 +76,12 @@ Example (note permissions and update hint):
  D u64        nr_free_pages                              32522123
  ...
  D u64        pglazyfree                                 1082699829 
- localhost1/meminfo: consistent, last update: Mon Oct 22 16:58:15 2018 -0600 [1278us] 
+ host1/meminfo: consistent, last update: Mon Oct 22 16:58:15 2018 -0600 [1278us] 
   APPLICATION SET INFORMATION ------
              updt_hint_us : 5000000:0
   METADATA --------
-    Producer Name : localhost1
-    Instance Name : localhost1/meminfo
+    Producer Name : host1
+    Instance Name : host1/meminfo
       Schema Name : meminfo
              Size : 1952
      Metric Count : 46
@@ -105,3 +106,11 @@ Example (note permissions and update hint):
  D u64        DirectMap1G                                134217728
 
 === Aggregation ===
+* Make a configuration file (called prdcr.conf) to aggregate from the previous sampler at 5 second intervals with the following contents:
+ prdcr_add name=host1 host=host1 type=active xprt=sock port=10444 interval=20000000
+ prdcr_start name=host1
+ updtr_add name=policy_h1 interval=5000000 offset=100000
+ updtr_prdcr_add name=policy_h1 regex=host1
+ updtr_start name=policy_h1
+
+ 
