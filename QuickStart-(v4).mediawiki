@@ -104,3 +104,5 @@ Example (note permissions and update hint):
  D u64        MemAvailable                               129556912
  ...
  D u64        DirectMap1G                                134217728
+
+=== Aggregation ===
