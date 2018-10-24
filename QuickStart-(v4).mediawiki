@@ -5,11 +5,11 @@ v4 page is under construction.
 == Getting the Source ==
 TDB
 == Building the Source ==
-* Go to your source directory
+* Go to your source directory:
  cd <<checkout dir>>
 * Run autogen.sh
  ./autogen.sh
-* Configure and Build (Builds default linux samplers. Build installation directory is prefix)
+* Configure and Build (Builds default linux samplers. Build installation directory is prefix):
  mkdir build
  cd build
  ../configure --prefix=/Build/OVIS-4.x
@@ -17,7 +17,7 @@ TDB
  make install
 
 == Basic Configuration and Running ==
-* Set up environment
+* Set up environment:
  TOP=<absolute_path>/Build/OVIS-4.x
  export LD_LIBRARY_PATH=$TOP/lib/:$TOP/lib:$LD_LIBRARY_PATH
  export LDMSD_PLUGIN_LIBPATH=$TOP/lib/ovis-ldms/
@@ -35,7 +35,7 @@ TDB
  start name=vmstat interval=${SAMPLE_INTERVAL} offset=${SAMPLE_OFFSET}
 
 :: Note the specification of munge-based permissions.
-* Set up environment variables for configuration file
+* Set up additional environment variables for configuration file:
  export COMPONENT_ID=2
  export SAMPLE_INTERVAL=1000000
  export SAMPLE_OFFSET=50000
@@ -107,7 +107,7 @@ Example (note permissions and update hint):
  D u64        DirectMap1G                                134217728
 
 === Aggregator ===
-* Start another sampler daemon with a similar configuration on host2, as above
+* Start another sampler daemon with a similar configuration on host2, as above.
 * Make a configuration file (called prdcr.conf) to aggregate from the two samplers at different intervals with the following contents:
  prdcr_add name=host1 host=host1 type=active xprt=sock port=10444 interval=20000000
  prdcr_start name=host1
