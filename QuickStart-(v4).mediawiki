@@ -42,6 +42,7 @@ TDB
 :: This will set the samplers to collect at 1 second intervals.
 * Run a daemon using munge authentication:
  ldmsd -x sock:10444 -c sampler.conf -l /tmp/demo_ldmsd_log -v DEBUG -a munge
+:: This will also write out DEBUG-level information to the specified (-l) log.
 * Run ldms_ls on that node to see set, meta-data, and contents:
  ldms_ls -h localhost -x sock -p 10444 -a munge
  ldms_ls -h localhost -x sock -p 10444 -v -a munge
