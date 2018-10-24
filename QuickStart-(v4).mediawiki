@@ -34,7 +34,7 @@ TDB
  config name=vmstat producer=${HOSTNAME} instance=${HOSTNAME}/vmstat component_id=${COMPONENT_ID} schema=vmstat job_set=${HOSTNAME}/jobinfo uid=0 gid=0 perm=0755
  start name=vmstat interval=${SAMPLE_INTERVAL} offset=${SAMPLE_OFFSET}
 
-Note the specification of munge-based permissions.
+:: Note the specification of munge-based permissions.
 * Set up environment variables for configuration file
  export COMPONENT_ID=2
  export SAMPLE_INTERVAL=1000000
