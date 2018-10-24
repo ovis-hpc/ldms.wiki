@@ -39,14 +39,14 @@ Note the specification of munge-based permissions.
  export COMPONENT_ID=2
  export SAMPLE_INTERVAL=1000000
  export SAMPLE_OFFSET=50000
-This will set the samplers to collect at 1 second intervals.
+:: This will set the samplers to collect at 1 second intervals.
 * Run a daemon using munge authentication:
  ldmsd -x sock:10444 -c sampler.conf -l /tmp/demo_ldmsd_log -v DEBUG -a munge
 * Run ldms_ls on that node to see set, meta-data, and contents:
  ldms_ls -h localhost -x sock -p 10444 -a munge
  ldms_ls -h localhost -x sock -p 10444 -v -a munge
  ldms_ls -h localhost -x sock -p 10444​ -l -a munge
-Note the use of munge. Users will not be able to query a daemon launched with munge if not querying with munge. Users will only be able to see sets as allowed by the permissions in response to ldms_ls.
+:: Note the use of munge. Users will not be able to query a daemon launched with munge if not querying with munge. Users will only be able to see sets as allowed by the permissions in response to ldms_ls.
 
 Example (note permissions and update hint):
  ldms_ls -h localhost -x sock -p 10444​ -l -v
