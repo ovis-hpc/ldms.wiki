@@ -113,4 +113,10 @@ Example (note permissions and update hint):
  updtr_prdcr_add name=policy_h1 regex=host1
  updtr_start name=policy_h1
 
- 
+* On another node, set up the environment as above and run a daemon:
+ ldmsd -x sock:10445 -c prdcr.conf -l /tmp/demo_ldmsd_log -v DEBUG -a munge
+
+* Run ldms_ls on the aggregator node to see set, meta-data, and contents:
+ ldms_ls -h localhost -x sock -p 10445 -a munge -l
+:: You can also run ldms_ls to query the ldms daemon on the remote node:
+ ldms_ls -h localhost -x sock -p 10444 -a munge -l
