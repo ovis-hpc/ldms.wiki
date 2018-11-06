@@ -14,6 +14,7 @@
 ##### General
 ##### Cray Specific
  * [[Protection Domain Tags|Protection-Domain-Tags-(Cray-Specific)]]
+ * [[gpcdr kernel module| gpcdr-kernel-module]]
 ##### RPMs
 #### Configuring
 #### Running
