@@ -24,3 +24,6 @@ LDMS can collect and transport data on large node-count systems, with only a few
 === Adding collectors and directing data to your data stores is easy ===
 LDMS is easily extensible. Its plugin architecture makes the creation of additional samplers and stores simple and encapsulated. In addition, store plugins enable easy direction of LDMS output to different formats and consumers.
 <br><br>
+
+=== Platform Independent ===
+LDMS can run on all *nix OS
