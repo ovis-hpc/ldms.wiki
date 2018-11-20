@@ -42,4 +42,4 @@
  * [Tutorial](https://ovis.ca.sandia.gov/images/4/4d/LDMSV3Tutorial_SAND20175153.pdf)
 
 
-[Man Pages]: https://ovis-hpc.github.io/ldms_documentation
+[Man Pages]: https://ovis-hpc.github.io/ldmsv3_documentation
