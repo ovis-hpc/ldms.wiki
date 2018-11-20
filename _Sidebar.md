@@ -19,6 +19,7 @@
 #### Configuring
 #### Running
 #### Man Pages
+#### Tutorial
 ## LDMS Documentation (v3 - github release)
 ### Basic
 * [[QuickStart|QuickStart-(v3)]]
