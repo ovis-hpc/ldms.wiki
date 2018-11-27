@@ -13,10 +13,13 @@
 ** LDMS v4
 *** New features (since v3)
 **** libevent-2.0 dependency gone
-**** Munge based authentication
-**** Sampling rates and offsets propagate from samplers through aggregators
-**** Metric set Groups
+**** Munge based per-set authentication
 **** SLURM based Job-ID sampler
+**** Sampling rates and offsets propagate from samplers through aggregators
+**** More control over set collection and aggregation
+***** Metric set Groups
+***** Vectors of sets
+**** New metric set (Cray DVS) plugin
 *** When v4 will be generally available (week of Dec. 10, 2018) – email will be sent to list
 *** How to get v4
 **** Source – https://github.com/ovis-hpc/ovis
