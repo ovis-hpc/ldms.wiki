@@ -1,11 +1,11 @@
-* ''Coming soon - LDMS v4!''
+* ''Coming 2018.12.10 - LDMS v4!''
 * Current -- The current version to pull is master. This is OVIS.3.4.4 with some modifications. 
-* 11/2018 -- LDMS Demonstrations and Presentations at SC18:
+* 2018.11 -- LDMS Demonstrations and Presentations at SC18:
 ** <i>Platform Independent Run Time HPC Monitoring, Analysis, and Feedback at Any-Scale</i><br> J. Brandt -- Featured Presentation at DOE Booth Wed Nov 14 4-4:45 pm
 ** System Monitoring Tools Demos at DOE Booth:
 *** Tue Nov 13: 11-12 and 3-4
 *** Wed Nov 14: 10-12
 ** <a href="https://sites.google.com/site/monitoringlargescalehpcsystems/special-events/sc18-bof">BoF: Monitoring Large-Scale HPC Systems: Extracting and Presenting Meaningful System and Application Insights </a>- Wed Nov 14 5:15-6:45
-* 11/2018 -- New [[Help| mailing list and user group telecons]]
-* 10/2018 -- Documentation is being updated daily!
-* 05/2017 -- LDMS v3 Tutorial Posted
+* 2018.11 -- New [[Help| mailing list and user group telecons]]
+* 2018.10 -- Documentation is being updated daily!
+* 2017.05 -- LDMS v3 Tutorial Posted
