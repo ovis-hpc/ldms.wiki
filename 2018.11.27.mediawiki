@@ -24,6 +24,7 @@
 ***** Cray DVS
 ***** PAPI
 ***** PERF
+**** Regular expression matching in ldms_ls
 *** When v4 will be generally available?
 **** Week of Dec. 10, 2018 – email will be sent to list
 *** How to get v4
