@@ -23,5 +23,6 @@ A particular benefit is increased reliability of data gathering, even when netwo
 === New Metric Sets ===
 * Cray dvs 
 * Slurm job id - single job per node (currently)
+* PERF
 
 <!-- == Deprecated in v4 == -->
