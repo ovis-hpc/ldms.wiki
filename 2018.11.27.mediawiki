@@ -40,3 +40,4 @@ __TOC__
 === Action Items From Meeting ===
 * Everyone to fill out [https://doodle.com/poll/u9za6hfcxiew7evh DOODLE POOL HERE] to pick new dates and times for the meeting
 * LDMS team will investigate a non-google option with archiving for the mailing list
+* Anyone to email topics of interest for discussion at future meetings to the email list
