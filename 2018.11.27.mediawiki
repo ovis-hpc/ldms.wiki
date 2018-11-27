@@ -1,3 +1,4 @@
+Agenda and Notes:
 * Brief around the room introductions
 * Why we are hosting this telecon
 ** Pro-active way of disseminating information (e.g., feature adds, bug fixes, configuration help, roadmap)
@@ -34,3 +35,5 @@
 *** Migration to v4 (configuration file changes)
 ** Cray gpcd repo will be going away
 * Feedback on meeting format, schedule, etc.
+
+== Action Items From Meeting ==
