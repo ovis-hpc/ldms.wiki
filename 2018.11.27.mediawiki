@@ -19,7 +19,10 @@
 **** More control over set collection and aggregation
 ***** Metric set Groups
 ***** Vectors of sets
-**** New metric set (Cray DVS) plugin
+**** New metric set plugins
+***** Cray DVS
+***** PAPI
+***** PERF
 *** When v4 will be generally available (week of Dec. 10, 2018) – email will be sent to list
 *** How to get v4
 **** Source – https://github.com/ovis-hpc/ovis
