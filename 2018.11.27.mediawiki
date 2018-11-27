@@ -1,0 +1,23 @@
+* Brief around the room introductions?
+* Why we are hosting this telecon
+** Pro-active way of disseminating information (e.g., feature adds, bug fixes, configuration help, roadmap)
+** Looking for user feedback (e.g., successes, problems, ideas)
+** Build community not only around use of this product for gathering information but also to understand what types of problems are being targeted, analysis and feedback ideas, holistic approaches
+** Understand and address support needs (community support, paid support, etc.)
+* Planned meeting format
+** Discussion/presentation based on topic requests or topics of general interest (e.g., what’s new, configuration)
+** Q/A session
+** Requested demonstrations (if short enough)
+* Today’s topics: 
+** Wiki (https://github.com/ovis-hpc/ovis/wiki)
+** LDMS v4
+*** New features (since v3)
+**** libevent-2.0 dependency gone
+*** When v4 will be generally available (week of Dec. 10, 2018) – email will be sent to list
+*** How to get v4
+**** Source – https://github.com/ovis-hpc/ovis
+**** RPMs will be available for download via wiki links
+*** Where does v3 code go? https://github.com/ovis-hpc/ovisv3
+*** Migration to v4 (configuration file changes)
+** Cray gpcd repo will be going away
+* Feedback on meeting format, schedule, etc.
