@@ -1,4 +1,4 @@
-* Brief around the room introductions?
+* Brief around the room introductions
 * Why we are hosting this telecon
 ** Pro-active way of disseminating information (e.g., feature adds, bug fixes, configuration help, roadmap)
 ** Looking for user feedback (e.g., successes, problems, ideas)
