@@ -30,7 +30,7 @@
 *** How to get v4
 **** Source – https://github.com/ovis-hpc/ovis
 **** RPMs will be available for download via wiki links
-*** Where does v3 code go? https://github.com/ovis-hpc/ovisv3
+*** Where will v3 code go? https://github.com/ovis-hpc/ovisv3
 *** Migration to v4 (configuration file changes)
 ** Cray gpcd repo will be going away
 * Feedback on meeting format, schedule, etc.
