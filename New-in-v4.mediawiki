@@ -27,6 +27,6 @@ ldms_ls supports regular expression matching
 === New Metric Sets ===
 * Cray dvs 
 * Slurm job id - single job per node (currently)
-
+* Performance counters (perf and papi)
 
 <!-- == Deprecated in v4 == -->
