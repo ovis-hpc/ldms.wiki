@@ -1,4 +1,4 @@
-__FORCETOC__
+__TOC__
 === Agenda and Notes:===
 * Brief around the room introductions
 * Why we are hosting this telecon
