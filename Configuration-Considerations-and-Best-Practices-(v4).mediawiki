@@ -20,6 +20,8 @@ LDMS is designed to enable lightweight, reliable high-fidelity data collection a
 :: The memory allocation for the aggregator must support all collected sets. In many setups the aggregators run on their own (e.g., non-compute nodes) and thus large allocations are not a concern. In large-scale setups we have used around 2G for Cray Aries systems. Cray Gemini cannot allocate that much memory, however (limit here).
 ==  Fan-in of LDMS Daemons (both those with Samplers and multi-level aggregation) ==
 :: <i>TODO</i>
+== Failover (HA) ==
+:: <i>TODO</i>
 == Aggregation frequency and offset ==
 :: Aggregation frequency can be independent of the Sampling frequency, as previously described. The <i>offset</i> is an easy way to increase the probability that you are not trying to aggregate while the samplers are collecting (If this happens, the set will be marked <i>inconsistent</i> and will be aggregated but not stored). The metadata of a metric set includes the duration of the sampling time; set the aggregation offset greater than these values, but less than the sampling interval. In practice, for collection intervals of 1 sec, an aggregation offset of milliseconds is fine.
 == Updtr group assignments ==
@@ -38,8 +40,6 @@ LDMS is designed to enable lightweight, reliable high-fidelity data collection a
 :: <i>TODO</i>
 == Sampling on an Aggregator ==
 :: Currently LDMS does not support Sampling Plugins in an aggregator. If you want to sample on a node where you are aggregating, run a separate LDMS daemon with the sampler plugin on the same node, and include it as a host from which to aggregate (e.g., you can run multiple LDMS daemons on the same node and they can aggregate in the same way remote daemons do).
-== Failover ==
-:: <i>TODO</i>
 
 = LDMS Daemons which are Aggregating and Storing =
 == Store group assignments ==
