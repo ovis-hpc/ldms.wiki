@@ -134,3 +134,5 @@ Example (note permissions and update hint):
  host1/meminfo
  host1/vmstat
 :: ldms_ls -l shows the detailed output, including timestamps. This can be used to verify that the aggregator is aggregating the two hosts' sets at different intervals.
+== Example Configuration Scripts ==
+ * [[Example Configuration Scripts|Example-Configuration-Scripts (v4)]]
