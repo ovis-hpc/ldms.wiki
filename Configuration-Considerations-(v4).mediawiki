@@ -13,19 +13,25 @@ LDMS is designed to enable lightweight, reliable high-fidelity data collection a
 
 == LDMS Daemons which are Aggregating (aka <i>Aggregators</i>) ==
 === Memory allocation ===
+:: <i>TODO</i>
 ===  Fan-in of LDMS Daemons (both those with Samplers and multi-level aggregation) ===
+:: <i>TODO</i>
 === Aggregation frequency and offset ===
 :: Aggregation frequency can be independent of the Sampling frequency, as previously described. The <i>offset</i> is an easy way to increase the probability that you are not trying to aggregate while the samplers are collecting (If this happens, the set will be marked <i>inconsistent</i> and will be aggregated but not stored). The metadata of a metric set includes the duration of the sampling time; set the aggregation offset greater than these values, but less than the sampling interval. In practice, for collection intervals of 1 sec, an aggregation offset of milliseconds is fine.
 === LDMS daemon threads ===
+:: <i>TODO</i>
 === Transport type ===
 :: A common architectural model is a system with a high-speed network, which can support RDMA, and an ultimate destination of a remote monitoring and analysis host(s). Often the remote host(s) are only reachable from certain hosts in the system and the only connectivity of those hosts is over ethernet or IB. LDMS supports mixed transports in the same overall set up. A multi-level aggregation setup may be desirable, in which the first level aggregator fetches data from the sampler daemons over RDMA, and the second level (remote) aggregator fetches data from the first level aggregators over Ethernet or IB.
 === Logging ===
+:: <i>TODO</i>
 === Sampling on an Aggregator ===
 :: Currently LDMS does not support Sampling Plugins in an aggregator. If you want to sample on a node where you are aggregating, run a separate LDMS daemon with the sampler plugin on the same node, and include it as a host from which to aggregate (e.g., you can run multiple LDMS daemons on the same node and they can aggregate in the same way remote daemons do).
 === Failover ===
+:: <i>TODO</i>
 
 == LDMS Daemons which are Aggregating and Storing ==
 === Store frequency ===
+:: <i>TODO</i>
 === Storage targets ===
 :: LDMS seeks to support flexible direction of data to your storage infrastructure. The simplest store is the csv store which writes out the data to a separate file handle per metric set for all components. This can either be an actual text file, or a write to a named pipe by which you can forward the data onward (e.g., to syslog). Ultimately, you can then transform that data as you please at your destination.
 
