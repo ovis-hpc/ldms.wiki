@@ -11,7 +11,10 @@ LDMS is designed to enable lightweight, reliable high-fidelity data collection a
 :: <i>TODO</i>
 == Logging ==
 :: LDMS daemons take configuration arguments for log level and target output, which can be a file, or syslog, or even /dev/null. Some levels (e.g., DEBUG) may be quite verbose. After testing, in production you may opt to turn logging off.
-
+== Dynamic Data Sources ==
+:: <i>TODO (Data sources whose metrics may vary or who may entirely come and go)</i>
+== Changing Data Collection Rates ==
+:: <i>TODO</i>
 = LDMS Daemons which are Aggregating (aka <i>Aggregators</i>) =
 == Memory allocation ==
 :: The memory allocation for the aggregator must support all collected sets. In many setups the aggregators run on their own (e.g., non-compute nodes) and thus large allocations are not a concern. In large-scale setups we have used around 2G for Cray Aries systems. Cray Gemini cannot allocate that much memory, however (limit here).
