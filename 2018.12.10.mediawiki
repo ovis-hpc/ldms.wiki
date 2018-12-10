@@ -8,7 +8,7 @@ __TOC__
 *** ovis-help@sandia.gov
 ** Plugin targets?
 ** Man pages online with examples?
-** Best practices
+** [[Configuration Considerations and Best Practices|Configuration-Considerations-and-Best-Practices (v4)]]
 *** Aggregator configuration examples by expected fan-in and # of sets
 *** Groups
 ** Multiple agg to agg connections
