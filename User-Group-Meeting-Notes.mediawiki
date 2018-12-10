@@ -1,8 +1,6 @@
 === Meeting Notes ===
-* 2019.01.07 
-** Configuration examples for v4 (and transitioning your v3 config)
-** High Availability - Design details and configuration
-* [[2018.12.10]]
+* [[2019.01.07]] - V4 tips and HA 
+* [[2018.12.10]] - Configuration examples
 * [[2018.11.27]] - Kickoff Meeting
 
 === Telecon Info ===
