@@ -25,6 +25,8 @@ LDMS is designed to enable lightweight, reliable high-fidelity data collection a
 :: <i>TODO</i>
 == Transport type ==
 :: A common architectural model is a system with a high-speed network, which can support RDMA, and an ultimate destination of a remote monitoring and analysis host(s). Often the remote host(s) are only reachable from certain hosts in the system and the only connectivity of those hosts is over ethernet or IB. LDMS supports mixed transports in the same overall set up. A multi-level aggregation setup may be desirable, in which the first level aggregator fetches data from the sampler daemons over RDMA, and the second level (remote) aggregator fetches data from the first level aggregators over Ethernet or IB.
+== Active vs Passive Connections ==
+:: In some security domains, only certain directions are allowed to initiate a connection. Active vs Passive designate whether the daemon initiates the connection or if it waits to be connected to.
 == Logging ==
 :: <i>TODO</i>
 == Sampling on an Aggregator ==
