@@ -9,8 +9,8 @@ __TOC__
 ** Plugin targets?
 ** Man pages online with examples?
 ** Configuration and Best Practices:
-*** [[Example Configuration Scripts|Example-Configuration-Scripts (v4)]]
-*** [[Configuration-Considerations-and-Best-Practices (v4)|Configuration Considerations and Best Practices]]
+*** [[Example-Configuration-Scripts (v4)| Example Configuration Scripts]]
+*** [[Configuration-Considerations-and-Best-Practices (v4)|Configuration Considerations and Best Practices Guide]]
 **** Aggregator configuration examples by expected fan-in and # of sets
 **** Groups
 ** Multiple agg to agg connections
