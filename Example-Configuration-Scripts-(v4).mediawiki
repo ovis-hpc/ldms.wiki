@@ -1,4 +1,4 @@
-== Systemd sampler environmental file (ldmdd.sampler.env) ==
+== Systemd sampler environmental file (ldmsd.sampler.env) ==
  # This file contains environment variables for ldmsd.sampler, which will affect
  # ldmsd initial configuration (e.g. transport, named socket path)
  
