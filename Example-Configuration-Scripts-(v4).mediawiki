@@ -35,18 +35,13 @@
 == Sampler configuration file (sampler.conf) ==
 
  env COMPONENT_ID=$(cat /proc/cray_xt/nid)
- env NID=$(printf nid05d $COMPONENT_ID)
- env SAMPLE_INTERVAL_ARIES_LINKSTATUS=60000000
- env ARIES=$(cat /proc/cray_xt/cname | awk -F "n" '{print $1}')
+ env NID=$(printf nid%05d $COMPONENT_ID)
  env NODENUM=$(cat /proc/cray_xt/cname | awk -F "n" '{print $2}')
  env SAMPLE_INTERVAL=1000000
  env SAMPLE_OFFSET=0
- env LLITE=snx11137
- env ARIES_REDUNDANCY=4
- env MMR_CONF_PATH=/opt/ovis/etc/ldms/aries_mmr_set_configs
  env NODETYPE=$( uname -r | awk -F "ari_" '{print $2}' )
  env PROCTYPE=$(cat /sys/devices/system/cpu/modalias | cut -d ':' -f 3 | tr ',' '_')
- 
+
  load name=jobinfo
  config name=jobinfo producer=${NID} instance=${NID}/jobinfo uid=0 gid=44476 perm=0777
  
