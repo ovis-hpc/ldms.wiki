@@ -1,3 +1,7 @@
+=== Meeting Notes ===
+* [[2018.12.10]]
+* [[2018.11.27]] - Kickoff Meeting
+
 === Telecon Info ===
  LDMS User's group will meeting every other Mon at Noon Mountain.
  I have scheduled out until March, in case we need to re-evaluate the time.
@@ -30,9 +34,5 @@
  Meeting ID: 599 135 580
  Find your local number: https://zoom.us/u/abjWeTuVxs
 
-=== Meeting Notes: ===
-* [[2018.12.10]]
-* [[2018.11.27]] - Kickoff Meeting
-
-=== Mailing List: ===
+=== Mailing List ===
 * <a href="https://groups.google.com/forum/#!forum/ovis-hpc">google group ovis-hpc</a>
