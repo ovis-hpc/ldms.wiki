@@ -18,6 +18,8 @@
  * [[gpcdr kernel module| gpcdr-kernel-module]]
 ##### RPMs
 #### Configuring
+ * Configuring
+ * [[Configuration Considerations|Configuration-Considerations-(v4)]]
 #### Running
 #### Man Pages
 #### Tutorial
