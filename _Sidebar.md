@@ -18,7 +18,6 @@
  * [[gpcdr kernel module| gpcdr-kernel-module]]
 ##### RPMs
 #### Configuring
- * Configuring
  * [[Example Configuration Scripts|Example-Configuration-Scripts (v4)]]
  * [[Configuration Considerations and Best Practices|Configuration-Considerations-and-Best-Practices (v4)]]
 #### Running
