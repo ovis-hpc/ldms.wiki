@@ -1,5 +1,5 @@
 __TOC__
-=== Agenda and Notes===
+== Agenda and Notes ==
 * Brief around the room introductions
 * Why we are hosting this telecon
 ** Pro-active way of disseminating information (e.g., feature adds, bug fixes, configuration help, roadmap)
@@ -37,7 +37,7 @@ __TOC__
 ** Cray gpcd repo will be going away
 * Feedback on meeting format, schedule, etc.
 
-=== Action Items From Meeting ===
+== Action Items From Meeting ==
 * Everyone to fill out [https://doodle.com/poll/u9za6hfcxiew7evh DOODLE POLL HERE] to pick new dates and times for the meeting
 * LDMS team will investigate a non-google option with archiving for the mailing list
 * Anyone to email topics of interest for discussion at future meetings to the email list
