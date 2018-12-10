@@ -32,7 +32,7 @@
  LDMSD_PLUGIN_LIBPATH=/opt/ovis/lib64/ovis-ldms
  ZAP_LIBPATH=/opt/ovis/lib64/ovis-lib
 
-== Samper configuration file (sampler.conf) ==
+== Sampler configuration file (sampler.conf) ==
  env COMPONENT_ID=$(cat /proc/cray_xt/nid)
  env NID=$(printf nid%05d $COMPONENT_ID)
  env SAMPLE_INTERVAL_ARIES_LINKSTATUS=60000000
