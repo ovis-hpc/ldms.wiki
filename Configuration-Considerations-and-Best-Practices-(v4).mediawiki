@@ -38,7 +38,7 @@ LDMS is designed to enable lightweight, reliable high-fidelity data collection a
 == Updtr group assignments ==
 :: The purpose of groups is for the aggregator to grab all the metric sets together in one call and minimize the number of individual grabs to pull all of the sets. The choice of which producers and how many producers to include in an updtr group is dependent on a) the frequency at which you want to pull the sets and b) processor type. All producers in a group should be intended to be pulled at the same frequency. <about processor here>.
 
-If you have misconfigured this with respect to ability to process all the sets in the updtr group, then there is an error message that there is a new update scheduled while one is in progress. This can be resolved by using more updtr groups with fewer producers per group.
+:: If you have misconfigured this with respect to ability to process all the sets in the updtr group, then there is an error message that there is a new update scheduled while one is in progress. This can be resolved by using more updtr groups with fewer producers per group.
 
 == Store frequency ==
 :: <i>TODO</i>
