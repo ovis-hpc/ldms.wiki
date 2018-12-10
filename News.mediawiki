@@ -1,4 +1,4 @@
-* ''Coming 2018.12.10 - LDMS v4!''
+* ''Coming 2018.12.10 - LDMS V4!'' Mid-late Dec 2018 LDMS V4 will be hosted from this site. LDMS V3 will move to a V3-specific github site. Development on V3 will be limited to bug fixes only.
 * Current -- The current version to pull is master. This is OVIS.3.4.4 with some modifications. 
 * 2018.11 -- LDMS Demonstrations and Presentations at SC18:
 ** <i>Platform Independent Run Time HPC Monitoring, Analysis, and Feedback at Any-Scale</i><br> J. Brandt -- Featured Presentation at DOE Booth Wed Nov 14 4-4:45 pm
