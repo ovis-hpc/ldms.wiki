@@ -42,7 +42,6 @@
  env NODENUM=$(cat /proc/cray_xt/cname | awk -F "n" '{print $2}')
  env SAMPLE_INTERVAL=1000000
  env SAMPLE_OFFSET=0
- env NODETYPE=$( uname -r | awk -F "ari_" '{print $2}' )
  env PROCTYPE=$(cat /sys/devices/system/cpu/modalias | cut -d ':' -f 3 | tr ',' '_')
 
  load name=jobinfo
