@@ -1,0 +1,1 @@
+In Dec 2018, v4 will be released. V4 will be hosted at the main ovis link and V3 will move to ovisv3, here at github. Development on V3 will be limited to bug fixes only.
