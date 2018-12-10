@@ -44,7 +44,7 @@
  * Running
 #### ManPages
  * [Man Pages] - Man pages from (recent) master in html form hosted as ovis-hpc/ldms_documentation github pages. 
-#### Tutorial BLUE BOOK (&#x1F4D8;)
+#### Tutorial (&#x1F4D8;)
  * [Tutorial](https://ovis.ca.sandia.gov/images/4/4d/LDMSV3Tutorial_SAND20175153.pdf)
 
 
