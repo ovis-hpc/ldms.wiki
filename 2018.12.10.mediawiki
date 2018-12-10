@@ -8,7 +8,9 @@ __TOC__
 *** ovis-help@sandia.gov
 ** Plugin targets?
 ** Man pages online with examples?
-** Aggregator configuration examples by expected fan-in and # of sets
+** Best practices
+*** Aggregator configuration examples by expected fan-in and # of sets
+*** Groups
 ** Multiple agg to agg connections
 ** Storage plugins and use cases
 *** csv
