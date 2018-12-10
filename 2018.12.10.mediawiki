@@ -5,7 +5,7 @@ __TOC__
 * What kind of documentation do users want to see?
 ** Where can users post questions?
 ** Where can users get help? 
-*** google group OR ovis-help@sandia.gov until we get a non-google archival site 
+*** <a href="https://groups.google.com/forum/#!forum/ovis-hpc">google group ovis-hpc</a> OR ovis-help@sandia.gov until we get a non-google archival site 
 ** Plugin targets?
 ** Man pages online with examples?
 ** [[Configuration-Considerations-and-Best-Practices (v4)|Configuration Considerations and Best Practices]]
