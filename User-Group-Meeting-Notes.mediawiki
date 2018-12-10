@@ -33,5 +33,4 @@ LDMS User's group will meeting every other Mon at Noon Mountain. I have schedule
  Find your local number: https://zoom.us/u/abjWeTuVxs
 
 === Mailing List ===
-* <a href="https://groups.google.com/forum/#!forum/ovis-hpc">google group ovis-hpc</a>
-** We are investigating a non-google option
+* <a href="https://groups.google.com/forum/#!forum/ovis-hpc">google group ovis-hpc</a>. Note: We are investigating a non-google option
