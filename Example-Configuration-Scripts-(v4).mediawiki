@@ -1,6 +1,6 @@
 == Obtaining these scripts ==
 * In the downloadable source, similar configuration files are at XXX/ldms/etc
-* In an install, similar configuration files are at <prefix>/etc/ldms
+* In an install, similar configuration files are at  <prefix>/etc/ldms
 == Systemd sampler environmental file (ldmsd.sampler.env) ==
  # This file contains environment variables for ldmsd.sampler, which will affect
  # ldmsd initial configuration (e.g. transport, named socket path)
