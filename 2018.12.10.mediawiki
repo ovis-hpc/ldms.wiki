@@ -3,12 +3,12 @@ __TOC__
 * V4 Release Plans - Est Dec 14
 ** V4 will be released from main ovis site (here!) on github; V3 will move to ovisv3 at gihub. Future V3 development limited to bug fix releases only.
 * V4 store csv configuration change:
-Currently:
- load name=store_csv
- config name=store_csv path=/projects/brandt/LDMS_CSV action=init altheader=1 rollover=86400 rolltype=1 buffer=1
-In Release:
-* config will take a file argument with configuration arguments
-* 'action' is deprecated because 'Custom' is deprecated
+ Currently:
+  load name=store_csv
+  config name=store_csv path=/projects/brandt/LDMS_CSV action=init altheader=1 rollover=86400 rolltype=1 buffer=1
+ In Release:
+ * config will take a file argument with configuration arguments
+ * 'action' is deprecated because 'Custom' is deprecated
 * What kind of documentation do users want to see?
 ** Where can users post questions?
 ** Where can users get help? 
