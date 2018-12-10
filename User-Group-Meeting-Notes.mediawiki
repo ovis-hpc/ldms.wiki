@@ -36,3 +36,4 @@
 
 === Mailing List ===
 * <a href="https://groups.google.com/forum/#!forum/ovis-hpc">google group ovis-hpc</a>
+** We are investigating a non-google option
