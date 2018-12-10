@@ -7,7 +7,6 @@
 * [[News|News]]
 * [[Help|Help]]
 ## LDMS Documentation (v4 - coming soon!)
-* [[V4 Plans|V4 Plans]]
 ### Basic
 * [[QuickStart|QuickStart-(v4)]]
 * [[New in v4|New-in-v4]]
