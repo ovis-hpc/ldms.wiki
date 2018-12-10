@@ -1,0 +1,37 @@
+ LDMS User's group will meeting every other Mon at Noon Mountain.
+ I have scheduled out until March, in case we need to re-evaluate the time.
+ We are investigating a non-google option for the mailing list -- stay tuned.
+ 
+ Topic: LDMS Users Group
+ Time: Dec 10, 2018 12:00 AM Mountain Time (US and Canada)
+ Every 2 weeks on Mon, until Mar 04, 2019, 7 occurrence(s)
+ Dec 10, 2018 12:00 AM
+ Dec 24, 2018 12:00 AM -- NO Meeting
+ Jan 7, 2019 12:00 AM
+ Jan 21, 2019 12:00 AM
+ Feb 4, 2019 12:00 AM
+ Feb 18, 2019 12:00 AM
+ Mar 4, 2019 12:00 AM
+ 
+ Please download and import the following iCalendar (.ics) files to your calendar system.
+ Weekly: https://zoom.us/meeting/599135580/ics?icsToken=3217cff686a0221545a886a611a841266a6cc3e8f642c8483d1a542961012ce5
+ 
+ Join Zoom Meeting
+ https://zoom.us/j/599135580
+ 
+ One tap mobile
+ +16699006833,,599135580# US (San Jose)
+ +16468769923,,599135580# US (New York)
+ 
+ Dial by your location
+ +1 669 900 6833 US (San Jose)
+ +1 646 876 9923 US (New York)
+ Meeting ID: 599 135 580
+ Find your local number: https://zoom.us/u/abjWeTuVxs
+
+=== Meeting Notes: ===
+* [[2018.12.10]]
+* [[2018.11.27]] - Kickoff Meeting
+
+=== Mailing List: ===
+* <a href="https://groups.google.com/forum/#!forum/ovis-hpc">google group ovis-hpc</a>
