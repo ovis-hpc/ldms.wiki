@@ -19,6 +19,8 @@ LDMS is designed to enable lightweight, reliable high-fidelity data collection a
 :: <i>TODO</i>
 == Aggregation frequency and offset ==
 :: Aggregation frequency can be independent of the Sampling frequency, as previously described. The <i>offset</i> is an easy way to increase the probability that you are not trying to aggregate while the samplers are collecting (If this happens, the set will be marked <i>inconsistent</i> and will be aggregated but not stored). The metadata of a metric set includes the duration of the sampling time; set the aggregation offset greater than these values, but less than the sampling interval. In practice, for collection intervals of 1 sec, an aggregation offset of milliseconds is fine.
+== Metric Set Groups (new in v4) ==
+:: <i>TODO</i>
 == LDMS daemon threads ==
 :: <i>TODO</i>
 == Transport type ==
@@ -47,7 +49,7 @@ LDMS is designed to enable lightweight, reliable high-fidelity data collection a
 :: Metrics grouped within a metric set provide benefits of: a) efficient memory layout and fetch all together and b) all metrics associated with the same timestamp. This latter aids in analysis. Many LDMS samplers have been written to collect all possible metrics from a data source (e.g., meminfo), even if you may not be interested in all those metrics to first order. Relatedly, you can write samplers to include metrics from multiple sources within the same sampler (as is done in the Cray system sampler) to get all desired metrics in the same dataset.
 == Collection redundancy ==
 :: You may want to redundantly collect data which is exposed to multiple nodes (e.g., network performance counters on the Cray Gemini and Cray Aries) in order to ensure that full data is collected when some nodes go down. Since only the smaller sized data (not the larger metadata) is transported each time, this redundancy should not result in application-performance impacting traffic sizes. An additional benefit is that subdivision of data may entail significantly more work on the store end in order to recombine divided data (e.g., getting all the network counters for a single Aries ASIC after it has been subdivided into separate metric sets among nodes).
-= Authentication =
+= Authentication (munge new in v4) =
 :: Authentication determines access to the metric sets such as querying via ldms_ls, ldmsd's aggregating metric sets from other ldmsd's. In v4, authentication options are: munge, shared secret or none. In Cray systems the ptag also restricts access to the daemon.
 = Misc=
 :: Some of our early (2013-early 2016) experiences in production large-scale monitoring on Blue Waters, which motivated some design and configuration decisions are described in <a href="https://ovis.ca.sandia.gov/index.php/Publications_and_presentations">''Large-scale Persistent Numerical Data Source Monitoring System Experiences''</a> Brandt et. al. @HPCMASPA2016.
