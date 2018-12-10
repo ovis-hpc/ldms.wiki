@@ -36,7 +36,8 @@ __TOC__
 
 == Action Items from Meeting ==
 * Still working on non-google mailing list
-* Feature request -- could there be a way to trigger a flush without having to stop and restart the store.
+* Feature request -- could there be a way to trigger a flush without having to stop and restart the store?
+* FIX some of the lost items in the configuration
 * More info wanted on -- automatic failover (HA).
 * NEXT MEETING: Jan. Topics: 
 ** converting v3 configuration to v4
