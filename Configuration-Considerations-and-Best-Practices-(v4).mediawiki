@@ -14,7 +14,7 @@ LDMS is designed to enable lightweight, reliable high-fidelity data collection a
 
 = LDMS Daemons which are Aggregating (aka <i>Aggregators</i>) =
 == Memory allocation ==
-:: <i>TODO</i>
+:: The memory allocation for the aggregator must support all collected sets. In many setups the aggregators run on their own (e.g., non-compute nodes) and thus large allocations are not a concern. In large-scale setups we have used around 2G for Cray Aries systems. Cray Gemini cannot allocate that much memory, however (limit here).
 ==  Fan-in of LDMS Daemons (both those with Samplers and multi-level aggregation) ==
 :: <i>TODO</i>
 == Aggregation frequency and offset ==
