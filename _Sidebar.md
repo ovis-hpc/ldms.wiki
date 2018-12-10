@@ -24,8 +24,8 @@
 #### Man Pages
 #### Tutorial
 ## LDMS Documentation (v3 - github release)
+* [[V3 Plans|V3 Plans]] - _Changes in Dec 2018_
 ### Basic
-* [[V3 Plans|V3 Plans]]
 * [[QuickStart|QuickStart-(v3)]]
 ### Reference Docs
 #### Building
