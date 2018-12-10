@@ -65,8 +65,7 @@ and then use that processor type in the schema name when configuring the schema 
  load name=vmstat
  config name=vmstat producer=${NID} instance=${NID}/vmstat component_id=${COMPONENT_ID} schema=vmstat_${PROCTYPE} job_set=${NID}/jobinfo uid=0 gid=44476 perm=0777
  start name=vmstat interval=${SAMPLE_INTERVAL} offset=${SAMPLE_OFFSET}
-== Dynamic Data Sources ==
-:: <i>TODO (Data sources whose metrics may vary or who may entirely come and go)</i>
+
 == Collection redundancy ==
 :: You may want to redundantly collect data which is exposed to multiple nodes (e.g., network performance counters on the Cray Gemini and Cray Aries) in order to ensure that full data is collected when some nodes go down. Since only the smaller sized data (not the larger metadata) is transported each time, this redundancy should not result in application-performance impacting traffic sizes. An additional benefit is that subdivision of data may entail significantly more work on the store end in order to recombine divided data (e.g., getting all the network counters for a single Aries ASIC after it has been subdivided into separate metric sets among nodes).
 = Authentication (munge new in v4) =
