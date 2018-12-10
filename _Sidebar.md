@@ -25,6 +25,7 @@
 #### Tutorial
 ## LDMS Documentation (v3 - github release)
 ### Basic
+* [[V3 Plans|V3 Plans]]
 * [[QuickStart|QuickStart-(v3)]]
 ### Reference Docs
 #### Building
