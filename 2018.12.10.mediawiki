@@ -3,5 +3,6 @@ __TOC__
 * V4 Release Plans - Est Dec 14
 ** V4 will be released from main ovis site (here!) on github; V3 will move to ovisv3 at gihub. Future V3 development limited to bug fix releases only.
 
+
 == Action Items from Meeting ==
 * Still working on non-google mailing list
