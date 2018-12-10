@@ -98,17 +98,17 @@
 == Aggregator configuration file (aggregator.conf) ==
  # LDMS_XPRT is set in ldmsd.aggregator.env
  
- # Adding 1 producer per ldmsd.sampler, if you have thousands of nodes, feel free
- # to use a script to generate the configuration file. Producers take care only
- # the LDMS connection aspect. Updater will take care of the data updating logic.
- prdcr_add name=nid00012 host=nid00012 type=active xprt=ugni port=411 interval=20000000
- prdcr_add name=nid00013 host=nid00013 type=active xprt=ugni port=411 interval=20000000
- prdcr_add name=nid00014 host=nid00014 type=active xprt=ugni port=411 interval=20000000
+ prdcr_add name=grp1.nid00002.411 host=nid00002 port=411 xprt=ugni type=active interval=30000000
+ prdcr_start name=grp1.nid00002.411
+ prdcr_add name=grp1.nid00005.411 host=nid00005 port=411 xprt=ugni type=active interval=30000000
+ prdcr_start name=grp1.nid00005.411
+ prdcr_add name=grp1.nid00009.411 host=nid00009 port=411 xprt=ugni type=active interval=30000000
+ prdcr_start name=grp1.nid00009.411
  
  updtr_add name=updtr1 interval=1000000 offset=300000
  updtr_prdcr_add name=updtr1 regex=grp1\..*
  updtr_start name=updtr1
- 
+  
  load name=store_csv
  config name=store_csv path=/projects/brandt/LDMS_CSV action=init altheader=1 rollover=86400 rolltype=1 buffer=1
  
@@ -120,5 +120,4 @@
  
  strgp_add name=procstat_<PROCTYPE>-store_csv plugin=store_csv container=metric_data schema=procstat_<PROCTYPE>
  strgp_start name=meminfo_<PROCTYPE>-store_csv
-
 
