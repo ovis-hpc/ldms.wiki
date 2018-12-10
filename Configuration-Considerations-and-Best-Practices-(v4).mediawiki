@@ -55,7 +55,7 @@ LDMS is designed to enable lightweight, reliable high-fidelity data collection a
 == Metrics in a metric set ==
 :: Metrics grouped within a metric set provide benefits of: a) efficient memory layout and fetch all together and b) all metrics associated with the same timestamp. This latter aids in analysis. Many LDMS samplers have been written to collect all possible metrics from a data source (e.g., meminfo), even if you may not be interested in all those metrics to first order. Relatedly, you can write samplers to include metrics from multiple sources within the same sampler (as is done in the Cray system sampler) to get all desired metrics in the same dataset.
 == Derived Quantities ==
-In order to minimize the impact on node, we most often collect data in its raw form on node and do derivations (e.g., rates) either when injecting into the store (e.g., via store_function_csv) or at the store itself (e.g., if it is a database. This also gives you the ability to have access to the raw data in case there are additional derivations you discover later.
+:: In order to minimize the impact on-node, we most often collect data in its raw form on-node and do additional computations (e.g., rates) either when injecting into the store (e.g., via store_function_csv) or at the store itself (e.g., if it is a database). This also gives you the ability to retain access to the raw data in future in case there are additional derivations you discover later.
 == Schema Name ==
 :: All set instances of the same schema are supposed to be the same with the metrics. For non-homogeneous data sources, the metrics may vary. A common practice is to identify the type of processor:
  env PROCTYPE=$(cat /sys/devices/system/cpu/modalias | cut -d ':' -f 3 | tr ',' '_')
