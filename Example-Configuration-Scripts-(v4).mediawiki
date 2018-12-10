@@ -34,9 +34,9 @@
 
 == Sampler configuration file (sampler.conf) ==
 
- env COMPONENT_ID=$(cat /proc/cray_xt/nid)
- <!-- env NID=$(printf nid%05d $COMPONENT_ID)-->
- env SAMPLE_INTERVAL_ARIES_LINKSTATUS=60000000
+    env COMPONENT_ID=$(cat /proc/cray_xt/nid)
+    env NID=$(printf nid%05d $COMPONENT_ID)
+    env SAMPLE_INTERVAL_ARIES_LINKSTATUS=60000000
  env ARIES=$(cat /proc/cray_xt/cname | awk -F "n" '{print $1}')
  env NODENUM=$(cat /proc/cray_xt/cname | awk -F "n" '{print $2}')
  env SAMPLE_INTERVAL=1000000
