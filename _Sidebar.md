@@ -19,7 +19,7 @@
 ##### RPMs
 #### Configuring
  * Configuring
- * [[Configuration Considerations|Configuration-Considerations-and-Best_Practices (v4)]]
+ * [[Configuration Considerations|Configuration-Considerations-and-Best-Practices (v4)]]
 #### Running
 #### Man Pages
 #### Tutorial
