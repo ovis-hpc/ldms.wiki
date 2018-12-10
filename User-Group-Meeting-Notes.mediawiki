@@ -3,9 +3,7 @@
 * [[2018.11.27]] - Kickoff Meeting
 
 === Telecon Info ===
- LDMS User's group will meeting every other Mon at Noon Mountain.
- I have scheduled out until March, in case we need to re-evaluate the time.
- We are investigating a non-google option for the mailing list -- stay tuned.
+LDMS User's group will meeting every other Mon at Noon Mountain. I have scheduled out until March, in case we need to re-evaluate the time.
  
  Topic: LDMS Users Group
  Time: Dec 10, 2018 12:00 AM Mountain Time (US and Canada)
