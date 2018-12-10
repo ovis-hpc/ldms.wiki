@@ -1,6 +1,6 @@
 LDMS is designed to enable lightweight, reliable high-fidelity data collection and transport. In order to ensure this, particularly when you are collecting large amounts of data, or from large numbers of data sources, or at high-frequency, there are a number of configuration considerations and parameters you will want to be sure to set appropriately.
 
-= LDMS Daemons with Samplers (aka <i>Samplers</i>)=
+= LDMS Daemons with Sampler Plugins (aka <i>Samplers</i>)=
 == Memory allocation ==
 :: Users configure LDMS daemons with the size of memory to reserve to hold its metric sets. Metric set sizes (both metadata and data) can be seen in a metric set's meta data. You can use this information to guide your choice.
 == Collection frequency and offset ==
