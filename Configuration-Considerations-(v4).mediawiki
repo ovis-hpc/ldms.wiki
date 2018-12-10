@@ -31,6 +31,8 @@ LDMS is designed to enable lightweight, reliable high-fidelity data collection a
 :: <i>TODO</i>
 
 == LDMS Daemons which are Aggregating and Storing ==
+=== Store Group Assignments ===
+:: <i>TODO</i>
 === Store frequency ===
 :: <i>TODO</i>
 === Storage targets ===
