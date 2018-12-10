@@ -7,15 +7,15 @@
 LDMS User's group will meeting every other Mon at Noon Mountain. I have scheduled out until March, in case we need to re-evaluate the time.
  
  Topic: LDMS Users Group
- Time: Dec 10, 2018 12:00 AM Mountain Time (US and Canada)
+ Time: Dec 10, 2018 12:00 PM Mountain Time (US and Canada)
  Every 2 weeks on Mon, until Mar 04, 2019, 7 occurrence(s)
- Dec 10, 2018 12:00 AM
- Dec 24, 2018 12:00 AM -- NO Meeting
- Jan 7, 2019 12:00 AM
- Jan 21, 2019 12:00 AM
- Feb 4, 2019 12:00 AM
- Feb 18, 2019 12:00 AM
- Mar 4, 2019 12:00 AM
+ Dec 10, 2018 12:00 PM
+ Dec 24, 2018 12:00 PM -- NO Meeting
+ Jan 7, 2019 12:00 PM
+ Jan 21, 2019 12:00 PM
+ Feb 4, 2019 12:00 PM
+ Feb 18, 2019 12:00 PM
+ Mar 4, 2019 12:00 PM
  
  Please download and import the following iCalendar (.ics) files to your calendar system.
  Weekly: https://zoom.us/meeting/599135580/ics?icsToken=3217cff686a0221545a886a611a841266a6cc3e8f642c8483d1a542961012ce5
