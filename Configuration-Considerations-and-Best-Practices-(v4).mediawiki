@@ -19,6 +19,10 @@ LDMS is designed to enable lightweight, reliable high-fidelity data collection a
 :: <i>TODO</i>
 == Aggregation frequency and offset ==
 :: Aggregation frequency can be independent of the Sampling frequency, as previously described. The <i>offset</i> is an easy way to increase the probability that you are not trying to aggregate while the samplers are collecting (If this happens, the set will be marked <i>inconsistent</i> and will be aggregated but not stored). The metadata of a metric set includes the duration of the sampling time; set the aggregation offset greater than these values, but less than the sampling interval. In practice, for collection intervals of 1 sec, an aggregation offset of milliseconds is fine.
+== Updtr group assignments ==
+:: The purpose of groups is for the aggregator to grab all the metric sets together in one call and minimize the number of individual grabs to pull all of the sets. The choice of which producers and how many producers to include in an updtr group is dependent on a) the frequency at which you want to pull the sets and b) processor type. All producers in a group should be intended to be pulled at the same frequency. <about processor here>.
+
+:: If you have misconfigured this with respect to ability to process all the sets in the updtr group, then there is an error message that there is a new update scheduled while one is in progress. This can be resolved by using more updtr groups with fewer producers per group.
 == Metric Set Groups (new in v4) ==
 :: <i>TODO</i>
 == LDMS daemon threads ==
