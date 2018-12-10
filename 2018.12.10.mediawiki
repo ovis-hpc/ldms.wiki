@@ -8,9 +8,11 @@ __TOC__
 *** <a href="https://groups.google.com/forum/#!forum/ovis-hpc">google group ovis-hpc</a> OR ovis-help@sandia.gov until we get a non-google archival site 
 ** Plugin targets?
 ** Man pages online with examples?
-** [[Configuration-Considerations-and-Best-Practices (v4)|Configuration Considerations and Best Practices]]
-*** Aggregator configuration examples by expected fan-in and # of sets
-*** Groups
+** Configuration and Best Practices:
+***  * [[Example Configuration Scripts|Example-Configuration-Scripts (v4)]]
+*** [[Configuration-Considerations-and-Best-Practices (v4)|Configuration Considerations and Best Practices]]
+**** Aggregator configuration examples by expected fan-in and # of sets
+**** Groups
 ** Multiple agg to agg connections
 ** Storage plugins and use cases
 *** csv
