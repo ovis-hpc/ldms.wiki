@@ -2,6 +2,25 @@ __TOC__
 == Agenda and Notes ==
 * V4 Release Plans - Est Dec 14
 ** V4 will be released from main ovis site (here!) on github; V3 will move to ovisv3 at gihub. Future V3 development limited to bug fix releases only.
+* What kind of documentation do users want to see?
+** Where can users post questions?
+** Where can users get help? 
+*** ovis-help@sandia.gov
+** Plugin targets?
+** Man pages online with examples?
+** Aggregator configuration examples by expected fan-in and # of sets
+** Multiple agg to agg connections
+** Storage plugins and use cases
+*** csv
+*** function_csv
+*** sos
+*** function_sos
+*** rabbit
+*** flat file (file per metric)
+** rdma vs. sock use cases
+** push vs. pull use cases
+** Migration (v3 -> v4) concerns
+** Live functional demonstrations?
 
 
 == Action Items from Meeting ==
