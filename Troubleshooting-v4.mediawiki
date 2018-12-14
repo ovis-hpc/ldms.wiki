@@ -1,5 +1,7 @@
 <i>This page is in development</i>
 
+__TOC__
+
 == Version compatibility ==
 You can check the version of your ldmsd with:
  ldmsd -V
