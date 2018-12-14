@@ -1,0 +1,16 @@
+<i>This page is in development</i>
+
+== Version compatibility ==
+You can check the version of your ldmsd with:
+ ldmsd -V
+ LDMSD Version: 4.1.1
+ LDMS Protocol Version: 4.1.0.0
+ LDMSD Interface Version: 3.2.2.0
+ git-SHA: e9afd5d888330d68d1627373758eca60315c2d1f-dirty
+
+where:
+* LDMSD Version - LDMS package version. This reflects code advancement.
+* LDMS Protocol Version - Version of the transport protocol. Transports must have version compatibility.
+* LDMSD Interface Versions - Version of the ldmsd interface. Communications between ldmsds must have version compatibility.
+* git-SHA - git checkout SHA
+
