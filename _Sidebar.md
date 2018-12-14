@@ -21,8 +21,9 @@
  * [[Example Configuration Scripts|Example-Configuration-Scripts (v4)]]
  * [[Configuration Considerations and Best Practices|Configuration-Considerations-and-Best-Practices (v4)]]
 #### Running
-#### Migration Checklist
+#### Misc
  * [[Migration checklist v3 -> v4| MigrationChecklist-v3-to-v4]]
+ * Troubleshooting
 #### Man Pages
 
 ## LDMS Documentation (v3 - github release)
