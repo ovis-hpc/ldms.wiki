@@ -22,7 +22,7 @@ You can check the version of your <i>ldms_ls</i> with:
 where:
 * LDMS_LS Version - LDMS package version.
 
-=== How should I set this_configuration_thing ? ===
+=== How should I configure <i>this_thing</i> ? ===
 For configuration best practices and example scripts, see the <i>Configuration</i> section under the main wiki menu
 
 === Why is my csv store not writing out data? ===
