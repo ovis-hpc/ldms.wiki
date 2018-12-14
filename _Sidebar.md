@@ -23,7 +23,7 @@
 #### Running
 #### Misc
  * [[Migration checklist v3 -> v4| MigrationChecklist-v3-to-v4]]
- * Troubleshooting
+ * [[Troubleshooting|Troubleshooting-v4]]
 #### Man Pages
 
 ## LDMS Documentation (v3 - github release)
