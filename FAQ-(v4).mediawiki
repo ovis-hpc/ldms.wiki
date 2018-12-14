@@ -16,7 +16,7 @@ where:
 * LDMSD Interface Versions - Version of the ldmsd interface. Communications between ldmsds must have version compatibility.
 * git-SHA - git checkout SHA
 
-You can check the version of your <i>ldmsd</i> with:
+You can check the version of your <i>ldms_ls</i> with:
  LDMS_LS Version: 4.1.1
  LDMS Protocol Version: 4.1.0.0
 
