@@ -1,0 +1,9 @@
+v4 Beta expected by 1/28/2019
+* New feature list
+** Ease in varying collection frequency
+** Groups
+** Automatic failover
+** Etc.
+* Now using GitHub issue tracker
+** Specify "Group" for assignments for widest distribution
+* Future development (near and long term)
