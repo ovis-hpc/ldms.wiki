@@ -1,5 +1,5 @@
 === Meeting Notes ===
-* [[2019.01.21]] - V4 tips and HA 
+* [[2019.01.21]] - V4 Beta and V3->V4 conversion
 * [[2018.12.10]] - Configuration examples
 * [[2018.11.27]] - Kickoff Meeting
 
