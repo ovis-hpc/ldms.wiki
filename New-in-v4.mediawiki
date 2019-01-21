@@ -21,6 +21,9 @@ More control over set Collection and Aggregation through:
 * Metric Set Groups - Single RDMA push/pull of multiple disparate sets (e.g., could be meminfo and vmstat). This also supports pulling a vector of sets, so that sets can be aggregated at lower frequency than collection, without losing any data.
 A particular benefit is increased reliability of data gathering, even when network events might impede the ability to gather data. Multiple historic metric sets can be retained on-node through such events and then subsequently pulled.
 
+== Automatic Failover (HA) ==
+Greater reliability through automatic pairwise failover of aggregators. This replaces the manual triggering of failover that was in v3.
+
 === Easier Queries ===
 ldms_ls supports regular expression matching
 
