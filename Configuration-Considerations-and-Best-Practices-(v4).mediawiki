@@ -83,7 +83,14 @@ updtr_strat upd
 
 :: If you have misconfigured this with respect to ability to process all the sets in the updtr group, then there is an error message that there is a new update scheduled while one is in progress. This can be resolved by using more updtr groups with fewer producers per group.
 == Metric Set Groups (new in v4) ==
-:: <i>TODO</i>
+:: LDMS sets on an LDMS daemon can be grouped into `ldms_setgroup`. The `setgroup` is actually an LDMS set with special attributes. The group of sets is an idea to help ease working with a colleciton of sets. For example setting an update frequency on the aggregator to update sets related to disk IO differently from CPU usage. Or, with 
+```
+ldms_ls -l <group_name>
+```
+:: you can see the data of the sets in the group witout having to see the data from all sets.
+
+:: Please see more about the setgroup in `ldmsd_setgroup(7)` manual page.
+
 == LDMS daemon threads ==
 :: <i>TODO</i>
 == Transport type ==
