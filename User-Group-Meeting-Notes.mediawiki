@@ -54,5 +54,6 @@ Find your local number: https://zoom.us/u/abjWeTuVxs
 
 
 === Mailing List ===
-* <a href="https://groups.google.com/forum/#!forum/ovis-hpc">google group ovis-hpc</a>. Note: We are investigating a non-google option
+* Issues and questions can be added to the issues for this repository.
+* Mailing list at <a href="https://groups.google.com/forum/#!forum/ovis-hpc">google group ovis-hpc</a>, however we are investigating a non-google option, so this method of communication is less preferred.
 
