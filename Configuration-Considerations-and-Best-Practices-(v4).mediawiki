@@ -92,7 +92,8 @@ ldms_ls -l <group_name>
 :: Please see more about the setgroup in `ldmsd_setgroup(7)` manual page.
 
 == LDMS daemon threads ==
-:: <i>TODO</i>
+:: `-P <NUM>` specifies the number of threads working on the LDMSD tasks. In the aggregator case, the tasks are for periodic timeout for each updater / producers. Usually, 1 thread is sufficient for posting updates / connects. The update completion task is the one that needs to scale up if there are some processing on the updated data. `ZAP_EVENT_WORKERS` environment variable controls the number of threads working the set completion routine (default: `4`). 
+
 == Transport type ==
 :: A common architectural model is a system with a high-speed network, which can support RDMA, and an ultimate destination of a remote monitoring and analysis host(s). Often the remote host(s) are only reachable from certain hosts in the system and the only connectivity of those hosts is over ethernet or IB. LDMS supports mixed transports in the same overall set up. A multi-level aggregation setup may be desirable, in which the first level aggregator fetches data from the sampler daemons over RDMA, and the second level (remote) aggregator fetches data from the first level aggregators over Ethernet or IB.
 == Active vs Passive Connections ==
