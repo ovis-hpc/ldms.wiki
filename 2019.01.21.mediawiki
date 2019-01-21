@@ -6,13 +6,12 @@
 ** We have a current issue in that github is flagging the accounts of anyone who edits the wiki! While we are anticipating the beta version being released next Monday 1-28-2018, that will be subject to github resolving our flagged accounts.
 
 * New feature list - Configuration Best Practices page is being populated with more info. There are also new man pages. 
-** Ease in varying collection frequency
 ** Groups
 ** Automatic failover
+** Ease in varying collection frequency 
 ** Etc.
 
 * Now using GitHub issue tracker
 ** Tags (collectors, stores, feature requests, etc)
-
 
 
