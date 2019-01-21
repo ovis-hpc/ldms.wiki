@@ -87,7 +87,7 @@ updtr_strat upd
 ```
 ldms_ls -l <group_name>
 ```
-:: you can see the data of the sets in the group witout having to see the data from all sets.
+:: you can see the data of the sets in the group without having to see the data from all sets.
 
 :: Please see more about the setgroup in `ldmsd_setgroup(7)` manual page.
 
