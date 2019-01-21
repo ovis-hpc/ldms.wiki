@@ -8,7 +8,7 @@ LDMS is designed to enable lightweight, reliable high-fidelity data collection a
 
 :: You can set the offset the same or differently on all nodes, if desired. In practice, most people choose to set the offset the same, so that the data is most closely aligned in time to support analysis.
 == LDMS daemon threads ==
-:: <i>TODO</i>
+:: `-P <NUM>` specifies the number of threads working on the LDMSD tasks. In the sampler case, the tasks are periodic `timeout` events for each sampler plugin. The default is `1`. For samplers, 1 thread is usually sufficient. In the case of using a sampler plugin that took usually long time to sample, multiple worker threads can be use to help other sampler plugins to avoid being blocked by the long-waiting sampler.
 == Logging ==
 :: LDMS daemons take configuration arguments for log level and target output, which can be a file, or syslog, or even /dev/null. Some levels (e.g., DEBUG) may be quite verbose. After testing, in production you may opt to turn logging off.
 == Changing Sampling Rates ==
