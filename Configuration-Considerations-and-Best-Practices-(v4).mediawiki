@@ -21,7 +21,61 @@ LDMS is designed to enable lightweight, reliable high-fidelity data collection a
 ==  Fan-in of LDMS Daemons (both those with Samplers and multi-level aggregation) ==
 :: <i>TODO</i>
 == Failover (HA) ==
-:: <i>TODO</i>
+:: A pair of aggregators can be setup to be each other backup to serve the next-level aggregator. For example, a pair of level-1 aggregators `agg-1-0` and `agg-1-1` are both serve level-2 `agg-2-0`. When `agg-1-0` is out of service, `agg-1-1` will pick up `agg-1-0` load (producers and updaters) and continue serving the data. Let's assume that all aggregators run in their own host (e.g. agg-1-0.hostname) and listening on port `10000`. 
+
+:: Example:
+```
+# on agg-1-0
+
+# add a bunch of prodcers (connections to samplers)
+prdcr_add name=node000 ...
+prdcr_start name=node000 ...
+...
+
+# add an updater that works on all producers
+updtr_add name=upd regex=.*
+updtr_strat upd
+
+# add a failover partner
+failover_config host=agg-1-1.hostname port=10000 xprt=sock interval=1000000
+```
+
+```
+# on agg-1-1
+
+# add a bunch of prodcers (connections to samplers)
+prdcr_add name=node100 ...
+prdcr_start name=node100 ...
+...
+
+# add an updater that works on all producers
+updtr_add name=upd regex=.*
+updtr_strat upd
+
+# add a failover partner
+failover_config host=agg-1-0.hostname port=10000 xprt=sock interval=1000000
+```
+
+```
+# on agg-2-0
+
+# add agg-1-0
+prdcr_add name=a10 host=agg-1-0.hostname port=10000 xprt=sock type=active interval=1000000
+prdcr_start name=a10
+
+# add agg-1-1
+prdcr_add name=a11 host=agg-1-1.hostname port=10000 xprt=sock type=active interval=1000000
+prdcr_start name=a11
+
+# update all
+updtr_add name=upd regex=.*
+updtr_strat upd
+```
+
+:: In this example, `agg-1-0` aggregates sets from `node000..099`, `agg-1-1` aggregates from `node100..199`, and `agg-2-0` aggregates from `agg-1-0` and `agg-1-1`. In other words, `agg-2-0` see sets originating from `node000...099` through `agg-1-0`, and `node100..199` through `agg-1-1`. Without failover, if `agg-1-0` died, `agg-2-0` won't be able to see the updates of `node000..099`. With failover, the workload of `node000..099` will be picked up by `agg-1-1`. `agg-2-0` will still continue seeing updates from `node000..099`, but through `agg-1-1`. The same goes for `agg-1-0` if `agg-1-1` died.
+
+:: Please see more about ldmsd failover in `ldmsd_failover(7)` manual page.
+
 == Aggregation frequency and offset ==
 :: Aggregation frequency can be independent of the Sampling frequency, as previously described. The <i>offset</i> is an easy way to increase the probability that you are not trying to aggregate while the samplers are collecting (If this happens, the set will be marked <i>inconsistent</i> and will be aggregated but not stored). The metadata of a metric set includes the duration of the sampling time; set the aggregation offset greater than these values, but less than the sampling interval. In practice, for collection intervals of 1 sec, an aggregation offset of milliseconds is fine.
 == Updtr group assignments ==
