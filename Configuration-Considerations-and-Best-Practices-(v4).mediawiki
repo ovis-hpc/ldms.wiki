@@ -78,4 +78,3 @@ and then use that processor type in the schema name when configuring the schema 
 :: Some of our early (2013-early 2016) experiences in production large-scale monitoring on Blue Waters, which motivated some design and configuration decisions are described in <a href="https://ovis.ca.sandia.gov/index.php/Publications_and_presentations">''Large-scale Persistent Numerical Data Source Monitoring System Experiences''</a> Brandt et. al. @HPCMASPA2016.
 
 
-test
