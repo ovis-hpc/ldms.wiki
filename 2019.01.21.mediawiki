@@ -6,6 +6,6 @@
 ** Etc.
 * Now using GitHub issue tracker
 ** Tags (collectors, stores, feature requests, etc)
-* Future development (near and long term) -- Tom Tucker
+
 
 
