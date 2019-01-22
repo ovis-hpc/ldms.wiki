@@ -12,7 +12,30 @@ LDMS is designed to enable lightweight, reliable high-fidelity data collection a
 == Logging ==
 :: LDMS daemons take configuration arguments for log level and target output, which can be a file, or syslog, or even /dev/null. Some levels (e.g., DEBUG) may be quite verbose. After testing, in production you may opt to turn logging off.
 == Changing Sampling Rates ==
-:: <i>TODO</i>
+:: Changing the sampling interval can be done using ldmsd_controller or ldmsctl. In the examples below, let's assume there is already a sampler running on port 50000 at an interval of 10s and we want to change to 1s interval.
+::ldmsd_controller Example:
+
+```
+#To change to 1s create a script, in this case freq.sh
+more freq.sh 
+#!/bin/bash
+echo "stop name=all_example"
+echo "start name=all_example interval=1000000"
+echo "quit"
+#Use ldmsd_controller to run the script
+ldmsd_controller --xprt sock --port 50000 --host localhost --script freq.sh
+```
+
+::ldmsctl Example:
+```
+#Start ldmsctl
+ldmsctl  -x sock -p 50000 -h localhost
+ldmsctl> stop name=all_example
+ldmsctl> start name=all_example interval=1000000
+ldmsctl> quit
+```
+
+
 == Dynamic Data Sources ==
 :: <i>TODO (Data sources whose metrics may vary or who may entirely come and go)</i>
 = LDMS Daemons which are Aggregating (aka <i>Aggregators</i>) =
