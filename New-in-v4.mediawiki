@@ -4,7 +4,7 @@ __NOTOC__
 New features in v4 described here.
 
 === Aggregator can automatically adjust to collection rate changes ===
-Aggregator can automatically adjust to collection rate changes through update hint in the metadata.
+Aggregator can automatically adjust to dynamic collection rate changes through update hint in the metadata. 
 
 === Per-Set Permissions ===
 More control over set access through munge-based per set permissions.
