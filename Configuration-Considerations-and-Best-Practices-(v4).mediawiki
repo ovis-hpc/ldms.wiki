@@ -13,7 +13,7 @@ LDMS is designed to enable lightweight, reliable high-fidelity data collection a
 :: LDMS daemons take configuration arguments for log level and target output, which can be a file, or syslog, or even /dev/null. Some levels (e.g., DEBUG) may be quite verbose. After testing, in production you may opt to turn logging off.
 == Changing Sampling Rates ==
 :: Changing the sampling interval can be done using ldmsd_controller or ldmsctl. In the examples below, let's assume there is already a sampler running on port 50000 at an interval of 10s and we want to change to 1s interval.
-::ldmsd_controller Example:
+::ldmsd_controller example:
 
 ```
 #To change to 1s create a script, in this case freq.sh
@@ -26,7 +26,7 @@ echo "quit"
 ldmsd_controller --xprt sock --port 50000 --host localhost --script freq.sh
 ```
 
-::ldmsctl Example:
+::ldmsctl example:
 ```
 #Start ldmsctl
 ldmsctl  -x sock -p 50000 -h localhost
