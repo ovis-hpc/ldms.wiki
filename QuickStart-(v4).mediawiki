@@ -3,7 +3,7 @@ v4 page is under construction.
 
 == Prerequisites ==
 == Getting the Source ==
-TDB
+TBD
 == Building the Source ==
 * Go to your source directory:
  cd <<checkout dir>>
