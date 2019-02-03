@@ -27,7 +27,7 @@
 #### Man Pages
 
 ## LDMS Documentation (v3 - github release)
-* [[V3 Plans|V3 Plans]] - _Changes in Dec 2018_
+* [[V3 Plans|V3 Plans]] - _Changes coming soon_
 ### Basic
 * [[QuickStart|QuickStart-(v3)]]
 ### Reference Docs
