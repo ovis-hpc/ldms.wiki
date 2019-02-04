@@ -26,7 +26,7 @@
  * [[FAQ|FAQ (v4)]]
 #### Man Pages
 #### Videos
-_Coming Soon!_
+ * Hello World -- _Posting Soon!_
 
 ## LDMS Documentation (v3 branches)
 * [[V3 Plans|V3 Plans]]
