@@ -25,6 +25,8 @@
  * [[Migration checklist v3 -> v4| MigrationChecklist-v3-to-v4]]
  * [[FAQ|FAQ (v4)]]
 #### Man Pages
+#### Videos
+_Coming Soon!_
 
 ## LDMS Documentation (v3 - github release)
 * [[V3 Plans|V3 Plans]] - _Changes coming soon_
