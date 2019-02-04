@@ -6,7 +6,7 @@
 * HelloWorld Demo (Ben S):
 ** sampler, aggregator, configuration files, rate change and update hints
 *** to use the ldmsd_controller, build with --enable-swig
-** videos demonstrating all features will be posted/linked here
+** videos demonstrating all features will be posted/linked here. 
 
 * Video Demo Feature Requests:
 ** Failover
@@ -14,6 +14,7 @@
 ** papi sampler (coming soon)
 ** Scalable Object Store (SOS) + Hello World of SOS Analytics
 ** Analysis
+** Add additional requests on the Video demo Issue list
 
 * Announcements:
 ** We are trying out the issues for announcements. If you "watch" this project, you will get email about any new issues. Announcements about UserGroup Meetings and new releases will be posted as issues.
