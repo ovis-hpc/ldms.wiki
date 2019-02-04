@@ -28,8 +28,8 @@
 #### Videos
 _Coming Soon!_
 
-## LDMS Documentation (v3 - github release)
-* [[V3 Plans|V3 Plans]] - _Changes coming soon_
+## LDMS Documentation (v3 branches)
+* [[V3 Plans|V3 Plans]]
 ### Basic
 * [[QuickStart|QuickStart-(v3)]]
 ### Reference Docs
