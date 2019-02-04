@@ -5,6 +5,7 @@
 
 * HelloWorld Demo (Ben S):
 ** sampler, aggregator, configuration files, rate change and update hints
+*** to use the ldmsd_controller, build with --enable-swig
 ** videos demonstrating all features will be posted/linked here
 
 * Video Demo Feature Requests:
