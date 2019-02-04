@@ -1,5 +1,5 @@
 * v4 Beta release:
-** Branch downloadable https://github.com/ovis-hpc/ovis - OVIS-4.2_Beta branch. V3 will continue to be hosted here, but development will be limited to bug fixes only.
+** Branch downloadable at https://github.com/ovis-hpc/ovis - OVIS-4.2_Beta branch. V3 will continue to be hosted here, but development will be limited to bug fixes only.
 ** Download and try it out! You can report any issues via the Github issues tracker (aka ovis-hpc/ovis issues page).
 ** New feature list - Configuration Best Practices and migration pages are being populated with more info. 
 
