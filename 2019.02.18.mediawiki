@@ -1,4 +1,5 @@
 * New - 4.2.1 (RC) will be released later today 2/18
+** Any feedback from anyone who has pulled it?
 * Derived data:
 ** In the Sampler Plugin
 *** Pros: get it in the format you want it, low latency for on-node usage
@@ -22,4 +23,5 @@
 ** High-level indication of network state (e.g, % NICs with X stall/flit ratio)
 ** Users: performance counters (CPI, Flops)
 ** Combinations of system assessment with application assessment
-* Examples shown
+* Examples shown...
+* Quickstart Video from last week, still to be posted.
