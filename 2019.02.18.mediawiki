@@ -22,4 +22,4 @@
 ** High-level indication of network state (e.g, % NICs with X stall/flit ratio)
 ** Users: performance counters (CPI, Flops)
 ** Combinations of system assessment with application assessment
-
+* Examples shown
