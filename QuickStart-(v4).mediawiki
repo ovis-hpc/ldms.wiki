@@ -2,7 +2,7 @@
 v4 page is under construction.
 
 == Prerequisites ==
-* openssl package
+* openssl-dev package
 * gnu compiler
 * autotools
 
