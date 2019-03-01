@@ -24,6 +24,7 @@ TBD
  export ZAP_LIBPATH=$TOP/lib/ovis-lib/
  export PATH=$TOP/sbin:$TOP/bin:$PATH
  export PYTHONPATH=$TOP/lib/python2.7/site-packages/
+
 === Sampler ===
 * Make a configuration file (called sampler.conf) to load the meminfo and vmstat samplers with the following contents:
  load name=meminfo
@@ -108,10 +109,10 @@ Example (note permissions and update hint):
 
 === Aggregator Using Data Pull ===
 * Start another sampler daemon with a similar configuration on host2, as above.
-* Make a configuration file (called prdcr.conf) to aggregate from the two samplers at different intervals with the following contents:
+* Make a configuration file (called agg11.conf) to aggregate from the two samplers at different intervals with the following contents:
  prdcr_add name=host1 host=host1 type=active xprt=sock port=10444 interval=20000000
  prdcr_start name=host1
- updtr_add name=policy_h1 interval=5000000 offset=100000
+ updtr_add name=policy_h1 interval=1000000 offset=100000
  updtr_prdcr_add name=policy_h1 regex=host1
  updtr_start name=policy_h1
  prdcr_add name=host2 host=host2 type=active xprt=sock port=10444 interval=20000000
@@ -139,21 +140,65 @@ Example (note permissions and update hint):
 
 === Aggregator Using Data Push ===
 * Use same sampler configurations as as above.
-* Make a configuration file (called prdcr_push.conf) to cause the two samplers to push their data to the aggregator as they update. 
+* Make a configuration file (called agg11_push.conf) to cause the two samplers to push their data to the aggregator as they update. 
 ** Note that the prdcr configs remain the same as above but the updater_add includes the additional options: push=onchange auto_interval=false.
+** Note that the updtr_add interval has no effect in this case but is currently required due to syntax checking
  prdcr_add name=host1 host=host1 type=active xprt=sock port=10444 interval=20000000
  prdcr_start name=host1
  prdcr_add name=host2 host=host2 type=active xprt=sock port=10444 interval=20000000
  prdcr_start name=host2
- updtr_add name=policy_all interval=2000000 push=onchange auto_interval=false
+ updtr_add name=policy_all interval=5000000 push=onchange auto_interval=false
  updtr_prdcr_add name=policy_all regex=.*
  updtr_start name=policy_all
 
 * On host3, set up the environment as above and run a daemon:
- ldmsd -x sock:10445 -c prdcr_push.conf -l /tmp/demo_ldmsd_log -v DEBUG -a munge
+ ldmsd -x sock:10445 -c agg11_push.conf -l /tmp/demo_ldmsd_log -v DEBUG -a munge
 
 * Run ldms_ls on the aggregator node to see set listing:
  > ldms_ls -h localhost -x sock -p 10445 -a munge 
+ host1/meminfo
+ host1/vmstat
+ host2/meminfo
+ host2/vmstat
+
+=== Two Aggregators Configured as Failover Pairs ===
+* Use same sampler configurations as above
+* Make a configuration file (called agg11.conf) to aggregate from one sampler with the following contents:
+ prdcr_add name=host1 host=host1 type=active xprt=sock port=10444 interval=20000000
+ prdcr_start name=host1
+ updtr_add name=policy_all interval=1000000 offset=100000
+ updtr_prdcr_add name=policy_all regex=.*
+ updtr_start name=policy_all
+ failover_config host=host3 port=10446 xprt=sock type=active interval=1000000 peer_name=agg12 timeout_factor=2
+ failover_start
+
+* Make a configuration file (called agg12.conf) to aggregate from the other sampler with the following contents:
+ prdcr_add name=host2 host=host2 type=active xprt=sock port=10444 interval=20000000
+ prdcr_start name=host2
+ updtr_add name=policy_all interval=1000000 offset=100000
+ updtr_prdcr_add name=policy_all regex=.*
+ updtr_start name=policy_all
+ failover_config host=host3 port=10445 xprt=sock type=active interval=1000000 peer_name=agg11 timeout_factor=2
+ failover_start
+
+* On host3, set up the environment as above and run two daemons as follows:
+ ldmsd -x sock:10445 -c agg11_push.conf -l /tmp/demo_ldmsd_log -v DEBUG -n agg11 -a munge
+ ldmsd -x sock:10446 -c agg12_push.conf -l /tmp/demo_ldmsd_log -v DEBUG -n agg12 -a munge
+
+* Run ldms_ls on each aggregator node to see set listing:
+ > ldms_ls -h localhost -x sock -p 10445 -a munge 
+ host1/meminfo
+ host1/vmstat
+ > ldms_ls -h localhost -x sock -p 10446 -a munge
+ host2/meminfo
+ host2/vmstat
+
+* Kill one daemon
+ > pkill <pid of daemon listening on 10445>
+
+* Make sure it died
+* Run ldms_ls on the remaining aggregator to see set listing:
+ > ldms_ls -h localhost -x sock -p 10446 -a munge 
  host1/meminfo
  host1/vmstat
  host2/meminfo
