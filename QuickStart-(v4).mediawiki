@@ -2,9 +2,22 @@
 v4 page is under construction.
 
 == Prerequisites ==
-* openssl-dev package
-* gnu compiler
-* autotools
+* Ubuntu 16.04
+** openssl-dev
+** gnu compiler
+** swig
+** autoconf
+** libtool
+** libreadline6
+** libreadline6-dev
+** libevent
+** libevent-dev
+** autogen
+** python-yams
+** oxygen
+** gettext
+** python-2.7-dev
+** libglib2.0-dev
 
 == Getting the Source ==
 * This example shows cloning into ~/Source/ovis-4.2 and putting the build in ~/Build/OVIS-4.2
