@@ -122,7 +122,7 @@ Example (note permissions and update hint):
  updtr_start name=policy_h2
 
 * On host3, set up the environment as above and run a daemon:
- ldmsd -x sock:10445 -c prdcr.conf -l /tmp/demo_ldmsd_log -v DEBUG -a munge
+ ldmsd -x sock:10445 -c agg11.conf -l /tmp/demo_ldmsd_log -v DEBUG -a munge
 
 * Run ldms_ls on the aggregator node to see set listing:
  > ldms_ls -h localhost -x sock -p 10445 -a munge 
