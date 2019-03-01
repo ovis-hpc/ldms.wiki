@@ -3,18 +3,23 @@ v4 page is under construction.
 
 == Prerequisites ==
 == Getting the Source ==
-TBD
+* This example shows cloning into ~/Source/ovis-4.2 and putting the build in ~/Build/OVIS-4.2
+ > mkdir ~/Source
+ > mkdir ~/Build
+ > cd ~/Source
+ > git clone https://github.com/ovis-hpc/ovis.git ovis-4.2
+ 
 == Building the Source ==
 * Go to your source directory:
- cd <<checkout dir>>
+ > cd ~Source/ovis-4.2
 * Run autogen.sh
- ./autogen.sh
+ > ./autogen.sh
 * Configure and Build (Builds default linux samplers. Build installation directory is prefix):
- mkdir build
- cd build
- ../configure --prefix=/Build/OVIS-4.x
- make
- make install
+ > mkdir build
+ > cd build
+ > ../configure --prefix=/Build/OVIS-4.x
+ > make
+ > make install
 
 == Basic Configuration and Running ==
 * Set up environment:
