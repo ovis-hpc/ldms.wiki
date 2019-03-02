@@ -9,6 +9,7 @@
 ## LDMS Documentation (v4 - release candidate 1 (rc1))
 ### Basic
 * [[QuickStart|QuickStart-(v4)]]
+** Hello World Video-- _Posting Soon!_
 * [[New in v4|New-in-v4]]
 ### Reference Docs
 #### Building
@@ -29,8 +30,8 @@
  * [[FAQ|FAQ (v4)]]
 #### Man Pages
 * _Man pages currently not posted, but they are available in the source and build_
-#### Videos
- * Hello World -- _Posting Soon!_
+<!-- #### Videos -->
+ 
 
 ## LDMS Documentation (v3 branches)
 * [[V3 Plans|V3 Plans]]
