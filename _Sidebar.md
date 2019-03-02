@@ -21,9 +21,10 @@
  * [[Example Configuration Scripts|Example-Configuration-Scripts (v4)]]
  * [[Configuration Considerations and Best Practices|Configuration-Considerations-and-Best-Practices (v4)]]
 #### Running
+#### Adding to the code base
+ * [[Writing a sampler| Writing-a-sampler]]
 #### Misc
  * [[Migration checklist v3 -> v4| MigrationChecklist-v3-to-v4]]
- * [[Writing a sampler| Writing-a-sampler]]
  * [[FAQ|FAQ (v4)]]
 #### Man Pages
 #### Videos
