@@ -30,3 +30,18 @@ About the functions:
 * get_set -- returns a set. In many cases, a sampler only has a single set, however, this is not a requirement. 
 * term -- called when the daemon terminates.
 
+Some details of interest are described in more detail below.
+
+=== Config ===
+Config is invoked by the config command. Arguments from the config are passed in the attr_value_list *avl. They can be extracted by name, as shown below. av_value returns null if there is no attribute with that name:
+  value = av_value(avl, "num_metrics");
+        if (value)
+                num_metrics = atoi(value);
+        else
+                num_metrics = -1;
+
+Certain metrics are common to all samplers, for example instance_name, producer_name, component_id. In addition certain items can also be specified to samplers, although they are not metrics, like schema. Samplers call various base functions in order to create these metrics or use these values. The config should call the following function to config the base:
+ base = base_config(avl, SAMP, SAMP, msglog);
+
+
+writing in progress......
