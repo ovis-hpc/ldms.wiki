@@ -92,7 +92,7 @@ c) Once all the metrics have been added, get the _set_:
  set = base_set_new(base);
 
 
-### Sampling ###
+### Sample ###
 
 The _sample_ function adds values to the metrics in the set. In addition, some values will been need to be obtained and set for the _base_, for example, the timestamp of the set.
 
