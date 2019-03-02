@@ -29,6 +29,9 @@ About the functions:
 * sample -- the actual sampling
 * get_set -- returns a set. In many cases, a sampler only has a single set, however, this is not a requirement. 
 * term -- called when the daemon terminates.
+Other:
+* msglog -- wrapper call for logging. Log levels are: LDMSD_LDEBUG, LDMSD_LINFO, LDMSD_LWARNING, LDMSD_LERROR, LDMSD_LCRITICAL, LDMSD_LALL.
+
 
 Some details of interest are described in more detail below.
 
@@ -43,5 +46,9 @@ Config is invoked by the config command. Arguments from the config are passed in
 Certain metrics are common to all samplers, for example instance_name, producer_name, component_id. In addition certain items can also be specified to samplers, although they are not metrics, like schema. Samplers call various base functions in order to create these metrics or use these values. The config should call the following function to config the base:
  base = base_config(avl, SAMP, SAMP, msglog);
 
+You may want to prevent config from being called multiple times if your code is not prepared to handle the implications of the changes in config. For example, if your config creates a metricset, then subsequent calls to config on a running sampler, would have to handle the how these changes impact the current metricset, particularly while sampling is occurring. In many, but not all cases, a sampler has only a single metric set, and thus a call to check for the existence of the set at the beginning of config can guard against this scenario:
+ if (set) {
+                msglog(LDMSD_LERROR, SAMP ": Set already created.\n");
+                return EINVAL;
+        }
 
-writing in progress......
