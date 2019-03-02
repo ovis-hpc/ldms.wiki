@@ -94,7 +94,7 @@ c) Once all the metrics have been added, get the _set_:
 
 ### Sampling ###
 
-The sample function adds values to the metrics in the set. In addition, some values will been need to be obtained and set for the base, for example, the timestamp of the set.
+The _sample_ function adds values to the metrics in the set. In addition, some values will been need to be obtained and set for the _base_, for example, the timestamp of the set.
 
 a) We first check to make sure we still have a set:
 
@@ -103,11 +103,12 @@ a) We first check to make sure we still have a set:
                 return EINVAL;
               }
 
-b) Next, make the call for the any sample-related activities in the base:
+b) Next, make the call for the any sample-related activities in the _base_ (e.g., timestamp of the set):
 
     base_sample_begin(base);
 
 c) In this case, we will add values by position, so use the index taking into account the base metrics, determined back when we created the metricset: 
+   
     metric_no = metric_offset;
 
 d) Now process the data source to get the values and set them by position:
@@ -121,5 +122,6 @@ d) Now process the data source to get the values and set them by position:
             metric_no++;
         } while (s);
 
-e) Finally, end any transactional information in the base (e.g., the duration of the sample command):
+e) Finally, end any transactional information in the base (e.g., the duration of the _sample_):
+   
     base_sample_end(base);
