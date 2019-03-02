@@ -12,21 +12,23 @@
 * [[New in v4|New-in-v4]]
 ### Reference Docs
 #### Building
-##### General
+<!-- ##### General -->
 ##### Cray Specific
  * [[Protection Domain Tags|Protection-Domain-Tags-(Cray-Specific)]]
  * [[gpcdr kernel module| gpcdr-kernel-module]]
 ##### RPMs
+ * _Coming soon!_
 #### Configuring
  * [[Example Configuration Scripts|Example-Configuration-Scripts (v4)]]
  * [[Configuration Considerations and Best Practices|Configuration-Considerations-and-Best-Practices (v4)]]
-#### Running
+<!-- #### Running -->
 #### Adding to the code base
  * [[Writing a sampler| Writing-a-sampler]]
 #### Misc
  * [[Migration checklist v3 -> v4| MigrationChecklist-v3-to-v4]]
  * [[FAQ|FAQ (v4)]]
 #### Man Pages
+* _Man pages currently not posted, but they are available in the source and build_
 #### Videos
  * Hello World -- _Posting Soon!_
 
