@@ -1,0 +1,32 @@
+The easiest way to write a sampler, is to look at an existing one, like meminfo.
+
+=== Required Functions ===
+Required functions for all samplers are defined in the ldmsd_sampler struct definition, near the bottom of the file. This defines the specific functions to be called at various points. The get_plugin function returns the struct for this plugin.
+
+ static struct ldmsd_sampler meminfo_plugin = {
+        .base = {
+                .name = SAMP,
+                .type = LDMSD_PLUGIN_SAMPLER,
+                .term = term,
+                .config = config,
+                .usage = usage,
+        },
+        .get_set = get_set,
+        .sample = sample,
+ };
+
+ struct ldmsd_plugin *get_plugin(ldmsd_msg_log_f pf)
+ {
+        msglog = pf;
+        set = NULL;
+        return &meminfo_plugin.base;
+ }
+
+
+About the functions:
+* usage - output for the help, which defines the usage.
+* config -- called at configuration. 
+* sample -- the actual sampling
+* get_set -- returns a set. In many cases, a sampler only has a single set, however, this is not a requirement. 
+* term -- called when the daemon terminates.
+
