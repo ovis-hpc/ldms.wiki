@@ -88,5 +88,5 @@ b) Open the data source, obtain the metric names, and add them to the _schema_, 
         } while (s);
 If _ldms_schema_metric_add_ fails, it will return -1. Otherwise, it will return the positional number of the added metric.
 
-3) Once all the metrics have been added, get the _set_:
+c) Once all the metrics have been added, get the _set_:
  set = base_set_new(base);
