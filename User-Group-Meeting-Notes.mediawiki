@@ -6,7 +6,7 @@
 * [[2018.11.27]] - Kickoff Meeting
 
 === Telecon Info ===
-LDMS User's group will meeting every other Mon at Noon Mountain. I have scheduled out until March, in case we need to re-evaluate the time.
+LDMS User's group will meeting every other Mon at Noon Mountain. I have scheduled out until June, in case we need to re-evaluate the time.
 
 Topic: LDMS Users Group
 
@@ -55,6 +55,6 @@ Meeting ID: 599 135 580
 Find your local number: https://zoom.us/u/abjWeTuVxs
 
 
-=== Mailing List ===
+=== Communication ===
 * Issues and questions can be added to the <a href="https://github.com/ovis-hpc/ovis/issues">issues</a> for this repository.
-* Mailing list at <a href="https://groups.google.com/forum/#!forum/ovis-hpc">google group ovis-hpc</a>, however we are investigating a non-google option, so this method of communication is less preferred.
+* The google group ovis-hpc mailing list has been deprecated.
