@@ -52,3 +52,34 @@ You may want to prevent config from being called multiple times if your code is 
                 return EINVAL;
         }
 
+=== Creating MetricSets ===
+Generally, a metricset is created by creating the schema and then adding metrics to the schema. In many samplers with a well known data source (e.g., /proc/meminfo), then, the metricset is created by reading once from the data source to get the names of the metrics and adding them to the set.
+
+The process proceeds as follows:
+1) Create the schema from the base. This will also add the base metrics to the schema:
+ schema = base_schema_new(base);
+ metric_offset = ldms_schema_metric_count_get(schema);
+The last call will tell you how many metrics were added from the base. In some cases this may be a useful number to retain, in case you later add values to the metricset based on their position in the schema. In many cases, this will not be necessary, as you will parse a data source in the same order each time.
+
+2) Open the data source, obtain the metric names, and add them to the schema, including their type:
+ mf = fopen(procfile, "r");
+ do {
+                s = fgets(lbuf, sizeof(lbuf), mf);
+                rc = sscanf(lbuf, "%s %" PRIu64,
+                            metric_name, &metric_value);
+
+                /* Strip the colon from metric name if present */
+                i = strlen(metric_name);
+                if (i && metric_name[i-1] == ':')
+                        metric_name[i-1] = '\0';
+
+                rc = ldms_schema_metric_add(schema, metric_name, LDMS_V_U64);
+                if (rc < 0) {
+                        rc = ENOMEM;
+                        goto err;
+                }
+        } while (s);
+If ldms_schema_metric_add fails, it will return -1. Otherwise, it will return the positional number of the added metric.
+
+3) Once all the metrics have been added, get the set:
+ set = base_set_new(base);
