@@ -23,6 +23,7 @@
 #### Running
 #### Misc
  * [[Migration checklist v3 -> v4| MigrationChecklist-v3-to-v4]]
+ * [[Writing a sampler| Writing-a-sampler]]
  * [[FAQ|FAQ (v4)]]
 #### Man Pages
 #### Videos
