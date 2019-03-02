@@ -65,7 +65,7 @@ a) Create the _schema_ from the _base_. This will also add the base metrics to t
     schema = base_schema_new(base);
     metric_offset = ldms_schema_metric_count_get(schema);
 
-The last call will tell you how many metrics were added from the _base_. In some cases this may be a useful number to retain, in case you later add values to the metricset based on their position in the _schema_. In many cases, this will not be necessary, as you will parse a data source in the same order each time.
+The last call will tell you how many metrics were added from the _base_. In some cases this may be a useful number to retain, in case you later add values to the metricset based on their position in the _schema_ (we will see this in the sample example below).
 
 b) Open the data source, obtain the metric names, and add them to the _schema_, including their type:
      
@@ -90,3 +90,36 @@ If _ldms_schema_metric_add_ fails, it will return -1. Otherwise, it will return 
 
 c) Once all the metrics have been added, get the _set_:
  set = base_set_new(base);
+
+
+### Sampling ###
+
+The sample function adds values to the metrics in the set. In addition, some values will been need to be obtained and set for the base, for example, the timestamp of the set.
+
+a) We first check to make sure we still have a set:
+
+    if (!set) {
+                msglog(LDMSD_LDEBUG, SAMP ": plugin not initialized\n");
+                return EINVAL;
+              }
+
+b) Next, make the call for the any sample-related activities in the base:
+
+    base_sample_begin(base);
+
+c) In this case, we will add values by position, so use the index taking into account the base metrics, determined back when we created the metricset: 
+    metric_no = metric_offset;
+
+d) Now process the data source to get the values and set them by position:
+
+    fseek(mf, 0, SEEK_SET);
+    do {
+            s = fgets(lbuf, sizeof(lbuf), mf);
+            rc = sscanf(lbuf, "%s %"PRIu64, metric_name, &v.v_u64);
+                
+            ldms_metric_set(set, metric_no, &v);
+            metric_no++;
+        } while (s);
+
+e) Finally, end any transactional information in the base (e.g., the duration of the sample command):
+    base_sample_end(base);
