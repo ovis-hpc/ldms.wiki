@@ -4,3 +4,4 @@
 ** Documentation updates: 
 *** Quick start -- push vs pull, failover pairs
 *** Writing a sampler
+* submodule deprecations - sos, libevent, and gpcd-support will all be deprecated imminently
