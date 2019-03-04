@@ -61,7 +61,7 @@ v4 page is under construction.
 
 :: Note the specification of munge-based permissions here. However, munge is optional.
 * Set up additional environment variables for configuration file:
- export COMPONENT_ID=2
+ export COMPONENT_ID=1
  export SAMPLE_INTERVAL=1000000
  export SAMPLE_OFFSET=50000
 :: This will set the samplers to collect at 1 second intervals.
@@ -96,7 +96,7 @@ Example (note permissions and update hint):
              Size : 928
                GN : 110
   -----------------
- M u64        component_id                               2
+ M u64        component_id                               1
  D u64        job_id                                     0
  D u64        app_id                                     0
  D u64        nr_free_pages                              32522123
@@ -122,7 +122,7 @@ Example (note permissions and update hint):
              Size : 416
                GN : 46
   -----------------
- M u64        component_id                               2
+ M u64        component_id                               1
  D u64        job_id                                     0
  D u64        app_id                                     0
  D u64        MemTotal                                   131899616
@@ -132,7 +132,7 @@ Example (note permissions and update hint):
  D u64        DirectMap1G                                134217728
 
 === Aggregator Using Data Pull ===
-* Start another sampler daemon with a similar configuration on host2, as above.
+* Start another sampler daemon with a similar configuration on host2 using component_id=2, as above.
 * Make a configuration file (called agg11.conf) to aggregate from the two samplers at different intervals with the following contents:
  prdcr_add name=host1 host=host1 type=active xprt=sock port=10444 interval=20000000
  prdcr_start name=host1
