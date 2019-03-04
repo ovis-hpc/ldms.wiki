@@ -122,7 +122,7 @@ Example (note permissions and update hint):
              Size : 416
                GN : 46
   -----------------
- M u64        component_id                               0
+ M u64        component_id                               2
  D u64        job_id                                     0
  D u64        app_id                                     0
  D u64        MemTotal                                   131899616
