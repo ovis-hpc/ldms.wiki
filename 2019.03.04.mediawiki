@@ -1,4 +1,6 @@
 * 4.2.1-rc1
 ** What's in there
 ** Path to formal release
-** Documentation updates
+** Documentation updates: 
+*** Quick start -- push vs pull, failover pairs
+*** Writing a sampler
