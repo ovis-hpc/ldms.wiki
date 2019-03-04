@@ -206,8 +206,8 @@ Example (note permissions and update hint):
  failover_start
 
 * On host3, set up the environment as above and run two daemons as follows:
- ldmsd -x sock:10445 -c agg11_push.conf -l /tmp/demo_ldmsd_log -v ERROR -n agg11 -a munge
- ldmsd -x sock:10446 -c agg12_push.conf -l /tmp/demo_ldmsd_log -v ERROR -n agg12 -a munge
+ ldmsd -x sock:10445 -c agg11.conf -l /tmp/demo_ldmsd_log -v ERROR -n agg11 -a munge
+ ldmsd -x sock:10446 -c agg12.conf -l /tmp/demo_ldmsd_log -v ERROR -n agg12 -a munge
 
 * Run ldms_ls on each aggregator node to see set listing:
  > ldms_ls -h localhost -x sock -p 10445 -a munge 
