@@ -9,7 +9,7 @@
 ## LDMS Documentation (v4 - release candidate 1 (rc1))
 ### Basic
 * [[QuickStart|QuickStart-(v4)]]
-* [Tutorial Videos (Hello World)](https://bschwal.github.io)
+* [Hello World Tutorial Video](https://bschwal.github.io)
 * [[New in v4|New-in-v4]]
 ### Reference Docs
 #### Building
