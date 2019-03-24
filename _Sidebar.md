@@ -24,6 +24,7 @@
  * [[Configuration Considerations and Best Practices|Configuration-Considerations-and-Best-Practices (v4)]]
 <!-- #### Running -->
 #### Adding to the code base
+ * [[Contributing|Contributing]]
  * [[Writing a sampler| Writing-a-sampler]]
 #### Misc
  * [[Migration checklist v3 -> v4| MigrationChecklist-v3-to-v4]]
