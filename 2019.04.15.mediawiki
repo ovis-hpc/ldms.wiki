@@ -61,8 +61,8 @@
 
 * LDMSD Transport
 ** Determining what value to set for the Completion Queue (CQ) depth for aggregators:
-*** ZAP_UGNI_CQ_DEPTH=65536
-*** The default CQ depth 2K. This is not enough for aggregators.
+*** Recommendation: Set ZAP_UGNI_CQ_DEPTH=65536
+**** The default CQ depth 2K. This is not enough for aggregators.
 *** The CQ contains slots that are consumed when RDMA requests are completed.
 *** RDMA is requested by
 **** lookup
@@ -73,9 +73,9 @@
 ***** Happens when a set registered for push closes a transaction boundary (i.e. sample completes)
 *** If the low level completion thread cannot keep up, this may cause the CQ to overflow and result in GNI_RESOURCE_ERRORs
 ** Event queue depth
-*** export ZAP_EVENT_QDEPTH=65536
+*** Recommendation: export ZAP_EVENT_QDEPTH=65536
 *** I/O events are delivered to threads for handling by the application
-**** export ZAP_EVENT_WORKERS=8
+**** Recommendation: export ZAP_EVENT_WORKERS=8
 *** To maintain ordering an endpoint is assigned to one and only one of the I/O worker threads
 *** Because the  handling of an event can take a long time (e.g. storing the updated data), these queues may need to be deeper than expected and the number of threads larger
 
