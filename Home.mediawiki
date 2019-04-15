@@ -7,8 +7,6 @@ __NOTOC__
 * <b> Lightweight Distributed Metric Service (LDMS) </b> provides a low overhead monitoring, transport and storage capability.
 * <b>Baler</b> provides a generic log file tagging, compression, and search capability.
 * <b>Scalable Object Store (SOS)</b> provides a high performance storage and search capability.
-* Visualization
-* Analysis 
 
 === Build quick reference ===
 The current distribution includes only the LDMS monitoring, transport, and storage components.
