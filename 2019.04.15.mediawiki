@@ -60,7 +60,7 @@
 
 
 * LDMSD Transport
-** Completion Queue (CQ) depth for aggregators
+** Determining what value to set for the Completion Queue (CQ) depth for aggregators:
 *** ZAP_UGNI_CQ_DEPTH=65536
 *** The default CQ depth 2K. This is not enough for aggregators.
 *** The CQ contains slots that are consumed when RDMA requests are completed.
