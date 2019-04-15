@@ -24,9 +24,9 @@
 **** cd build
 **** ./autogen.sh
 **** cd build
-**** ../configure –prefix <install-dir> \
-***** --libdir <install-dir>/lib64 \
-***** -–libexecdir <install-dir>/lib64 
+**** ../configure –prefix __install-dir__ \
+***** --libdir __install-dir__/lib64 \
+***** -–libexecdir __install-dir__/lib64 
 ***** [ --disable-python ]
 *** Building SOS
 **** make && sudo make install
@@ -47,7 +47,7 @@
 **** ./autogen.sh
 **** mkdir build
 **** cd build
-**** ../configure --prefix=<build location>/gpcd
+**** ../configure --prefix=__build_location__/gpcd
 **** Make && make install
 ***** This will install libs in gpcd/lib/
 ***** This will install headers in gpcd/include/gpcdlocal/
