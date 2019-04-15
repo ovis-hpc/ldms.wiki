@@ -7,6 +7,8 @@
 *** Baler is dependent on SOS
 *** LDMS store-sos plugin depends on SOS
 *** SOS is independent of LDMS and Baler
+
+
 * Submodule confusion
 ** The submodules in OVIS are no longer maintained
 ** How to build with SOS without using submodules
@@ -55,6 +57,8 @@
 **** cd build_dir/lib
 **** ln -s libgpcdlocal.so.0.0.0 libgpcd.so
 **** ln -s libgpcdlocal.so.0.0.0 libgpcd.so.0
+
+
 * LDMSD Transport
 ** Completion Queue (CQ) depth for aggregators
 *** ZAP_UGNI_CQ_DEPTH=65536
@@ -74,6 +78,8 @@
 **** export ZAP_EVENT_WORKERS=8
 *** To maintain ordering an endpoint is assigned to one and only one of the I/O worker threads
 *** Because the  handling of an event can take a long time (e.g. storing the updated data), these queues may need to be deeper than expected and the number of threads larger
+
+
 * LDMSD Set memory
 ** Sets occupy memory that is mapped and locked for the purpose of exchanging with a peer using RDMA
 ** Typically, these transports have limited remote memory access resources. To minimize LDMS utilization of these, we map all set memory a-priori and use it as needed to contain instances of sets
