@@ -30,7 +30,7 @@
 ***** [ --disable-python ]
 *** Building SOS
 **** make && sudo make install
-** How to build zap_ugni without gpcd submodule
+** How to build zap_ugni without gpcd submodule (XC/Aries only; XE/Gemini uses system gpcdr)
 *** Configuration that points to pre-built gpcd libs and headers
 **** --enable-ugni
 **** --with--aries-libgpcd=/opt/cray/gni/default/lib64/,/opt/cray/gni/default/include/gpcd/
