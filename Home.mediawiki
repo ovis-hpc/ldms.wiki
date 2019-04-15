@@ -15,8 +15,8 @@ The current distribution includes only the LDMS monitoring, transport, and stora
 * LDMS is downloadable [[here | https://github.com/ovis-hpc/ovis]], at github. 
 * Information on building, configuration, and deployment can be found in the Documentation in the sidebar menu.\
 * The LDMS distribution comes with a complete set of man pages for each of the commands and plugins, as well as a Quick Start guide.
-* SOS can be downloaded [[here | https://github.com/ovis-hpc/sos-latest-stable]]
-* Baler can be downloaded [[here | https://github.com/ovis-hpc/baler-latest-stable]]
+* SOS can be downloaded [[here| https://github.com/ovis-hpc/sos-latest-stable]].
+* Baler can be downloaded [[here| https://github.com/ovis-hpc/baler-latest-stable]].
 
 === More Info ===
 More information, including publications covering OVIS/LDMS and OVIS/Baler design and use can be found at the [[Sandia OVIS Wiki | https://ovis.ca.sandia.gov/index.php/Publications_and_presentations]]
