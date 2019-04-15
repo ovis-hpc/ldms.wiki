@@ -52,7 +52,7 @@
 ***** This will install libs in gpcd/lib/
 ***** This will install headers in gpcd/include/gpcdlocal/
 **** NOTE: The local build names libs with the label “local” so you must set up symbolic links for actual lib names:
-**** cd build dir/lib
+**** cd build_dir/lib
 **** ln -s libgpcdlocal.so.0.0.0 libgpcd.so
 **** ln -s libgpcdlocal.so.0.0.0 libgpcd.so.0
 * LDMSD Transport
