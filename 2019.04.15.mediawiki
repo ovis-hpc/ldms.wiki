@@ -87,3 +87,4 @@
 ** Sets occupy memory that is mapped and locked for the purpose of exchanging with a peer using RDMA
 ** Typically, these transports have limited remote memory access resources. To minimize LDMS utilization of these, we map all set memory a-priori and use it as needed to contain instances of sets
 ** This is the -m option on the command line. Sets may require anywhere from 2K to 64K depending on the set
+** Default values are currently set based on sampler estimates, and will be sufficient even for the aggregator for test cases. For large-scale systems and many sets, you should increase the aggregator set memory size.
