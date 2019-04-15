@@ -1,5 +1,5 @@
 === Meeting Notes ===
-* [[2019.04.15]]
+* [[2019.04.15]] - V3 -> V4 Structural changes (e.g., submodules)
 * [[2019.03.18]] - Discussion of issues
 * [[2019.03.04]] - V4 RC1
 * [[2019.02.18]] - V4 Beta feedback and intro to derived data
