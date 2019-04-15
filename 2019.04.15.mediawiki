@@ -25,9 +25,9 @@
 **** ./autogen.sh
 **** cd build
 **** ../configure –prefix <install-dir> \
-  --libdir <install-dir>/lib64 \
-  -–libexecdir <install-dir>/lib64 
-  [ --disable-python ]
+***** --libdir <install-dir>/lib64 \
+***** -–libexecdir <install-dir>/lib64 
+***** [ --disable-python ]
 *** Building SOS
 **** make && sudo make install
 ** How to build zap_ugni without gpcd submodule
