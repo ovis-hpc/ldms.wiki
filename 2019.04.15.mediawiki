@@ -78,6 +78,7 @@
 **** Recommendation: export ZAP_EVENT_WORKERS=8
 *** To maintain ordering an endpoint is assigned to one and only one of the I/O worker threads
 *** Because the  handling of an event can take a long time (e.g. storing the updated data), these queues may need to be deeper than expected and the number of threads larger
+** If the I/O still cannot keep up due to your system limitations, you may need to split up your store (e.g., use multiple containers), so that the data does not go to a single sink.
 
 
 * LDMSD Set memory
