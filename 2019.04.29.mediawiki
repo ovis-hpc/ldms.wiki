@@ -1,1 +1,2 @@
-This is a test
+Current version (v4.2) of SOS now on GitHub at https://github.com/ovis-hpc/sos
+* This is the version that should be used when building the sos store plugin for LDMS
