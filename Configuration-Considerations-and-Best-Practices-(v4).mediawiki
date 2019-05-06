@@ -129,12 +129,12 @@ ldms_ls -l <group_name>
 == Completion Queue (CQ) Depth (Cray UGNI) ==
 :: Recommendation: export ZAP_UGNI_CQ_DEPTh=65536
 
-The default CQ depth is 2K. This is not enough for aggregators. The CQ contains slots that are consumed when RDMA requests are completed. RDMA requests occur at:
+:: The default CQ depth is 2K. This is not enough for aggregators. The CQ contains slots that are consumed when RDMA requests are completed. RDMA requests occur at:
 * lookup — happen right after the connect
 * update - happens every time the update schedules a set update
 * push - happens when a set registered for a push closes a transaction boundary (i.e., sample completes)
 
-If the low level completion threw cannot keep up, this may cause the CQ to overflow and result in GNI_RESOURCE_ERRORS (will see these in the Cray logs)
+:: If the low level completion threw cannot keep up, this may cause the CQ to overflow and result in GNI_RESOURCE_ERRORS (will see these in the Cray logs)
 
 == Event Queue Depth and Workers (Threads) ==
 :: Recommendation: export ZAP_EVENT_QDEPTH=65536
