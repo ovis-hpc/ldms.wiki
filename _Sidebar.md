@@ -2,7 +2,7 @@
 * [[Home|Home]]
 * [[Feature Overview|Feature-Overview]]
 * [[LDMS Data Facilitates Analysis|LDMS-Data-Facilitates-Analysis]]
-* [[User Group Meeting Notes]] - _NEW!_
+* [[User Group Meeting Notes]] - _BiWeekly!_
 * [Publications and Presentations](https://ovis.ca.sandia.gov/index.php/Publications_and_presentations)
 * [[News|News]]
 * [[Help|Help]]
