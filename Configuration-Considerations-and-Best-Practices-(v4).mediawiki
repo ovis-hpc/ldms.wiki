@@ -119,6 +119,16 @@ ldms_ls -l <group_name>
 
 == Transport type ==
 :: A common architectural model is a system with a high-speed network, which can support RDMA, and an ultimate destination of a remote monitoring and analysis host(s). Often the remote host(s) are only reachable from certain hosts in the system and the only connectivity of those hosts is over ethernet or IB. LDMS supports mixed transports in the same overall set up. A multi-level aggregation setup may be desirable, in which the first level aggregator fetches data from the sampler daemons over RDMA, and the second level (remote) aggregator fetches data from the first level aggregators over Ethernet or IB.
+
+== Completion Queue (CQ) Depth (Cray UGNI) ==
+:: Recommendation: Set ZAP_UGNI_CQ_DEPTh=65536
+
+The default CQ depth is 2K. This is not enough for aggregators. The CQ contains slots that are consumed when RDMA requests are completed. RDMA requests occur at:
+* lookup — happen right after the connect
+* update - happens every time the update schedules a set update
+* push - happens when a set registered for a push closes a transaction boundary (i.e., sample completes)
+
+If the low level completion threw cannot keep up, this may cause the CQ to overflow and result in GNI_RESOURCE_ERRORS (will see these in the Cray logs)
 == Active vs Passive Connections ==
 :: In some security domains, only certain directions are allowed to initiate a connection. Active vs Passive designate whether the daemon initiates the connection or if it waits to be connected to.
 == Logging ==
