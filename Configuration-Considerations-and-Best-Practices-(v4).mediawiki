@@ -172,6 +172,8 @@ TODO
 :: A Message bus can also be a popular storage target, since it then can be a low delay sink which also supports multiple consumers or subscribers which can handle the actual store details. There is a rabbitMQ store for this purpose and others have written Kafka-based stores (not yet contributed to this release).
 
 :: Multiple concurrent storage targets are supported. For instance, you may use the <i>function store</i> to store a subset of the metrics (of functions thereof) in a metric set which you want to access quickly (e.g., I/O rates) in one place, while also sending the full metric set to an alternate, long-term store.
+
+:: Another option to downselect metrics is to configure the storage policy to add only a subset of the metrics in a metric set.
 == Flush to store targets (Buffering)==
 :: You will need to be sure that your data store recipient can handle the flow of data being written to the store (e.g., when writing to slow file systems or other sink). This may also place some requirements on the format of the output data (e.g., want to ensure full (not partial) lines are flushed out.) There are parameters to the store to control flushing options (e.g., system determined, number of lines, number of bytes). 
 
