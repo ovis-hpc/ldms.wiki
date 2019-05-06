@@ -2,7 +2,13 @@ LDMS is designed to enable lightweight, reliable high-fidelity data collection a
 
 = LDMS Daemons with Sampler Plugins (aka <i>Samplers</i>)=
 == Memory allocation ==
-:: Users configure LDMS daemons with the size of memory to reserve to hold its metric sets. Metric set sizes (both metadata and data) can be seen in a metric set's meta data. You can use this information to guide your choice.
+:: Users configure LDMS daemons with the size of memory to reserve to hold its metric sets. Sets occupy memory that is mapped and locked for the purpose of exchanging with a peer via RDMA. Typically, these transports have limited remote memory access resources. To minimize LDMS utilization of these, we map all set memory a priori and use as needed to contain instances of sets. 
+
+The default values are currently based on sampler estimates and will be sufficient even for the aggregator test cases. For large-scale systems and many sets you should increase the aggregator set memory size. This is the -m option on the command line. Sets may require anywhere from 2K to 64K depending on the set.
+
+Metric set sizes (both metadata and data) can be seen in a metric set's meta data. You can use this information to guide your choice.
+
+
 == Sampling frequency and offset ==
 :: You can determine your sampling frequency based on how often you want the data values, which may be subject to the expected update frequency of the underlying source, the time resolution of features you are interested in, the amount of data you want to handle, and the impact of collecting the information. Note that the Aggregation interval can be set independently of the Sampling interval (just as in v3). In v3 modifying data collection frequency required manual coordination of aggregation and sampling frequencies. New with v4 is a "hints" feature that enables the aggregators to coordinate their aggregation frequency with a samplers sampling frequency automatically. This feature is enabled by default but can be overridden in the aggregator configuration. This means that samplers can now be re-configured dynamically and the aggregators will be re-configured to match. This requires consideration in sizing aggregator to sampler fanout which should take into account highest expected sampler frequencies. 
 
