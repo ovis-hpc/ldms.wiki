@@ -9,7 +9,7 @@
 *** LDMS store-sos plugin depends on SOS
 *** SOS is independent of LDMS and Baler
 
-Submodule confusion
+* Submodule confusion
 ** The submodules in OVIS are no longer maintained
 ** How to build with SOS without using submodules
 *** Check out the desired version of SOS
