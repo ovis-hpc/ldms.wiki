@@ -177,6 +177,10 @@ TODO
 :: For small systems and test cases that have only a few data sources or infrequent collection rates, using system buffering may result in very infrequent writeouts and so it may appear that your data is not being stored when it merely has not flushed yet. In such cases either turn off buffering or configure more frequent flushing.
 == Filesystems ==
 ::<i>TODO</i>
+
+== Number of open file descriptors ==
+TODO
+
 = Sampler Plugins and Data Sources =
 == Metrics in a metric set ==
 :: Metrics grouped within a metric set provide benefits of: a) efficient memory layout and fetch all together and b) all metrics associated with the same timestamp. This latter aids in analysis. Many LDMS samplers have been written to collect all possible metrics from a data source (e.g., meminfo), even if you may not be interested in all those metrics to first order. Relatedly, you can write samplers to include metrics from multiple sources within the same sampler (as is done in the Cray system sampler) to get all desired metrics in the same dataset.
@@ -195,8 +199,7 @@ and then use that processor type in the schema name when configuring the schema 
 = Authentication (munge new in v4) =
 :: Authentication determines access to the metric sets such as querying via ldms_ls and for ldmsd's aggregating metric sets from other ldmsd's. In v4, authentication options are: munge, shared secret or none. In Cray systems the ptag also restricts access to the daemon.
 
-== Number of open file descriptors ==
-TODO
+
 
 = Misc=
 :: Some of our early (2013-early 2016) experiences in production large-scale monitoring on Blue Waters, which motivated some design and configuration decisions are described in <a href="https://ovis.ca.sandia.gov/index.php/Publications_and_presentations">''Large-scale Persistent Numerical Data Source Monitoring System Experiences''</a> Brandt et. al. @HPCMASPA2016.
