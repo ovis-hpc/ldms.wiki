@@ -29,6 +29,7 @@
 #### Misc
  * [[Migration checklist v3 -> v4| MigrationChecklist-v3-to-v4]]
  * [[FAQ|FAQ (v4)]]
+ * [[Directory and Submodule Changes between OVIS v3 and v4| DirChanges-v3-to-v4]]
 #### Man Pages
 * _Man pages currently not posted, but they are available in the source and build_
 <!-- #### Videos -->
