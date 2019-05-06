@@ -171,10 +171,10 @@ TODO
 
 
 :: Multiple concurrent storage targets are supported. For instance, you may use the <i>function store</i> to store a subset of the metrics (of functions thereof) in a metric set which you want to access quickly (e.g., I/O rates) in one place, while also sending the full metric set to an alternate, long-term store.
-== Flush to store targets ==
+== Flush to store targets (Buffering)==
 :: You will need to be sure that your data store recipient can handle the flow of data being written to the store (e.g., when writing to slow file systems or other sink). This may also place some requirements on the format of the output data (e.g., want to ensure full (not partial) lines are flushed out.) There are parameters to the store to control flushing options (e.g., system determined, number of lines, number of bytes). 
 
-:: For small systems and test cases that have only a few data sources or infrequent collection rates, using system buffering may result in very infrequent writeouts and so it may appear that your data is not being stored when it merely has not flushed yet. In such cases either turn off buffering or configure more frequent flushing.
+:: For small systems and test cases that have only a few data sources or infrequent collection rates, using system buffering may result in very infrequent writeouts and so it may appear that your data is not being stored when it merely has not flushed yet. In such cases either turn off buffering (0) or configure more frequent flushing.
 == Filesystems ==
 ::<i>TODO</i>
 
@@ -203,8 +203,7 @@ and then use that processor type in the schema name when configuring the schema 
 = Store Plugins =
 == Container parameter ==
 :: Container parameter for a store plugin represents some form of encapsulation appropriate for the store. For CSV files, this is a directory under which all the CSv files will be written. Other stores may have different meanings (e.g., a database scheme or table).
-== Buffer parameter ==
-:: Several stores rely on the system determining when to flush data. For example, the CSV store will behave this way by default. If you have only a few sets and/or nodes, you will not see any output in tail -f of the CSV output file, until the flush occurs. If you are testing in such situations, you may want to initially set buffer to 0 when checking for data and functionality. You can also fine tune, by using options to buffer for only a certain number of bytes or lines.
+
 
 
 
