@@ -1,3 +1,5 @@
+note: this page is current as of the user group meeting 2019.0.15.
+
 <h2> Directory and Submodule changes between V3 and V4 </h2>
 * Project changes between OVIS v3 and v4
 ** OVIS v3 exposed LDMS, Baler, and SOS as a single project
