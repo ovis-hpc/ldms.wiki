@@ -200,6 +200,10 @@ and then use that processor type in the schema name when configuring the schema 
 = Store Plugins =
 == Container parameter ==
 :: Container parameter for a store plugin represents some form of encapsulation appropriate for the store. For CSV files, this is a directory under which all the CSv files will be written. Other stores may have different meanings (e.g., a database scheme or table).
+== Buffer parameter ==
+:: Several stores rely on the system determining when to flush data. For example, the CSV store will behave this way by default. If you have only a few sets and/or nodes, you will not see any output in tail -f of the CSV output file, until the flush occurs. If you are testing in such situations, you may want to initially set buffer to 0 when checking for data and functionality. You can also fine tune, by using options to buffer for only a certain number of bytes or lines.
+
+
 
 = Authentication (munge new in v4) =
 :: Authentication determines access to the metric sets such as querying via ldms_ls and for ldmsd's aggregating metric sets from other ldmsd's. In v4, authentication options are: munge, shared secret or none. In Cray systems the ptag also restricts access to the daemon.
