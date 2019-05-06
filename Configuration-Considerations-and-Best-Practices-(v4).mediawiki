@@ -121,7 +121,7 @@ ldms_ls -l <group_name>
 :: A common architectural model is a system with a high-speed network, which can support RDMA, and an ultimate destination of a remote monitoring and analysis host(s). Often the remote host(s) are only reachable from certain hosts in the system and the only connectivity of those hosts is over ethernet or IB. LDMS supports mixed transports in the same overall set up. A multi-level aggregation setup may be desirable, in which the first level aggregator fetches data from the sampler daemons over RDMA, and the second level (remote) aggregator fetches data from the first level aggregators over Ethernet or IB.
 
 == Completion Queue (CQ) Depth (Cray UGNI) ==
-:: Recommendation: Set ZAP_UGNI_CQ_DEPTh=65536
+:: Recommendation: export ZAP_UGNI_CQ_DEPTh=65536
 
 The default CQ depth is 2K. This is not enough for aggregators. The CQ contains slots that are consumed when RDMA requests are completed. RDMA requests occur at:
 * lookup — happen right after the connect
@@ -129,6 +129,14 @@ The default CQ depth is 2K. This is not enough for aggregators. The CQ contains 
 * push - happens when a set registered for a push closes a transaction boundary (i.e., sample completes)
 
 If the low level completion threw cannot keep up, this may cause the CQ to overflow and result in GNI_RESOURCE_ERRORS (will see these in the Cray logs)
+
+== Event Queue Depth and Workers (Threads) ==
+:: Recommendation: export ZAP_EVENT_QDEPTH=65536
+:: Recommendation: export ZAP_EVENT_WORKERS=8
+
+* I/O events are delivered to threads for handling by the application. To maintain ordering, an endpoint is assigned to one and only one of the I/O worker threads. Increasing the number of workers will help with performance.
+* Because the handling of an event can take a long time (e.g., obtaining and then the process of storing the updated data), these queues may need to be deeper than expected and the number of threads larger. Increasing the queue depth and number of workers will help with performance.
+* If the I/O still cannot keep up Due to you system limitations, you may need to split up your store (e.g., use multiple containers, or multiple aggregators writing to different locations), so that the data does not go to a single sink.
 == Active vs Passive Connections ==
 :: In some security domains, only certain directions are allowed to initiate a connection. Active vs Passive designate whether the daemon initiates the connection or if it waits to be connected to.
 == Logging ==
