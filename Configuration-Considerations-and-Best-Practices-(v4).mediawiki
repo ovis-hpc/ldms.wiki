@@ -197,6 +197,9 @@ and then use that processor type in the schema name when configuring the schema 
 == Collection redundancy ==
 :: You may want to redundantly collect data which is exposed to multiple nodes (e.g., network performance counters on the Cray Gemini and Cray Aries) in order to ensure that full data is collected when some nodes go down. Since only the smaller sized data (not the larger metadata) is transported each time, this redundancy should not result in application-performance impacting traffic sizes. An additional benefit is that subdivision of data may entail significantly more work on the store end in order to recombine divided data (e.g., getting all the network counters for a single Aries ASIC after it has been subdivided into separate metric sets among nodes).
 
+== Component Id ==
+:: Component I’d can be anything, however it is most often used to be a unique numerical identifier for a host, for instance the numerical node Id for the source, as would appear in a scheduler resource list, for example. This is numeric in order to facilitate quick comparison in, for example, a database search, as opposed to a string comparison.
+
 = Store Plugins =
 == Container parameter ==
 :: Container parameter for a store plugin represents some form of encapsulation appropriate for the store. For CSV files, this is a directory under which all the CSv files will be written. Other stores may have different meanings (e.g., a database scheme or table).
