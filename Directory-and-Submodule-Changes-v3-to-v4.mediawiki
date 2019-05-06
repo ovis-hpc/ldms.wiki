@@ -1,0 +1,10 @@
+<h2> Directory and Submodule changes between V3 and V4 </h2>
+* Project changes between OVIS v3 and v4
+** OVIS v3 exposed LDMS, Baler, and SOS as a single project
+*** Lightweight Distributed Metric Service (LDMS) – data collection, transport, and storage
+*** Baler – log file pattern tagging and analysis
+*** Scalable Object Store (SOS) – object store targeting HPC ingest, read, and analyses needs
+** OVIS v4 exposes LDMS, Baler, and SOS as independent projects
+*** Baler is dependent on SOS
+*** LDMS store-sos plugin depends on SOS
+*** SOS is independent of LDMS and Baler
