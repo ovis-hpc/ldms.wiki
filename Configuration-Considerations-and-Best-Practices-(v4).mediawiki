@@ -4,9 +4,9 @@ LDMS is designed to enable lightweight, reliable high-fidelity data collection a
 == Memory allocation ==
 :: Users configure LDMS daemons with the size of memory to reserve to hold its metric sets. Sets occupy memory that is mapped and locked for the purpose of exchanging with a peer via RDMA. Typically, these transports have limited remote memory access resources. To minimize LDMS utilization of these, we map all set memory a priori and use as needed to contain instances of sets. 
 
-The default values are currently based on sampler estimates and will be sufficient even for the aggregator test cases. For large-scale systems and many sets you should increase the aggregator set memory size. This is the -m option on the command line. Sets may require anywhere from 2K to 64K depending on the set.
+:: The default values are currently based on sampler estimates and will be sufficient even for the aggregator test cases. For large-scale systems and many sets you should increase the aggregator set memory size. This is the -m option on the command line. Sets may require anywhere from 2K to 64K depending on the set.
 
-Metric set sizes (both metadata and data) can be seen in a metric set's meta data. You can use this information to guide your choice.
+:: Metric set sizes (both metadata and data) can be seen in a metric set's meta data. You can use this information to guide your choice.
 
 
 == Sampling frequency and offset ==
