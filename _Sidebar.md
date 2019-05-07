@@ -53,8 +53,6 @@
  * [[Configuration Considerations|Configuration-Considerations-(v3)]]
 #### Running
  * Running
-#### ManPages
- * [Man Pages] - Man pages from (recent) master in html form hosted as ovis-hpc/ldms_documentation github pages. 
 #### Tutorial 
  * [Tutorial](https://ovis.ca.sandia.gov/images/4/4d/LDMSV3Tutorial_SAND20175153.pdf)
 
