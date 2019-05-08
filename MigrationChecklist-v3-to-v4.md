@@ -5,4 +5,5 @@ _This page is in development_
 
 Configuration:
 * munge permissions on sets and ldmsd
-* csv store config format (coming soon)
+* csv store config format:
+** 4.2.2 and above: <i>init</i> as a config argument has been deprecated. 
