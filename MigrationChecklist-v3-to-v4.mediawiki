@@ -1,7 +1,7 @@
 _This page is in development_
 
 
-== High level list of things to check when migrating from v3->v4.X: ==
+== High level list of things to check when migrating from v3->v4.X ==
 
 === Configuration: ===
 * munge permissions on sets and ldmsd
