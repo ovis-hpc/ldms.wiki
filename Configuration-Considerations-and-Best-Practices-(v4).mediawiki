@@ -131,7 +131,8 @@ ldms_ls -l <group_name>
 TODO
 
 == LDMS daemon threads ==
-:: `-P <NUM>` specifies the number of threads working on the LDMSD tasks. In the aggregator case, the tasks are for periodic timeout for each updater / producers. Usually, 1 thread is sufficient for posting updates / connects. The update completion task is the one that needs to scale up if there are some processing on the updated data. `ZAP_EVENT_WORKERS` environment variable controls the number of threads working the set completion routine (default: `4`). 
+:: Recommendation: export ZAP_EVENT_WORKERS=8
+:: `-P <NUM>` specifies the number of threads working on the LDMSD tasks. In the aggregator case, the tasks are for periodic timeout for each updater / producers. Usually, 1 thread is sufficient for posting updates / connects.  However, the update completion task needs to scale up if there are some processing on the updated data. `ZAP_EVENT_WORKERS` environment variable controls the number of threads working the set completion routine (default: `4`). 
 
 == Completion Queue (CQ) Depth (Cray UGNI) ==
 :: Recommendation: export ZAP_UGNI_CQ_DEPTh=65536
@@ -145,7 +146,7 @@ TODO
 
 == Event Queue Depth and Workers (Threads) ==
 :: Recommendation: export ZAP_EVENT_QDEPTH=65536
-:: Recommendation: export ZAP_EVENT_WORKERS=8
+:2: Recommendation: export ZAP_EVENT_WORKERS=8
 
 * I/O events are delivered to threads for handling by the application. To maintain ordering, an endpoint is assigned to one and only one of the I/O worker threads. Increasing the number of workers will help with performance.
 * Because the handling of an event can take a long time (e.g., obtaining and then the process of storing the updated data), these queues may need to be deeper than expected and the number of threads larger. Increasing the queue depth and number of workers will help with performance.
