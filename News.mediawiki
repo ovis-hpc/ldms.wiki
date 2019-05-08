@@ -5,7 +5,7 @@ Release News:
 ** V3 branches continue to be hosted here, but development on V3 will be limited to bug fixes only.
 
 Interested in HPC Monitoring and Analysis? 
-<a href="https://sites.google.com/site/hpcmaspa2019”>Workshop on Monitoring and Analysis for HPC Systems Plus Applications</a> @ IEEE Cluster 2019 in Sept 2019!
+<a href="https://sites.google.com/site/hpcmaspa2019">Workshop on Monitoring and Analysis for HPC Systems Plus Applications</a> @ IEEE Cluster 2019 in Sept 2019!
 == 2018 ==
 * 2018.11 -- LDMS Demonstrations and Presentations at SC18:
 ** <i>Platform Independent Run Time HPC Monitoring, Analysis, and Feedback at Any-Scale</i><br> J. Brandt -- Featured Presentation at DOE Booth Wed Nov 14 4-4:45 pm
