@@ -146,7 +146,7 @@ TODO
 
 == Event Queue Depth and Workers (Threads) ==
 :: Recommendation: export ZAP_EVENT_QDEPTH=65536
-:2: Recommendation: export ZAP_EVENT_WORKERS=8
+:: Recommendation: export ZAP_EVENT_WORKERS=8
 
 * I/O events are delivered to threads for handling by the application. To maintain ordering, an endpoint is assigned to one and only one of the I/O worker threads. Increasing the number of workers will help with performance.
 * Because the handling of an event can take a long time (e.g., obtaining and then the process of storing the updated data), these queues may need to be deeper than expected and the number of threads larger. Increasing the queue depth and number of workers will help with performance.
