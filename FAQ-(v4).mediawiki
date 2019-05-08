@@ -30,3 +30,6 @@ If you have a small number of components and/or infrequent write intervals your 
 
 == Why do I see no sets when I query my ldmsd? ==
 Check your authentication settings
+
+== Why does my ldms fail to restart immediately after a shutdown? ==
+If you are using sock, there can be a delay in the ability to do an immediate rebind to the same port. You will see an error message about the port being in use in the ldms logs. One can reconnect after a short (10s of seconds) wait.
