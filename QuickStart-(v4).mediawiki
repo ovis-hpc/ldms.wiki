@@ -281,7 +281,7 @@ And, the following is the same for <tt>s1</tt> sampler daemon, but with differen
  s0/sda: consistent, last update: Mon May 20 16:13:17 2019 -0500 [1176us]
 
 The update time of the group set is the time that the last set has been inserted into the group.
- 
+
 === Update / store with set group ===
 The following is an example of aggregator configuration to match-update only the set groups (which subsequently updates their members) with storage policies:
 
