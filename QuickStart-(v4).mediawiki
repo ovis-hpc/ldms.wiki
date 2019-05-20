@@ -227,3 +227,113 @@ Example (note permissions and update hint):
  host1/vmstat
  host2/meminfo
  host2/vmstat
+
+== Set Group ==
+A set group is an LDMS set with special information to represent a group of sets inside <tt>ldmsd</tt>. A set group would appear as a regular LDMS set to other LDMS applications, but <tt>ldmsd</tt> and <tt>ldms_ls</tt> will treat it as a collection of LDMS sets. If ldmsd <tt>updtr</tt> updates on a set group, it will also subsequently update all the member sets. <tt>ldms_ls -l </tt> on a set group also subsequently long-query all the sets in the group.
+
+To illustrate how set group works, we will setup 2 sampler daemons with set groups and 1 aggregator daemon that update and store on the groups in the following subsections.
+
+=== Creating a set group and insert sets into it ===
+The following is a configuration file for our <tt>s0</tt> daemon (sampler #0) that collects sda disk stats in <tt>s0/sda</tt> set and lo network usage in <tt>s0/lo</tt> set. <tt>s0/grp</tt> set group is created to contain both <tt>s0/sda</tt> and <tt>s0/lo</tt>.
+ 
+ ### s0.conf
+ load name=procdiskstats                                         
+ config name=procdiskstats device=sda producer=s0 instance=s0/sda
+ start name=procdiskstats interval=1000000 offset=0              
+                                                                 
+ load name=procnetdev                                            
+ config name=procnetdev ifaces=lo producer=s0 instance=s0/lo     
+ start name=procnetdev interval=1000000 offset=0                 
+                                                                 
+ setgroup_add name=s0/grp producer=s0 interval=1000000 offset=0  
+ setgroup_ins name=s0/grp instance=s0/sda,s0/lo                  
+
+And, the following is the same for <tt>s1</tt> sampler daemon, but with different devices (sdb and eno1).
+ 
+ ### s1.conf
+ load name=procdiskstats                                         
+ config name=procdiskstats device=sdb producer=s1 instance=s1/sdb
+ start name=procdiskstats interval=1000000 offset=0              
+                                                                 
+ load name=procnetdev                                            
+ config name=procnetdev ifaces=eno1 producer=s1 instance=s1/eno1 
+ start name=procnetdev interval=1000000 offset=0                 
+                                                                 
+ setgroup_add name=s1/grp producer=s1 interval=1000000 offset=0  
+ setgroup_ins name=s1/grp instance=s1/sdb,s1/eno1                
+
+<tt>s0</tt> daemon is listening on port 10000 and <tt>s1</tt> is listening on port 10001.
+
+=== <tt>ldms_ls</tt> on a group ===
+<tt>ldms_ls -v</tt> or <tt>ldms_ls -l</tt> on a group will perform the query on the set representing the group itself as well as iteratively query the group members. Example:
+ 
+ > ldms_ls -x sock -p 10000
+ s0/sda
+ s0/lo
+ s0/grp
+ 
+ > ldms_ls -x sock -p 10000 -v s0/lo | grep consistent # only lo for contrast
+ s0/lo: consistent, last update: Mon May 20 16:12:03 2019 -0500 [2044us]
+ 
+ > ldms_ls -x sock -p 10000 -v s0/grp | grep consistent
+ s0/grp: consistent, last update: Mon May 20 15:44:30 2019 -0500 [511879us]
+ s0/lo: consistent, last update: Mon May 20 16:13:16 2019 -0500 [1126us]
+ s0/sda: consistent, last update: Mon May 20 16:13:17 2019 -0500 [1176us]
+
+The update time of the group set is the time that the last set has been inserted into the group.
+ 
+=== Update / store with set group ===
+The following is an example of aggregator configuration to match-update only the set groups (which subsequently updates their members) with storage policies:
+
+ ### agg.conf
+ 
+ # Producers                                                                                 
+ prdcr_add name=s0 host=localhost port=10000 xprt=sock type=active interval=1000000
+ prdcr_add name=s1 host=localhost port=10001 xprt=sock type=active interval=1000000
+ prdcr_start_regex regex=.*                                                                  
+                                                                                             
+ # Stores                                                                                    
+ load name=store_csv                                                                         
+ config name=store_csv path=csv
+ # strgp for netdev, csv file: "./csv/net/procnetdev"
+ strgp_add name=store_net plugin=store_csv container=net schema=procnetdev                   
+ strgp_prdcr_add name=store_net regex=.*                                                     
+ strgp_start name=store_net                                                                  
+ # strgp for diskstats, csv file: "./csv/disk/procdiskstats"
+ strgp_add name=store_disk plugin=store_csv container=disk schema=procdiskstats              
+ strgp_prdcr_add name=store_disk regex=.*                                                    
+ strgp_start name=store_disk                                                                 
+                                                                                             
+ # Updater that updates only groups                                  
+ updtr_add name=u interval=1000000 offset=500000                                             
+ updtr_match_add name=u regex=ldmsd_grp_schema match=schema                                  
+ updtr_prdcr_add name=u regex=.*                                                             
+ updtr_start name=u                                                                          
+
+The following is an example of the CSV output:
+ 
+ > head csv/*/*
+ #Time,Time_usec,ProducerName,component_id,job_id,app_id,reads_comp#sda,reads_comp.rate#sda,reads_merg#sda,reads_merg.rate#sda,sect_read#sda,sect_read.rate#sda,time_read#sda,time_read.rate#sda,writes_comp#sda,writes_comp.rate#sda,writes_merg#sda,writes_merg.rate#sda,sect_written#sda,sect_written.rate#sda,time_write#sda,time_write.rate#sda,ios_in_progress#sda,ios_in_progress.rate#sda,time_ios#sda,time_ios.rate#sda,weighted_time#sda,weighted_time.rate#sda,disk.byte_read#sda,disk.byte_read.rate#sda,disk.byte_written#sda,disk.byte_written.rate#sda
+ 1558387831.001731,1731,s0,0,0,0,197797,0,9132,0,5382606,0,69312,0,522561,0,446083,0,418086168,0,966856,0,0,0,213096,0,1036080,0,1327776668,0,1380408297,0
+ 1558387832.001943,1943,s1,0,0,0,108887,0,32214,0,1143802,0,439216,0,1,0,0,0,8,0,44,0,0,0,54012,0,439240,0,1309384656,0,1166016512,0
+ 1558387832.001923,1923,s0,0,0,0,197797,0,9132,0,5382606,0,69312,0,522561,0,446083,0,418086168,0,966856,0,0,0,213096,0,1036080,0,1327776668,0,1380408297,0
+ 1558387833.001968,1968,s1,0,0,0,108887,0,32214,0,1143802,0,439216,0,1,0,0,0,8,0,44,0,0,0,54012,0,439240,0,1309384656,0,1166016512,0
+ 1558387833.001955,1955,s0,0,0,0,197797,0,9132,0,5382606,0,69312,0,522561,0,446083,0,418086168,0,966856,0,0,0,213096,0,1036080,0,1327776668,0,1380408297,0
+ 1558387834.001144,1144,s1,0,0,0,108887,0,32214,0,1143802,0,439216,0,1,0,0,0,8,0,44,0,0,0,54012,0,439240,0,1309384656,0,1166016512,0
+ 1558387834.001121,1121,s0,0,0,0,197797,0,9132,0,5382606,0,69312,0,522561,0,446083,0,418086168,0,966856,0,0,0,213096,0,1036080,0,1327776668,0,1380408297,0
+ 1558387835.001179,1179,s0,0,0,0,197797,0,9132,0,5382606,0,69312,0,522561,0,446083,0,418086168,0,966856,0,0,0,213096,0,1036080,0,1327776668,0,1380408297,0
+ 1558387835.001193,1193,s1,0,0,0,108887,0,32214,0,1143802,0,439216,0,1,0,0,0,8,0,44,0,0,0,54012,0,439240,0,1309384656,0,1166016512,0
+ 
+ ==> csv/net/procnetdev <==
+ #Time,Time_usec,ProducerName,component_id,job_id,app_id,rx_bytes#lo,rx_packets#lo,rx_errs#lo,rx_drop#lo,rx_fifo#lo,rx_frame#lo,rx_compressed#lo,rx_multicast#lo,tx_bytes#lo,tx_packets#lo,tx_errs#lo,tx_drop#lo,tx_fifo#lo,tx_colls#lo,tx_carrier#lo,tx_compressed#lo
+ 1558387831.001798,1798,s0,0,0,0,12328527,100865,0,0,0,0,0,0,12328527,100865,0,0,0,0,0,0
+ 1558387832.001906,1906,s0,0,0,0,12342153,100925,0,0,0,0,0,0,12342153,100925,0,0,0,0,0,0
+ 1558387832.001929,1929,s1,0,0,0,3323644475,2865919,0,0,0,0,0,12898,342874081,1336419,0,0,0,0,0,0
+ 1558387833.002001,2001,s0,0,0,0,12346841,100939,0,0,0,0,0,0,12346841,100939,0,0,0,0,0,0
+ 1558387833.002025,2025,s1,0,0,0,3323644475,2865919,0,0,0,0,0,12898,342874081,1336419,0,0,0,0,0,0
+ 1558387834.001106,1106,s0,0,0,0,12349089,100953,0,0,0,0,0,0,12349089,100953,0,0,0,0,0,0
+ 1558387834.001130,1130,s1,0,0,0,3323647234,2865923,0,0,0,0,0,12898,342875727,1336423,0,0,0,0,0,0
+ 1558387835.001247,1247,s0,0,0,0,12351337,100967,0,0,0,0,0,0,12351337,100967,0,0,0,0,0,0
+ 1558387835.001274,1274,s1,0,0,0,3323647298,2865924,0,0,0,0,0,12898,342875727,1336423,0,0,0,0,0,0
+
+
