@@ -310,6 +310,24 @@ The following is an example of aggregator configuration to match-update only the
  updtr_prdcr_add name=u regex=.*                                                             
  updtr_start name=u                                                                          
 
+<tt>ldms_ls</tt> to the aggregator sees all the sets (including groups)
+
+ > ldms_ls -x sock -p 9000
+ s1/sdb
+ s1/grp
+ s1/eno1
+ s0/sda
+ s0/lo
+ s0/grp
+
+<tt>ldms_ls -v</tt> to a group again only query the group and its members:
+
+ > ldms_ls -x sock -p 9000 -v s1/grp | grep consistent
+ s1/grp: consistent, last update: Mon May 20 15:42:34 2019 -0500 [891643us]
+ s1/sdb: consistent, last update: Mon May 20 16:38:38 2019 -0500 [1805us]
+ s1/eno1: consistent, last update: Mon May 20 16:38:38 2019 -0500 [1791us]
+
+
 The following is an example of the CSV output:
  
  > head csv/*/*
