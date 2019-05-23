@@ -228,13 +228,13 @@ Example (note permissions and update hint):
  host2/meminfo
  host2/vmstat
 
-== Set Group ==
-A set group is an LDMS set with special information to represent a group of sets inside <tt>ldmsd</tt>. A set group would appear as a regular LDMS set to other LDMS applications, but <tt>ldmsd</tt> and <tt>ldms_ls</tt> will treat it as a collection of LDMS sets. If ldmsd <tt>updtr</tt> updates on a set group, it will also subsequently update all the member sets. <tt>ldms_ls -l </tt> on a set group also subsequently long-query all the sets in the group.
+== Set Groups ==
+A set group is an LDMS set with special information to represent a group of sets inside <tt>ldmsd</tt>. A set group would appear as a regular LDMS set to other LDMS applications, but <tt>ldmsd</tt> and <tt>ldms_ls</tt> will treat it as a collection of LDMS sets. If ldmsd <tt>updtr</tt> updates a set group, it also subsequently updates all the member sets. Performing <tt>ldms_ls -l </tt> on a set group will also subsequently perform a long-query all the sets in the group.
 
-To illustrate how set group works, we will setup 2 sampler daemons with set groups and 1 aggregator daemon that update and store on the groups in the following subsections.
+To illustrate how a set group works, we will configure 2 sampler daemons with set groups and 1 aggregator daemon that updates and stores the groups in the following subsections.
 
-=== Creating a set group and insert sets into it ===
-The following is a configuration file for our <tt>s0</tt> daemon (sampler #0) that collects sda disk stats in <tt>s0/sda</tt> set and lo network usage in <tt>s0/lo</tt> set. <tt>s0/grp</tt> set group is created to contain both <tt>s0/sda</tt> and <tt>s0/lo</tt>.
+=== Creating a set group and inserting sets into it ===
+The following is a configuration file for our <tt>s0</tt> LDMS daemon (sampler #0) that collects sda disk stats in the <tt>s0/sda</tt> set and lo network usage in the <tt>s0/lo</tt> set. The <tt>s0/grp</tt> set group is created to contain both <tt>s0/sda</tt> and <tt>s0/lo</tt>.
  
  ### s0.conf
  load name=procdiskstats                                         
@@ -248,7 +248,7 @@ The following is a configuration file for our <tt>s0</tt> daemon (sampler #0) th
  setgroup_add name=s0/grp producer=s0 interval=1000000 offset=0  
  setgroup_ins name=s0/grp instance=s0/sda,s0/lo                  
 
-And, the following is the same for <tt>s1</tt> sampler daemon, but with different devices (sdb and eno1).
+The following is the same for <tt>s1</tt> sampler daemon, but with different devices (sdb and eno1).
  
  ### s1.conf
  load name=procdiskstats                                         
@@ -262,35 +262,36 @@ And, the following is the same for <tt>s1</tt> sampler daemon, but with differen
  setgroup_add name=s1/grp producer=s1 interval=1000000 offset=0  
  setgroup_ins name=s1/grp instance=s1/sdb,s1/eno1                
 
-<tt>s0</tt> daemon is listening on port 10000 and <tt>s1</tt> is listening on port 10001.
+The <tt>s0</tt> LDMS daemon is listening on port 10000 and the <tt>s1</tt> LDMS daemon is listening on port 10001.
 
-=== <tt>ldms_ls</tt> on a group ===
-<tt>ldms_ls -v</tt> or <tt>ldms_ls -l</tt> on a group will perform the query on the set representing the group itself as well as iteratively query the group members. Example:
+=== Perform <tt>ldms_ls</tt> on a group ===
+Performing <tt>ldms_ls -v</tt> or <tt>ldms_ls -l</tt> on a LDMS daemon hosting a group will perform the query on the set representing the group itself as well as iteratively querying the group's members. Example:
  
- > ldms_ls -x sock -p 10000
+ > ldms_ls -h localhost -x sock -p 10000
  s0/sda
  s0/lo
  s0/grp
  
- > ldms_ls -x sock -p 10000 -v s0/lo | grep consistent # only lo for contrast
- s0/lo: consistent, last update: Mon May 20 16:12:03 2019 -0500 [2044us]
- 
- > ldms_ls -x sock -p 10000 -v s0/grp | grep consistent
+ > ldms_ls -h localhost -x sock -p 10000 -v s0/grp | grep consistent
  s0/grp: consistent, last update: Mon May 20 15:44:30 2019 -0500 [511879us]
  s0/lo: consistent, last update: Mon May 20 16:13:16 2019 -0500 [1126us]
  s0/sda: consistent, last update: Mon May 20 16:13:17 2019 -0500 [1176us]
 
-The update time of the group set is the time that the last set has been inserted into the group.
+> ldms_ls -h localhost -x sock -p 10000 -v s0/lo | grep consistent # only query lo set from set group s0
+ s0/lo: consistent, last update: Mon May 20 16:13:23 2019 -0500 [2044us]
+ 
+NOTE: The update time of the group set is the time that the last set was inserted into the group.
 
 === Update / store with set group ===
-The following is an example of aggregator configuration to match-update only the set groups (which subsequently updates their members) with storage policies:
+The following is an example of an aggregator configuration to match-update only the set groups, and their members,  with storage policies:
 
  ### agg.conf
  
  # Producers                                                                                 
- prdcr_add name=s0 host=localhost port=10000 xprt=sock type=active interval=1000000
- prdcr_add name=s1 host=localhost port=10001 xprt=sock type=active interval=1000000
- prdcr_start_regex regex=.*                                                                  
+ prdcr_add name=s0 host=localhost port=10000 xprt=sock type=active interval=30000000
+ prdcr_add name=s1 host=localhost port=10001 xprt=sock type=active interval=30000000
+ prdcr_start_regex regex=.*
+NOTE: interval in this case is the re-connect interval which in this case is set to 30 seconds                                                                  
                                                                                              
  # Stores                                                                                    
  load name=store_csv                                                                         
@@ -310,9 +311,9 @@ The following is an example of aggregator configuration to match-update only the
  updtr_prdcr_add name=u regex=.*                                                             
  updtr_start name=u                                                                          
 
-<tt>ldms_ls</tt> to the aggregator sees all the sets (including groups)
+Performing <tt>ldms_ls</tt> on the LDMS aggregator daemon exposes all the sets (including groups)
 
- > ldms_ls -x sock -p 9000
+ > ldms_ls -h localhost -x sock -p 9000
  s1/sdb
  s1/grp
  s1/eno1
@@ -320,9 +321,9 @@ The following is an example of aggregator configuration to match-update only the
  s0/lo
  s0/grp
 
-<tt>ldms_ls -v</tt> to a group again only query the group and its members:
+Performing <tt>ldms_ls -v</tt> on a LDMS daemon hosting a group again but only querying the group and its members:
 
- > ldms_ls -x sock -p 9000 -v s1/grp | grep consistent
+ > ldms_ls -h localhost -x sock -p 9000 -v s1/grp | grep consistent
  s1/grp: consistent, last update: Mon May 20 15:42:34 2019 -0500 [891643us]
  s1/sdb: consistent, last update: Mon May 20 16:38:38 2019 -0500 [1805us]
  s1/eno1: consistent, last update: Mon May 20 16:38:38 2019 -0500 [1791us]
@@ -353,5 +354,4 @@ The following is an example of the CSV output:
  1558387834.001130,1130,s1,0,0,0,3323647234,2865923,0,0,0,0,0,12898,342875727,1336423,0,0,0,0,0,0
  1558387835.001247,1247,s0,0,0,0,12351337,100967,0,0,0,0,0,0,12351337,100967,0,0,0,0,0,0
  1558387835.001274,1274,s1,0,0,0,3323647298,2865924,0,0,0,0,0,12898,342875727,1336423,0,0,0,0,0,0
-
 
