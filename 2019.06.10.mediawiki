@@ -1,0 +1,2 @@
+* 4.2.2 release
+** Contributing to the code (samplers and stores)
