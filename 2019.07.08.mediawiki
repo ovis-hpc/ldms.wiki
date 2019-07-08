@@ -1,3 +1,4 @@
+* Working on putting together a schedule of content for these meetings
 * Planning a face to face users group meeting (2 days)
 ** Orlando Florida at the University of Central Florida campus
 ** Tentative date ranges (will send doodle to decide)
@@ -12,6 +13,6 @@
 **** Getting started as a developer (hands on)
 **** Installation and both beginner and advanced configuration (hands on)
 **** Data analysis (hands on)
-* Would like user input on dates and agenda
+* Would like user input on dates and agenda for face to face meeting.
 * Need to get tentative head count
 * General questions/comments on anything?
