@@ -1,0 +1,17 @@
+* Planning a face to face users group meeting (2 days)
+** Orlando Florida at the University of Central Florida campus
+** Tentative date ranges (will send doodle to decide)
+*** October 8 - 10, 2019
+*** October 22 - 24, 2019
+** Tentative agenda
+*** First day presentations
+**** User presentations of use, success, failures, needs
+***** Will send out a "call for papers/presentations" by end of July
+**** Developer presentations of current work and future plans
+*** Second day tutorials
+**** Getting started as a developer (hands on)
+**** Installation and both beginner and advanced configuration (hands on)
+**** Data analysis (hands on)
+* Would like user input on dates and agenda
+* Need to get tentative head count
+* General questions/comments on anything?
