@@ -8,7 +8,7 @@
 *** First day presentations
 **** User presentations of use, success, failures, needs
 ***** Will send out a "call for papers/presentations" by end of July
-**** Developer presentations of current work and future plans
+**** Developer presentations of current work and product roadmaps
 *** Second day tutorials
 **** Getting started as a developer (hands on)
 **** Installation and both beginner and advanced configuration (hands on)
