@@ -15,7 +15,10 @@
 **** Installation and both beginner and advanced configuration (hands on)
 **** Data analysis (hands on)
 **** Storage management
-* Would like user input on dates and agenda for face to face meeting.
-* Need to get tentative head count
+** Would like user input on dates and agenda for face to face meeting.
+** Need to get tentative head count
 * General questions/comments on anything?
 ** When will SNL be upgrading to and testing LDMS on CLE 7.0?
+** Jim will send out a doodle poll for dates of F2F
+** Jim will put a tentative agenda for F2F on google docks and send link to mailing list
+*** People should feel free to comment on or add to this document
