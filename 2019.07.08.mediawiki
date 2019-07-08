@@ -9,10 +9,12 @@
 **** User presentations of use, success, failures, needs
 ***** Will send out a "call for papers/presentations" by end of July
 **** Developer presentations of current work and product roadmaps
-*** Second day tutorials
+**** Q&A session
+*** Second day tutorials ideas
 **** Getting started as a developer (hands on)
 **** Installation and both beginner and advanced configuration (hands on)
 **** Data analysis (hands on)
+**** Storage management
 * Would like user input on dates and agenda for face to face meeting.
 * Need to get tentative head count
 * General questions/comments on anything?
