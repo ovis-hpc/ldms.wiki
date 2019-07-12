@@ -6,7 +6,7 @@
 * [Publications and Presentations](https://ovis.ca.sandia.gov/index.php/Publications_and_presentations)
 * [[News|News]]
 * [[Help|Help]]
-## LDMS Documentation (v4 - release candidate 1 (rc1))
+## LDMS v4 Documentation
 ### Basic
 * [[QuickStart|QuickStart-(v4)]]
 * [Hello World Tutorial Video](https://bschwal.github.io)
