@@ -1,4 +1,6 @@
 == 2019 ==
+OVIS/LDMS Users Group to be held in Orlando Florida October 22 - 24, 2019
+
 Release News:
 * ''2019.02.28 - LDMS OVIS-V4.2.1-rc1 Release'' This is the most recent V4 release.
 * ''2019.02.04 - LDMS OVIS-V4.2_Beta Release!'' This is deprecated as of OVIS-V4.2.1-rc1.
