@@ -1,5 +1,5 @@
 == 2019 ==
-OVIS/LDMS Users Group to be held in Orlando Florida October 22 - 24, 2019
+<span style="color:#009000"> OVIS/LDMS Users Group to be held in Orlando Florida October 22 - 24, 2019 </span>
 
 Release News:
 * ''2019.02.28 - LDMS OVIS-V4.2.1-rc1 Release'' This is the most recent V4 release.
