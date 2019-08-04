@@ -1,4 +1,4 @@
-NOTE: If everyone is ok with recording this with zoom, we shall do so and it will be posted.
+<I>NOTE: If everyone is ok with recording this with zoom, we shall do so and it will be posted.</i>
 
 Topics:
 * LDMS job data samplers. Including NEW multi-tenant job sampler!
