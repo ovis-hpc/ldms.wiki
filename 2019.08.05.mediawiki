@@ -1,3 +1,5 @@
+NOTE: If everyone is ok with recording this with zoom, we shall do so and it will be posted.
+
 Topics:
 * LDMS job data samplers. Including NEW multi-tenant job sampler!
 * User's Group Face to Face at <a href=https://www.ucf.edu> University of Central Florida</a> Oct 22-24
