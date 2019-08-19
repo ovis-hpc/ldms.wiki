@@ -2,5 +2,6 @@
 
 Topics:
 * LDMS job data samplers. Including NEW multi-tenant job sampler!
+* [LDMS Job Sampler Presentation (pdf)](resources/LDMS_UG_Meeting_Aug5-19.pdf "LDMS Job  Sampler Presentation (pdf)")
 * User's Group Face to Face at <a href=https://www.ucf.edu> University of Central Florida</a> Oct 22-24
 ** Previous Notes: [[2019.07.21| 2019.07.21]]
