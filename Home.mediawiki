@@ -1,6 +1,6 @@
 __NOTOC__
 
-<b>SAVE THE DATE! [[OVIS/LDMS Users Group | LDMSCON2019]] to be held in Orlando Florida October 22 - 24, 2019</b>
+<b>SAVE THE DATE! [[OVIS/LDMS Users Group | https://sites.google.com/view/LDMSCON2019]] to be held in Orlando Florida October 22 - 24, 2019</b>
 
 == The OVIS High Performance Computing Monitoring, Analysis, and Visualization Project ==
 === What is OVIS? ===
