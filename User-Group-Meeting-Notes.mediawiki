@@ -1,5 +1,5 @@
 === Meeting Notes ===
-* [[2019.08.18]] - LDMSCON2019!
+* [[2019.08.19]] - LDMSCON2019!
 * [[2019.08.05]] - Job Data Samplers
 * [[2019.07.21]] - Data Storage
 * [[2019.07.08]] - Users Group Face to Face planning, questions, and discussion
