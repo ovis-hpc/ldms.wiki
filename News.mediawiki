@@ -2,11 +2,11 @@
 <pre style="color: red;">LDMS Users Group Meeting Conference in Orlando, Florida Oct 22-24. 
 All information at: https://sites.google.com/view/LDMSCON2019</pre>
 
-Release News:
-* ''2019.06.13 - LDMS OVIS-V4.2.3 Release'' This is the latest Official Release!
-* ''2019.02.28 - LDMS OVIS-V4.2.1-rc1 Release'' 
-* ''2019.02.04 - LDMS OVIS-V4.2_Beta Release!'' This is deprecated as of OVIS-V4.2.1-rc1.
-** V3 branches continue to be hosted here, but development on V3 will be limited to bug fixes only.
+* Release News:
+** ''2019.06.13 - LDMS OVIS-V4.2.3 Release'' This is the latest Official Release!
+** ''2019.02.28 - LDMS OVIS-V4.2.1-rc1 Release'' 
+** ''2019.02.04 - LDMS OVIS-V4.2_Beta Release!'' This is deprecated as of OVIS-V4.2.1-rc1.
+*** V3 branches continue to be hosted here, but development on V3 will be limited to bug fixes only.
 
 * Interested in HPC Monitoring and Analysis? <a href="https://sites.google.com/site/hpcmaspa2019">Workshop on Monitoring and Analysis for HPC Systems Plus Applications</a> @ IEEE Cluster 2019 in Sept 2019!
 
