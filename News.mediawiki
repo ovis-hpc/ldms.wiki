@@ -25,3 +25,4 @@ Interested in HPC Monitoring and Analysis?
 
 == 2015 ==
 * [LDMS wins 2015 R&D 100 award](http://www.rd100awards.com/2015-rd-100-award-winners)! [LDMS Video](https://www.youtube.com/watch?v=cRWj_7EfoK4&feature=youtu.be)
+* 2015: ASCR awarded Resilience project [_Holistic Measurement Driven Resilience: Combining Operational Fault and Failure Measurements and Fault Injection for Quantifying Fault Detection and Impact_](http://portal.nersc.gov/project/m888/resilience/)
