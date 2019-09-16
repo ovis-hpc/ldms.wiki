@@ -24,5 +24,5 @@ Interested in HPC Monitoring and Analysis?
 * 2017 ISC High Performance 2017 (ISC) Gauss Award Winner: Diagnosing Performance Variations in HPC Applications Using Machine Learning - using LDMS monitoring data as the basis for Machine Learning-based Performance Diagnosis
 
 == 2015 ==
-* [http://www.rd100awards.com/2015-rd-100-award-winners LDMS wins 2015 R&D 100 award!][https://www.youtube.com/watch?v=cRWj_7EfoK4&feature=youtu.be LDMS Video] 
+* [http://www.rd100awards.com/2015-rd-100-award-winners LDMS wins 2015 R&D 100 award! ]  [https://www.youtube.com/watch?v=cRWj_7EfoK4&feature=youtu.be LDMS Video] 
 * 2015: ASCR awarded Resilience project <i>[http://portal.nersc.gov/project/m888/resilience/ Holistic Measurement Driven Resilience: Combining Operational Fault and Failure Measurements and Fault Injection for Quantifying Fault Detection and Impact]</i>
