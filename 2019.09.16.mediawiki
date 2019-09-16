@@ -1,3 +1,8 @@
 * LDMSCON2019 (CFP, tutorials, agenda)
 ** <a href=https://sites.google.com/view/LDMSCON2019>https://sites.google.com/view/LDMSCON2019</a>
+** Agenda is posted. Highlights:
+*** Short plenaries to kickoff each day -- topics of interest
+*** Day 1: All tutorials. Two track: 1) LDMS v4 basic [Jim] (morning) and advanced  [Jim] (afternoon) (scale and new features) 2) Sampler and Store plugin development [Ann] (morning) and Analysis and Viz [Tom] afternoon
+*** Day 2: User Presentations. One or Two track depending on number of submissions.
+*** Day 3: User Presentations and Interacting with the developers (including new feature requests etc).
 * Analysis, Reporting, and Visualization with numSOS
