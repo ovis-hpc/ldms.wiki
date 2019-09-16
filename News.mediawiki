@@ -1,7 +1,6 @@
 == 2019 ==
-<pre style="color: red;"> LDMS Users Group Meeting Conference in Orlando, Florida Oct 22-24. <br>
-All information is at the website: <br>
-https://sites.google.com/view/LDMSCON2019</pre>
+<pre style="color: red;"> LDMS Users Group Meeting Conference in Orlando, Florida Oct 22-24. 
+All information at: <a href="https://sites.google.com/view/LDMSCON2019"> https://sites.google.com/view/LDMSCON2019</a></pre>
 
 Release News:
 * ''2019.06.13 - LDMS OVIS-V4.2.3 Release'' This is the latest Official Release!
