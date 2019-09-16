@@ -1,5 +1,5 @@
 == 2019 ==
-<pre style="color: red;"> LDMS Users Group Meeting Conference in Orlando, Florida Oct 22-24. 
+<pre style="color: red;">LDMS Users Group Meeting Conference in Orlando, Florida Oct 22-24. 
 All information at: https://sites.google.com/view/LDMSCON2019</pre>
 
 Release News:
