@@ -1,4 +1,10 @@
-==LDMS v4.3_beta release schedule and high level overview of new features==
+== Upcoming LDMSCON2019 users group meeting ==
+* October 22-24, 2019
+* Due to few presentation submissions we are looking at using 3rd day for one-on-one interactions with developers if desired
+** Assistance building, configuring, etc. on site resources
+** Troubleshooting
+** Discussions about v5 plans
+== LDMS v4.3_beta release schedule and high level overview of new features ==
 * LDMS features:
 ** Metric sets are now removed by ldms_set_delete
 ** ldms_xprt_dir now conveys set meta-data information including size, and set_info information
