@@ -1,0 +1,21 @@
+* LDMS features:
+** Metric sets are now removed by ldms_set_delete
+** ldms_xprt_dir now conveys set meta-data information including size, and set_info information
+** libfabrics LDMS transport plugin
+* LDMSD features:
+** ldmsd stream service:
+*** A publish/subscribe service in ldmsd that allows external programs to  send data (events) over an LDMS Transport to ldmsd plugins
+*** Improvements to prdcr performance
+** ldms_ls provides summary set size information as an aid to ldmsd aggregator memory configuration
+* New sampler plugins:
+** SPANK slurm_notifier: a Slurm SPANK plugin that uses ldmsd_stream to notify subscribers (plugins) of job events (e.g. start/stop).
+*** Used by slurm_sampler, papi_sampler, and syspapi_sampler
+** slurm_sampler:
+*** Multi-tenant capable slurm job information sampler
+** slurm_store:
+*** SOS store plugin that converts multi-tenant job information into a form more suitable for analysis
+** PAPI sampler (papi_sampler):
+*** Receives configuration from a job's environment and attaches PAPI events to each process of the job.
+** papi_store:
+** SOS store plugin that converts PAPI job information into a form more suitable for analysis
+** IBM OCC sampler (ibm_occ)
