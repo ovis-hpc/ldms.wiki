@@ -23,7 +23,7 @@
 *** SOS store plugin that converts multi-tenant job information into a form more suitable for analysis
 ** PAPI Job Sampler (papi_sampler):
 *** Collects hardware event counters per-process for all processes of a job
-*** Receives configuration from a job's environment and attaches PAPI events to each process of the job.
+*** Receives configuration from a job's environment the slurm stream
 ** PAPI System Sampler (syspapi_sampler):
 *** Collects hardware event counters per-core, system wide
 *** Uses libpfm for sampling and libpapi for event name to event-mask mapping
