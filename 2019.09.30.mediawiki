@@ -16,6 +16,9 @@
 *** SOS store plugin that converts multi-tenant job information into a form more suitable for analysis
 ** PAPI sampler (papi_sampler):
 *** Receives configuration from a job's environment and attaches PAPI events to each process of the job.
+** PAPI system sampler (syspapi_sampler):
+*** Uses libpfm for sampling (libpapi supplies configuration information associated with PAPI names)
+*** Samples hardware performance counters on a per-core/uncore basis
 ** papi_store:
 ** SOS store plugin that converts PAPI job information into a form more suitable for analysis
 ** IBM OCC sampler (ibm_occ)
