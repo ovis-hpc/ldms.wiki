@@ -20,5 +20,5 @@
 *** Uses libpfm for sampling (libpapi supplies configuration information associated with PAPI names)
 *** Samples hardware performance counters on a per-core/uncore basis
 ** papi_store:
-** SOS store plugin that converts PAPI job information into a form more suitable for analysis
+*** SOS store plugin that converts PAPI job information into a form more suitable for analysis
 ** IBM OCC sampler (ibm_occ)
