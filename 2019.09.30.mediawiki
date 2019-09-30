@@ -1,10 +1,11 @@
+==LDMS v4.3_beta release schedule and high level overview of new features==
 * LDMS features:
 ** Metric sets are now removed by ldms_set_delete
 ** ldms_xprt_dir now conveys set meta-data information including size, and set_info information
 ** libfabrics LDMS transport plugin
 * LDMSD features:
 ** ldmsd stream service:
-*** A publish/subscribe service in ldmsd that allows external programs to  send data (events) over an LDMS Transport to ldmsd plugins
+*** A publish/subscribe service in ldmsd that allows external programs to send data (events) over an LDMS Transport to ldmsd plugins
 *** Improvements to prdcr performance
 ** ldms_ls provides summary set size information as an aid to ldmsd aggregator memory configuration
 * New sampler plugins:
