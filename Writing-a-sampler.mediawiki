@@ -127,9 +127,23 @@ e) Finally, end any transactional information in the base (e.g., the duration of
    
     base_sample_end(base);
 
+=== Term ===
+In <I>term</I> be sure to close any file handles, delete the base, and delete the set, in addition to any other memory you may have allocated in your code
+
+        if (base)
+                base_del(base);
+        if (set)
+                ldms_set_delete(set);
+        set = NULL;
+
+
 == Advanced Topics ==
 === Changing the metrics in a sampler during its lifetime ===
 === Multiple metric sets ===
 === Complex variable types ===
 a) vectors
 b) vectors of sets
+=== Starting/Stopping/Changing Rates of a sampler ===
+=== Robustness ===
+a) multiple calls to config etc
+=== Error handling ===
