@@ -1,7 +1,7 @@
 The easiest way to write a sampler, is to look at an existing one, like meminfo.
 
 == Required Functions ==
-Required functions for all samplers are defined in the ldmsd_sampler struct definition, near the bottom of the file. This defines the specific functions to be called at various points. The _get_plugin_ function returns the struct for this plugin.
+Required functions for all samplers are defined in the ldmsd_sampler struct definition, near the bottom of the file. This defines the specific functions to be called at various points. The <I>get_plugin</I> function returns the struct for this plugin.
 
      static struct ldmsd_sampler meminfo_plugin = {
         .base = {
