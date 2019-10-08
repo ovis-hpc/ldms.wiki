@@ -31,6 +31,7 @@ About the functions:
 * _term_ -- called when the sampler terminates.
 Other:
 * _msglog_ -- wrapper call for logging. Log levels are: LDMSD_LDEBUG, LDMSD_LINFO, LDMSD_LWARNING, LDMSD_LERROR, LDMSD_LCRITICAL, LDMSD_LALL.
+* _SAMP_ -- #define for the sampler name, for convenience (e.g., "meminfo")
 
 
 Some details of interest are described in more detail below.
