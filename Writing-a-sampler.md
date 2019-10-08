@@ -126,3 +126,10 @@ d) Now process the data source to get the values and set them by position:
 e) Finally, end any transactional information in the base (e.g., the duration of the _sample_):
    
     base_sample_end(base);
+
+### Advanced Topics ###
+#### Changing the metrics in a sampler during its lifetime ####
+#### Multiple metric sets ####
+#### Complex variable types ####
+a) vectors
+b) vectors of sets
