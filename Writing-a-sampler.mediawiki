@@ -24,20 +24,20 @@ Required functions for all samplers are defined in the ldmsd_sampler struct defi
 
 
 About the functions:
-* _usage_ - output for the help, which defines the usage.
-* _config_ -- called at configuration. 
-* _sample_ -- the actual sampling
-* _get_set_ -- returns a set. In many cases, a sampler only has a single set, however, this is not a requirement. 
-* _term_ -- called when the sampler terminates.
+* <I>usage</I>_ - output for the help, which defines the usage.
+* <I>config</I> -- called at configuration. 
+* <I>sample</I> -- the actual sampling
+* <I>get_set</I> -- returns a set. In many cases, a sampler only has a single set, however, this is not a requirement. 
+* </I>term</I> -- called when the sampler terminates.
 Other:
-* _msglog_ -- wrapper call for logging. Log levels are: LDMSD_LDEBUG, LDMSD_LINFO, LDMSD_LWARNING, LDMSD_LERROR, LDMSD_LCRITICAL, LDMSD_LALL.
-* _SAMP_ -- #define for the sampler name, for convenience (e.g., "meminfo")
+* <I>msglog</I> -- wrapper call for logging. Log levels are: LDMSD_LDEBUG, LDMSD_LINFO, LDMSD_LWARNING, LDMSD_LERROR, LDMSD_LCRITICAL, LDMSD_LALL.
+* <I>SAMP</I> -- #define for the sampler name, for convenience (e.g., "meminfo")
 
 
 Some details of interest are described in more detail below.
 
 === Config ===
-_Config_ is invoked by the config command. Arguments from the config are passed in the _attr_value_list *avl_. They can be extracted by name, as shown below. av_value returns null if there is no attribute with that name:
+<I>Config</I> is invoked by the config command. Arguments from the config are passed in the <I>attr_value_list *avl</I>. They can be extracted by name, as shown below. av_value returns null if there is no attribute with that name:
        
      value = av_value(avl, "num_metrics");
      if (value)
@@ -45,11 +45,11 @@ _Config_ is invoked by the config command. Arguments from the config are passed 
      else
                 num_metrics = -1;
 
-Certain metrics are common to all samplers, for example _instance_name, producer_name, component_id_. In addition certain items can also be specified to samplers, although they are not metrics, like _schema_. Samplers call various base functions in order to create these metrics or use these values.  _Config_ should call the following function to config the base:
+Certain metrics are common to all samplers, for example <I>instance_name</I>, <I>producer_name</I>, <I>component_id</I>. In addition certain items can also be specified to samplers, although they are not metrics, like <I>schema</I>. Samplers call various base functions in order to create these metrics or use these values.  <I>Config<I> should call the following function to config the base:
     
     base = base_config(avl, SAMP, SAMP, msglog);
 
-You may want to prevent config from being called multiple times if your code is not prepared to handle the implications of the changes in _config_. For example, if your config creates a metricset, then subsequent calls to _config_ on a running sampler, would have to handle the how these changes impact the current metricset, particularly while sampling is occurring. In many, but not all cases, a sampler has only a single metricset, and thus a call to check for the existence of the set at the beginning of config can guard against this scenario:
+You may want to prevent config from being called multiple times if your code is not prepared to handle the implications of the changes in <I>config</I>. For example, if your config creates a metricset, then subsequent calls to <I>config</I> on a running sampler, would have to handle the how these changes impact the current metricset, particularly while sampling is occurring. In many, but not all cases, a sampler has only a single metricset, and thus a call to check for the existence of the set at the beginning of config can guard against this scenario:
     
     if (set) {
                 msglog(LDMSD_LERROR, SAMP ": Set already created.\n");
@@ -57,18 +57,18 @@ You may want to prevent config from being called multiple times if your code is 
              }
 
 === Creating A MetricSet ===
-Generally, a metricset is created by creating the _schema_ and then adding metrics to the _schema_. In many samplers with a well known data source (e.g., _/proc/meminfo_), then, the metricset is created by reading once from the data source to get the names of the metrics and adding them to the _set_.
+Generally, a metricset is created by creating the <I>schema</I> and then adding metrics to the <I>schema</I>. In many samplers with a well known data source (e.g., <I>/proc/meminfo</I>), then, the metricset is created by reading once from the data source to get the names of the metrics and adding them to the <I>set</I>.
 
 The process proceeds as follows:
 
-a) Create the _schema_ from the _base_. This will also add the base metrics to the schema:
+a) Create the <I>schema</I> from the <I>base</I>. This will also add the base metrics to the schema:
 
     schema = base_schema_new(base);
     metric_offset = ldms_schema_metric_count_get(schema);
 
-The last call will tell you how many metrics were added from the _base_. In some cases this may be a useful number to retain, in case you later add values to the metricset based on their position in the _schema_ (we will see this in the sample example below).
+The last call will tell you how many metrics were added from the <I>base</I>. In some cases this may be a useful number to retain, in case you later add values to the metricset based on their position in the <I>schema</I> (we will see this in the sample example below)
 
-b) Open the data source, obtain the metric names, and add them to the _schema_, including their type:
+b) Open the data source, obtain the metric names, and add them to the <I>schema</I>, including their type:
      
     mf = fopen(procfile, "r");
     do {
@@ -87,15 +87,15 @@ b) Open the data source, obtain the metric names, and add them to the _schema_, 
                     goto err;
             }
         } while (s);
-If _ldms_schema_metric_add_ fails, it will return -1. Otherwise, it will return the positional number of the added metric.
+If <I>ldms_schema_metric_add</I> fails, it will return -1. Otherwise, it will return the positional number of the added metric.
 
-c) Once all the metrics have been added, get the _set_:
+c) Once all the metrics have been added, get the <I>set</I>:
  set = base_set_new(base);
 
 
 === Sample ===
 
-The _sample_ function adds values to the metrics in the set. In addition, some values will been need to be obtained and set for the _base_, for example, the timestamp of the set.
+The <I>sample</I> function adds values to the metrics in the set. In addition, some values will been need to be obtained and set for the <I>base</I>, for example, the timestamp of the set.
 
 a) We first check to make sure we still have a set:
 
@@ -104,7 +104,7 @@ a) We first check to make sure we still have a set:
                 return EINVAL;
               }
 
-b) Next, make the call for the any sample-related activities in the _base_ (e.g., timestamp of the set):
+b) Next, make the call for the any sample-related activities in the <I>base</I> (e.g., timestamp of the set):
 
     base_sample_begin(base);
 
@@ -123,7 +123,7 @@ d) Now process the data source to get the values and set them by position:
             metric_no++;
         } while (s);
 
-e) Finally, end any transactional information in the base (e.g., the duration of the _sample_):
+e) Finally, end any transactional information in the base (e.g., the duration of the <I>sample</I>):
    
     base_sample_end(base);
 
