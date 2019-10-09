@@ -142,7 +142,7 @@ In <I>term</I> be sure to close any file handles, delete the base, and delete th
         set = NULL;
 
 == Directory and Supporting files ==
-Contributed samplers go under the <I>contrib</I> directory in their own directory, as described in [[Contributing]]
+Contributed samplers go under the <I>contrib</I> directory in their own directory, as described in [[Contributing]]. Include not only the sampler, but also the Makefile.am, and the man page for the sampler.
 
 == Advanced Topics ==
 === Changing the metrics in a sampler during its lifetime ===
