@@ -148,6 +148,8 @@ A per-sampler directory structure is also in work for the main-line samplers.
 == Advanced Topics ==
 === Changing the metrics in a sampler during its lifetime ===
 === Multiple metric sets ===
+a) creating
+b) reading and storing
 === Complex variable types ===
 a) vectors
 b) vectors of sets
