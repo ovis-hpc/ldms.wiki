@@ -141,7 +141,8 @@ In <I>term</I> be sure to close any file handles, delete the base, and delete th
                 ldms_set_delete(set);
         set = NULL;
 
-== Documentation ==
+== Directory and Supporting files ==
+Contributed samplers go under the <I>contrib</I> directory in their own directory, as described in
 
 == Advanced Topics ==
 === Changing the metrics in a sampler during its lifetime ===
