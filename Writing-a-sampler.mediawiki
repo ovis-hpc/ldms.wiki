@@ -141,6 +141,7 @@ In <I>term</I> be sure to close any file handles, delete the base, and delete th
                 ldms_set_delete(set);
         set = NULL;
 
+== Documentation ==
 
 == Advanced Topics ==
 === Changing the metrics in a sampler during its lifetime ===
