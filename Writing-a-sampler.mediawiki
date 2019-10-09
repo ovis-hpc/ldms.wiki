@@ -144,6 +144,7 @@ In <I>term</I> be sure to close any file handles, delete the base, and delete th
 == Directory and Supporting files ==
 Contributed samplers go under the <I>contrib</I> directory in their own directory, as described in [[Contributing]]. Include not only the sampler, but also the Makefile.am, and the man page for the sampler.
 
+A per-sampler directory structure is also in work for the main-line samplers.
 == Advanced Topics ==
 === Changing the metrics in a sampler during its lifetime ===
 === Multiple metric sets ===
