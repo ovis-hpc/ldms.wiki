@@ -45,7 +45,7 @@ Some details of interest are described in more detail below.
      else
                 num_metrics = -1;
 
-Certain metrics are common to all samplers, for example <I>instance_name</I>, <I>producer_name</I>, <I>component_id</I>. In addition certain items can also be specified to samplers, although they are not metrics, like <I>schema</I>. Samplers call various base functions in order to create these metrics or use these values.  <I>Config<I> should call the following function to config the base:
+Certain metrics are common to all samplers, for example <I>instance_name</I>, <I>producer_name</I>, <I>component_id</I>. In addition certain items can also be specified to samplers, although they are not metrics, like <I>schema</I>. Samplers call various base functions in order to create these metrics or use these values.  <I>Config</I> should call the following function to config the base:
     
     base = base_config(avl, SAMP, SAMP, msglog);
 
