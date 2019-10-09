@@ -132,6 +132,8 @@ e) Finally, end any transactional information in the base (e.g., the duration of
 
     return  "config name=" SAMP BASE_CONFIG_USAGE;
 
+TODO: add how to view usage, other than looking at the source
+
 === Term ===
 In <I>term</I> be sure to close any file handles, delete the base, and delete the set, in addition to any other memory you may have allocated in your code
 
