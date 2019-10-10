@@ -128,7 +128,7 @@ e) Finally, end any transactional information in the base (e.g., the duration of
    
     base_sample_end(base);
 
-=== Usage ===
+==== Usage ====
 <I>usage</I> returns information on the configuration of a sampler. Be sure to include the macro providing information on the base usage, even if you have no other additional configuration arguments:
 
     return  "config name=" SAMP BASE_CONFIG_USAGE;
