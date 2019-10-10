@@ -1,6 +1,7 @@
+== Basics ==
 The easiest way to write a sampler, is to look at an existing one, like meminfo.
 
-== Required Functions ==
+=== Required Functions ===
 Required functions for all samplers are defined in the ldmsd_sampler struct definition, near the bottom of the file. This defines the specific functions to be called at various points. The <I>get_plugin</I> function returns the struct for this plugin.
 
      static struct ldmsd_sampler meminfo_plugin = {
@@ -36,7 +37,7 @@ Other:
 
 Some details of interest are described in more detail below.
 
-=== Config ===
+==== Config ====
 <I>Config</I> is invoked by the config command. Arguments from the config are passed in the <I>attr_value_list *avl</I>. They can be extracted by name, as shown below. av_value returns null if there is no attribute with that name:
        
      value = av_value(avl, "num_metrics");
@@ -93,7 +94,7 @@ c) Once all the metrics have been added, get the <I>set</I>:
  set = base_set_new(base);
 
 
-=== Sample ===
+==== Sample ====
 
 The <I>sample</I> function adds values to the metrics in the set. In addition, some values will been need to be obtained and set for the <I>base</I>, for example, the timestamp of the set.
 
@@ -134,7 +135,7 @@ e) Finally, end any transactional information in the base (e.g., the duration of
 
 TODO: add how to view usage, other than looking at the source
 
-=== Term ===
+==== Term ====
 In <I>term</I> be sure to close any file handles, delete the base, and delete the set, in addition to any other memory you may have allocated in your code
 
         if (base)
