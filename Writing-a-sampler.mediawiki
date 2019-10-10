@@ -150,7 +150,7 @@ Contributed samplers go under the <I>contrib</I> directory in their own director
 A per-sampler directory structure is also in work for the main-line samplers.
 == Advanced Topics ==
 === Multiple metric sets ===
-<I>test_sampler</I> is a sampler that supports creation of multiple sets, with either the same or different schema, in the same sampler. This sampler keeps a list of schema and a list of sets.
+<I>test_sampler</I> is a sampler that supports creation of multiple sets, with either the same or different schema, in the same sampler. This sampler keeps a list of schema and a list of sets and the set list is iterated through in the sample function.
 
 Its simplest form is triggered by a parameter <I>action=default</I> which creates one or more sets of the same schema with some default variables.
 
@@ -193,6 +193,58 @@ Querying:
     test1          set_0                       CL     488    136  22398  22398 -rwxrwxrwx 1570721297.355650          0.000000 "updt_hint_us"="1000000:" 
     -------------- ------------------------ ------ ------ ------ ------ ------ ---------- ----------------- ----------------- --------
     Total Sets: 2, Meta Data (kB): 0.98, Data (kB) 0.27, Memory (kB): 1.25
+
+
+In a more complex form, you can define the schema for each set to be different:
+
+Configuring:
+
+    config name=test_sampler action=add_schema schema=test1  num_metrics=10                                                             
+    config name=test_sampler action=add_set schema=test1 instance=localhost9/test_sampler component_id=9 push=1 producer=localhost9 jobid=666                                                                                                                               
+    config name=test_sampler action=add_schema schema=test2 num_metrics=9                                                                    
+    config name=test_sampler action=add_set schema=test2 instance=localhost10/test_sampler component_id=10 push=1 producer=localhost10 jobid=666   
+    start name=test_sampler interval=1000000   
+
+Querying:
+
+    XXXX> ldms_ls -x sock -p 61101 -a ovis -A conf=/tmp/secret -l
+    localhost10/test_sampler: consistent, last update: Thu Oct 10 10:00:46 2019 -0600 [790147us] 
+    M u64        component_id                               10
+    D u64        job_id                                     666
+    D u64        metric_0                                   5
+    D u64        metric_1                                   5
+    D u64        metric_2                                   5
+    D u64        metric_3                                   5
+    D u64        metric_4                                   5
+    D u64        metric_5                                   5
+    D u64        metric_6                                   5
+    D u64        metric_7                                   5
+    D u64        metric_8                                   5
+    
+    localhost9/test_sampler: consistent, last update: Thu Oct 10 10:00:46 2019 -0600 [790149us] 
+    M u64        component_id                               9
+    D u64        job_id                                     666
+    D u64        metric_0                                   5
+    D u64        metric_1                                   5
+    D u64        metric_2                                   5
+    D u64        metric_3                                   5
+    D u64        metric_4                                   5
+    D u64        metric_5                                   5
+    D u64        metric_6                                   5
+    D u64        metric_7                                   5
+    D u64        metric_8                                   5
+    D u64        metric_9                                   5
+
+Querying:
+    XXXX> ldms_ls -x sock -p 61101 -a ovis -A conf=/tmp/secret -v
+    Schema         Instance                 Flags  Msize  Dsize  UID    GID    Perm       Update            Duration          Info    
+    -------------- ------------------------ ------ ------ ------ ------ ------ ---------- ----------------- ----------------- --------
+    test1          localhost9/test_sampler     CL     592    144  22398  22398 -rwxrwxrwx 1570723250.794460          0.000001 "updt_hint_us"="1000000:" 
+    test2          localhost10/test_sampler    CL     560    136  22398  22398 -rwxrwxrwx 1570723250.794458          0.000003 "updt_hint_us"="1000000:" 
+    -------------- ------------------------ ------ ------ ------ ------ ------ ---------- ----------------- ----------------- --------
+    Total Sets: 2, Meta Data (kB): 1.15, Data (kB) 0.28, Memory (kB): 1.43
+                                                                                                                      
+
 
 
 
