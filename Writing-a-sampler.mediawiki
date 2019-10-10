@@ -28,7 +28,7 @@ About the functions:
 * <I>usage</I>_ - output for the help, which defines the usage.
 * <I>config</I> -- called at configuration. 
 * <I>sample</I> -- the actual sampling
-* <I>get_set</I> -- returns a set. In many cases, a sampler only has a single set, however, this is not a requirement. 
+* <I>get_set</I> -- returns a set. In many cases, a sampler only has a single set, however, this is not a requirement. TODO: is this a required function anymore?
 * </I>term</I> -- called when the sampler terminates.
 Other:
 * <I>msglog</I> -- wrapper call for logging. Log levels are: LDMSD_LDEBUG, LDMSD_LINFO, LDMSD_LWARNING, LDMSD_LERROR, LDMSD_LCRITICAL, LDMSD_LALL.
@@ -149,13 +149,55 @@ Contributed samplers go under the <I>contrib</I> directory in their own director
 
 A per-sampler directory structure is also in work for the main-line samplers.
 == Advanced Topics ==
-=== Changing the metrics in a sampler during its lifetime ===
 === Multiple metric sets ===
-a) creating
-b) reading and storing
+<I>test_sampler</I> is a sampler that supports creation of multiple sets, with either the same or different schema, in the same sampler. This sampler keeps a list of schema and a list of sets.
+
+Its simplest form is triggered by a parameter <I>action=default</I> which creates one or more sets of the same schema with some default variables:
+
+    config name=test_sampler producer=localhost1 action=default schema=test1 num_sets=2 component_id=1
+    start name=test_sampler interval=1000000  
+
+    > ldms_ls -x sock -p 61101 -a ovis -A conf=/tmp/gentile/ldmstest/3485/run/ldmsd/secret -l
+    set_0: consistent, last update: Thu Oct 10 09:28:07 2019 -0600 [345791us] 
+    D u64        metric_0                                   0
+    D u64        metric_1                                   1
+    D u64        metric_2                                   2
+    D u64        metric_3                                   3
+    D u64        metric_4                                   4
+    D u64        metric_5                                   5
+    D u64        metric_6                                   6
+    D u64        metric_7                                   7
+    D u64        metric_8                                   8
+    D u64        metric_9                                   9
+    
+    set_1: consistent, last update: Thu Oct 10 09:28:07 2019 -0600 [345790us] 
+    D u64        metric_0                                   0
+    D u64        metric_1                                   1
+    D u64        metric_2                                   2
+    D u64        metric_3                                   3
+    D u64        metric_4                                   4
+    D u64        metric_5                                   5
+    D u64        metric_6                                   6
+    D u64        metric_7                                   7
+    D u64        metric_8                                   8
+    D u64        metric_9                                   9
+    
+    > ldms_ls -x sock -p 61101 -a ovis -A conf=/tmp/gentile/ldmstest/3485/run/ldmsd/secret -v
+    Schema         Instance                 Flags  Msize  Dsize  UID    GID    Perm       Update            Duration          Info    
+    -------------- ------------------------ ------ ------ ------ ------ ------ ---------- ----------------- ----------------- --------
+    test1          set_1                       CL     488    136  22398  22398 -rwxrwxrwx 1570721297.355649              0.000002 "updt_hint_us"="1000000:" 
+    test1          set_0                       CL     488    136  22398  22398 -rwxrwxrwx 1570721297.355650          0.000000 "updt_hint_us"="1000000:" 
+    -------------- ------------------------ ------ ------ ------ ------ ------ ---------- ----------------- ----------------- --------
+    Total Sets: 2, Meta Data (kB): 0.98, Data (kB) 0.27, Memory (kB): 1.25
+
+
+
+TODO: what is set_array for?
+=== Multiples of the same sampler ===
 === Complex variable types ===
 a) vectors
 b) vectors of sets
+=== Changing the metrics in a sampler during its lifetime ===
 === Starting/Stopping/Changing Rates of a sampler ===
 === Robustness ===
 a) multiple calls to config etc
