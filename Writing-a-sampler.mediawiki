@@ -159,7 +159,8 @@ Configuring:
     start name=test_sampler interval=1000000  
 
 Querying:
-    ldms_ls -x sock -p 61101 -a ovis -A conf=/tmp/secret -l
+    
+    XXXX> ldms_ls -x sock -p 61101 -a ovis -A conf=/tmp/secret -l
     set_0: consistent, last update: Thu Oct 10 09:28:07 2019 -0600 [345791us] 
     D u64        metric_0                                   0
     D u64        metric_1                                   1
