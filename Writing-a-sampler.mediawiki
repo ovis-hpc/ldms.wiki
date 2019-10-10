@@ -57,7 +57,7 @@ You may want to prevent config from being called multiple times if your code is 
                 return EINVAL;
              }
 
-=== Creating A MetricSet ===
+==== Creating A MetricSet ====
 Generally, a metricset is created by creating the <I>schema</I> and then adding metrics to the <I>schema</I>. In many samplers with a well known data source (e.g., <I>/proc/meminfo</I>), then, the metricset is created by reading once from the data source to get the names of the metrics and adding them to the <I>set</I>.
 
 The process proceeds as follows:
