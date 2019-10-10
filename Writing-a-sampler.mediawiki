@@ -241,7 +241,7 @@ Querying:
     D u64        metric_9                                   5
 
 Querying:
-    
+
     
     XXXX> ldms_ls -x sock -p 61101 -a ovis -A conf=/tmp/secret -v
     Schema         Instance                 Flags  Msize  Dsize  UID    GID    Perm       Update            Duration          Info    
@@ -252,10 +252,8 @@ Querying:
     Total Sets: 2, Meta Data (kB): 1.15, Data (kB) 0.28, Memory (kB): 1.43
                                                                                                                       
 
+<!-- TODO: what is set_array for? -->
 
-
-
-TODO: what is set_array for?
 === Multiples of the same sampler ===
 === Complex variable types ===
 a) vectors
