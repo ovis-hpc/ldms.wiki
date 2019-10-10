@@ -155,6 +155,8 @@ A per-sampler directory structure is also in work for the main-line samplers.
 === Multiple metric sets ===
 <I>test_sampler</I> is a sampler that supports creation of multiple sets, with either the same or different schema, in the same sampler. This sampler keeps a list of schema and a list of sets and the set list is iterated through in the sample function.
 
+The sets have different instance names and separate metadata. From the point of view of ldms_ls or the store these are no different than if the sets came from different samplers.
+
 Its simplest form is triggered by a parameter <I>action=default</I> which creates one or more sets of the same schema with some default variables.
 
 Configuring:
@@ -251,7 +253,7 @@ Querying:
     -------------- ------------------------ ------ ------ ------ ------ ------ ---------- ----------------- ----------------- --------
     Total Sets: 2, Meta Data (kB): 1.15, Data (kB) 0.28, Memory (kB): 1.43
                                                                                                                       
-
+TODO: get_set?
 <!-- TODO: what is set_array for? -->
 
 === Multiples of the same sampler ===
