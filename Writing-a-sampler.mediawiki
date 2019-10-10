@@ -71,7 +71,8 @@ a) Create the <I>schema</I> from the <I>base</I>. This will also add the base me
 The last call will tell you how many metrics were added from the <I>base</I>. In some cases this may be a useful number to retain, in case you later add values to the metricset based on their position in the <I>schema</I> (we will see this in the sample example below)
 
 b) Open the data source, obtain the metric names, and add them to the <I>schema</I>, including their type:
-     
+  
+       
     mf = fopen(procfile, "r");
     do {
             s = fgets(lbuf, sizeof(lbuf), mf);
