@@ -115,6 +115,7 @@ c) In this case, we will add values by position, so use the index taking into ac
 
 d) Now process the data source to get the values and set them by position:
 
+    
     fseek(mf, 0, SEEK_SET);
     do {
             s = fgets(lbuf, sizeof(lbuf), mf);
