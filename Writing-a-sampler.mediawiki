@@ -171,7 +171,7 @@ Querying:
     D u64        metric_7                                   7
     D u64        metric_8                                   8
     D u64        metric_9                                   9
-    
+       
     set_1: consistent, last update: Thu Oct 10 09:28:07 2019 -0600 [345790us] 
     D u64        metric_0                                   0
     D u64        metric_1                                   1
