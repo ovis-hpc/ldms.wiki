@@ -83,7 +83,7 @@ b) Open the data source, obtain the metric names, and add them to the <I>schema<
             i = strlen(metric_name);
             if (i && metric_name[i-1] == ':')
                     metric_name[i-1] = '\0';
-
+    
             rc = ldms_schema_metric_add(schema, metric_name, LDMS_V_U64);
             if (rc < 0) {
                     rc = ENOMEM;
