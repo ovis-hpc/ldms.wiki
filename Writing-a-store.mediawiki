@@ -42,6 +42,14 @@ Other:
 
 Some details of interest are described in more detail below.
 
+=== Config ===
+=== Creating a store ===
+=== Store ===
+=== Open ===
+=== Close ===
+=== Flush ===
+=== Usage ===
+=== Term ===
 
 == Directory and Supporting Files ==
 == Advanced Topics ==
