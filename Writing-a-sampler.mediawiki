@@ -260,9 +260,7 @@ TODO: get_set?
 <!-- TODO: what is set_array for? -->
 
 === Multiples of the same sampler ===
-=== Complex variable types ===
-a) vectors
-b) vectors of sets
+TODO: is this supported or not until 5?
 === Changing the metrics in a sampler during its lifetime ===
 === Starting/Stopping/Changing Rates of a sampler ===
 === Robustness and Error Handling ===
