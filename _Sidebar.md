@@ -26,6 +26,7 @@
 #### Adding to the code base
  * [[Contributing|Contributing]]
  * [[Writing a sampler| Writing-a-sampler]]
+ * [[Writing a store| Writing-a-store]]
 #### Misc
  * [[Migration checklist v3 -> v4| MigrationChecklist-v3-to-v4]]
  * [[FAQ|FAQ (v4)]]
