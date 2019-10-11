@@ -262,7 +262,13 @@ a) vectors
 b) vectors of sets
 === Changing the metrics in a sampler during its lifetime ===
 === Starting/Stopping/Changing Rates of a sampler ===
-=== Robustness ===
-a) multiple calls to config etc
-=== Error handling ===
+=== Robustness and Error Handling ===
+a) <I>config</I> -- Multiple calls to <I>config</I> are possible, and, possibly, even desirable. In these cases, different actions in configuration are typically distinguished by including an <I>action</I> parameter in the config line. Examples include the case above where multiple schema and sets are supported by the sampler; another case is in samplers with performance counters which may have one config line that specifies one or more performance counters to be set and another config line to finalize the set once all the performance counters have been set.
+
+In many cases, once the set has been established, you no longer want to change the configuration. A common methodology in these cases is to check for the existence of the set in the <I>config</I>, and return an error if the set exists.
+
+TODO: A non-zero return code from <I> will...
+
+b) <I>sample</I> -- sample is called repeatedly. A non-zero return code from sample will stop the sampler. If an error case may be temporary or may be a case for only some of the variables in the set, a common methodology is to return 0, even in these cases.
+
 === Job Data ===
