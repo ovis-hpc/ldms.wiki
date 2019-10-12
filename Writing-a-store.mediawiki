@@ -49,7 +49,7 @@ Some details of interest are described in more detail below.
     char *value;
     value = av_value(avl, "path");
     if (!value)
-	    goto err;
+        goto err;
     
 You may want to prevent config from being called multiple times if your code is not prepared to handle the implications of the changes in <I>config</I>. For example, if your config creates a file, then subsequent calls to <I>config</I> on a running sampler, would have to handle the how these changes impact the current file, particularly while storing is occurring. 
 
