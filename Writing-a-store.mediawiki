@@ -41,19 +41,32 @@ Other:
 
 
 Some details of interest are described in more detail below.
-==== Implementation Considerations ====
-* rollover - stores that write to files can result in large files. Features like rollover can limit file sizes and enable easier determination of files of interest. Log management capabilities such as <I>logrotate</I> could handle some issues, however, for sufficiently large files the copy of log rotate can be time intensive and a file handle swap can invalidate the open file handle of the store, so it may be more efficient to do the file management directly in the store (many of the stores do this).
-* performance - A variety of considerations around write performance, affect on ldmsd daemons, open file handles are discussed at [[Configuration-Considerations-and-Best-Practices-(v4)]]
-==== Headerfiles ====
+
 ==== Config ====
+<I>Config</I> is invoked by the config command. Arguments from the config are passed in the <I>attr_value_list *avl</I>. They can be extracted by name, as shown below. av_value returns null if there is no attribute with that name:
+       
+    char *value;
+    value = av_value(avl, "path");
+    if (!value)
+	    goto err;
+    
+You may want to prevent config from being called multiple times if your code is not prepared to handle the implications of the changes in <I>config</I>. For example, if your config creates a file, then subsequent calls to <I>config</I> on a running sampler, would have to handle the how these changes impact the current file, particularly while storing is occurring. 
+
+At the time of <I>config</I> information about the sets to be stored is unknown.
+
+==== Open ====
+<I>open</I> on a store is called
+
 ==== Creating a store ====
 ==== Store ====
-==== Open ====
 ==== Close ====
 ==== Flush ====
 ==== Usage ====
 ==== Term ====
-
+=== Implementation Considerations ===
+* rollover - stores that write to files can result in large files. Features like rollover can limit file sizes and enable easier determination of files of interest. Log management capabilities such as <I>logrotate</I> could handle some issues, however, for sufficiently large files the copy of log rotate can be time intensive and a file handle swap can invalidate the open file handle of the store, so it may be more efficient to do the file management directly in the store (many of the stores do this).
+* performance - A variety of considerations around write performance, affect on ldmsd daemons, open file handles are discussed at [[Configuration-Considerations-and-Best-Practices-(v4)]]
+=== Headerfiles and Utilities ===
 
 == Directory and Supporting Files ==
 == Advanced Topics ==
