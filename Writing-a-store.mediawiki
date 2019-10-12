@@ -92,8 +92,13 @@ c) iterate through the metrics, check the type to write the value correctly
 ==== Flush ====
 ==== Usage ====
 ==== Term ====
-=== Implementation Considerations ===
-* While samplers might frequently have only a single set, it is far more common that store_plugins will have multiple targets to which they are storing. The store_plugin may define a way to store (e.g., csv files) for a variety of sets or even for variables within a set. Thus, more bookkeeping may be required for a store_plugin.
+
+=== Multiple Storage Targets ===
+While samplers might frequently have only a single set, it is far more common that store_plugins will have multiple targets to which they are storing. The store_plugin may define a way to store (e.g., csv files) for a variety of sets (or schema) or even for variables within a set. Thus, more bookkeeping may be required for a store_plugin. A typical construction is that a store_plugin has an array/list of each schema and its associated target.
+
+Typically two types of locks are needed in implementing a store. One is for configuration changes and possibly related changes, such as maintaining the array of schema and targets. The other is a per-target lock, which is used when writing to a store and changes like rolling over a store.
+
+=== Other implementation considerations ===
 * The metric_sets have a single timestamp for a group of variables. This can facilitate analysis. The store can split up, or further process, the variables as desired.
 * rollover - stores that write to files can result in large files. Features like rollover can limit file sizes and enable easier determination of files of interest. Log management capabilities such as <I>logrotate</I> could handle some issues, however, for sufficiently large files the copy of log rotate can be time intensive and a file handle swap can invalidate the open file handle of the store, so it may be more efficient to do the file management directly in the store (many of the stores do this).
 * performance - A variety of considerations around write performance, affect on ldmsd daemons, open file handles are discussed at [[Configuration-Considerations-and-Best-Practices-(v4)]]
