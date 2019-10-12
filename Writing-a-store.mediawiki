@@ -32,10 +32,10 @@ About the functions:
 * <I>config</I> -- called at configuration. 
 * <I>store</I> -- the actual storing
 * <I>get_context</I> -- TODO
-* </I>term</I> -- called when the store plugin terminates.
-* </I>open</I> -- individual stores (e.g., csv files) have the option of opening on demand. You might do open/close on demand if you want to temporarily close or remove a store
-* </I>close</I> -- individual stores (e.g., csv files) have the option of closing on demand.
-* </I>flush</I> -- individual stores (e.g., csv files) have the option of flushing on demand. You might choose to do this if you have been relying on system buffering to flush, but you want to trigger a flush in order to ensure that the data is written to the store.
+* <I>term</I> -- called when the store plugin terminates.
+* <I>open</I> -- individual stores (e.g., csv files) have the option of opening on demand. You might do open/close on demand if you want to temporarily close or remove a store
+* <I>close</I> -- individual stores (e.g., csv files) have the option of closing on demand.
+* <I>flush</I> -- individual stores (e.g., csv files) have the option of flushing on demand. You might choose to do this if you have been relying on system buffering to flush, but you want to trigger a flush in order to ensure that the data is written to the store.
 Other:
 * <I>msglog</I> -- wrapper call for logging. Log levels are: LDMSD_LDEBUG, LDMSD_LINFO, LDMSD_LWARNING, LDMSD_LERROR, LDMSD_LCRITICAL, LDMSD_LALL.
 * <I>SAMP</I> -- #define for the store plugin name, for convenience (e.g., "meminfo"); not used for csv, but could be.
