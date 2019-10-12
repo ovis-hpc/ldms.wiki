@@ -1,8 +1,10 @@
 Under construction
 
-The easiest way to write a store, is to look at an existing one, like store_flatfile.
+The easiest way to write a store_pugin, is to look at an existing one, like store_flatfile.
 == Basics ==
 Required functions for all samplers are defined in the ldmsd_store struct definition, near the bottom of the file. This defines the specific functions to be called at various points. The get_plugin function returns the struct for this plugin.
+
+While samplers might frequently have only a single set, it is far more common that store_plugins will have multiple targets to which they are storing. The store_plugin may define a way to store (e.g., csv files) for a variety of sets or even for variables within a set. Thus, more bookkeeping may be required for a store_plugin.
 === Required Functions ===
 
      .base = {
@@ -55,7 +57,7 @@ You may want to prevent config from being called multiple times if your code is 
 At the time of <I>config</I> information about the sets to be stored is unknown.
 
 ==== Open ====
-<I>open</I> on a store is called
+<I>open</I> on a store is called when the
 
 ==== Creating a store ====
 ==== Store ====
