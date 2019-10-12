@@ -61,6 +61,33 @@ At the time of <I>config</I> information about the sets to be stored is unknown.
 At this point, the schema name is known, and, via the metric_list, the metric names and types, however if there is an array, the size is not known. This limits the ability to make some headers at this point. Only at the <I>store</I> call are the values, and hence the number of values in an array, are known.
 
 ==== Store ====
+<I>store</I> is handed as parameters the store_handle, the set, and an array of metric indicies with the length of that array.
+
+a) Only at the <I>store</I> call are the values, and hence the number of values in an array, are known. Thus some stores (e.g., store_csv) which print a header do so at this point.
+
+a) get the timestamp for the set
+
+    ldms_transaction_timestamp_get(set);
+
+b) get the name of the producer
+
+    pname = ldms_set_producer_name_get(set);
+
+c) iterate through the metrics, check the type to write the value correctly
+
+    for (i = 0; i != metric_count; i++) {
+            enum ldms_value_type metric_type = ldms_metric_type_get(set, metric_array[i]);
+            //use same formats as ldms_ls                                                                                                               
+            switch (metric_type){
+                    case LDMS_V_U64:
+                        rc = fprintf(s_handle->file, ",%"PRIu64,
+                                        ldms_metric_get_u64(set, metric_array[i]));
+                        if (rc < 0)
+                                msglog(LDMSD_LERROR, PNAME ": Error %d writing to '%s'\n",
+                                                rc, s_handle->path);
+                        break;
+
+
 ==== Close ====
 ==== Flush ====
 ==== Usage ====
