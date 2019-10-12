@@ -57,7 +57,9 @@ You may want to prevent config from being called multiple times if your code is 
 At the time of <I>config</I> information about the sets to be stored is unknown.
 
 ==== Open ====
-<I>open</I> on a store is called when the
+<I>open</I> on a store is called (roughly) when the store_group's store_handle is null, which is when the store_group is started or when stores in the group are explicitly closed. So in many cases, the open may only be called once.
+
+At this point, the schema name is known, and, via the metric_list, the metric names and types, however if there is an array, the size is not known. This limits the ability to make some headers at this point. Only at the <I>store</I> call are the values, and hence the number of values in an array, is known.
 
 ==== Creating a store ====
 ==== Store ====
