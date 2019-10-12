@@ -53,5 +53,8 @@ Some details of interest are described in more detail below.
 
 == Directory and Supporting Files ==
 == Advanced Topics ==
+=== Features to consider ===
+Various items to keep in mind when writing store plugins
+* A variety of considerations around write performance, affect on ldmsd daemons, open file handles are discussed at [[Configuration-Considerations-and-Best-Practices-%28v4%29]]
 === New Sets/Schemas After the Store Startup ===
 === Changing Schemas and Meta Data Generation Numbers ===
