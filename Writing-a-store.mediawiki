@@ -43,7 +43,7 @@ Other:
 Some details of interest are described in more detail below.
 ==== Implementation Considerations ====
 * rollover - stores that write to files can result in large files. Features like rollover can limit file sizes and enable easier determination of files of interest. Log management capabilities such as <I>logrotate</I> could handle some issues, however, for sufficiently large files the copy of log rotate can be time intensive and a file handle swap can invalidate the open file handle of the store, so it may be more efficient to do the file management directly in the store (many of the stores do this).
-* performance - A variety of considerations around write performance, affect on ldmsd daemons, open file handles are discussed at [[Configuration-Considerations-and-Best-Practices-%28v4%29]]
+* performance - A variety of considerations around write performance, affect on ldmsd daemons, open file handles are discussed at [[Configuration-Considerations-and-Best-Practices-(v4)]]
 ==== Headerfiles ====
 ==== Config ====
 ==== Creating a store ====
