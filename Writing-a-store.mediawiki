@@ -57,6 +57,8 @@ You may want to prevent config from being called multiple times if your code is 
 
 At the time of <I>config</I> information about the sets to be stored is unknown.
 
+TODO: a non-zero return all from <I>config</I> will...
+
 ==== Open ====
 <I>open</I> on a store is called (roughly) when the store_group's store_handle is null, which is when the store_group is started or when the store_group is explicitly closed. So in many cases, the open may only be called once.
 
@@ -67,15 +69,15 @@ At this point, the schema name is known, and, via the metric_list, the metric na
 
 a) Only at the <I>store</I> call are the values, and hence the number of values in an array, are known. Thus some stores (e.g., store_csv) which print a header do so at this point.
 
-a) get the timestamp for the set
+b) get the timestamp for the set
 
     ldms_transaction_timestamp_get(set);
 
-b) get the name of the producer
+c) get the name of the producer
 
     pname = ldms_set_producer_name_get(set);
 
-c) iterate through the metrics, check the type to write the value correctly
+d) iterate through the metrics, check the type to write the value correctly
 
     for (i = 0; i != metric_count; i++) {
             enum ldms_value_type metric_type = ldms_metric_type_get(set, metric_array[i]);
@@ -89,6 +91,7 @@ c) iterate through the metrics, check the type to write the value correctly
                                                 rc, s_handle->path);
                         break;
 
+TODO: a non-zero return all from <I>store</I> will...
 
 ==== Close ====
 <I>close</I> can be used to close a store, for example closing a file handle. Closing a store manually, does not result in that state being transmitted to the store group. The store_group being stopped will call each of its stores to be closed.
