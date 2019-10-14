@@ -1,5 +1,6 @@
 Agenda:
-* LDMS v4.3 and SOS have both been released to GitHub
+* LDMS v4.3 (tag v4.3.1) and SOS 4.3 (tag called OVIS-4.3) have both been released to GitHub
+** versions 4.3 are the tutorial versions used in LDMSCON2019
 * [[https://sites.google.com/view/LDMSCON2019 | https://sites.google.com/view/LDMSCON2019]]
 ** please register for head counts. We will also send out the parking code to the registrants.
 ** nearby hotels are listed on the LDMSCON2019 web site
