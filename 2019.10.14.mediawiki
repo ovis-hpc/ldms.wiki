@@ -1,7 +1,8 @@
 Agenda:
 * LDMS v4.3 and SOS have both been released to GitHub
 * [[https://sites.google.com/view/LDMSCON2019 | https://sites.google.com/view/LDMSCON2019]]
-** please register for head counts. We will also send out the parking code to the registrants
+** please register for head counts. We will also send out the parking code to the registrants.
+** nearby hotels are listed on the LDMSCON2019 web site
 ** rolling submissions -- you can still submit!
 ** we are trying to arrange for a zoom callin (depends on UCF). we will try to record tutorials as well.
 ** tutorials will be hands-on using VMS. 
