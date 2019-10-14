@@ -40,6 +40,8 @@ Other:
 
 
 Some details of interest are described in more detail below.
+==== get_plugin ====
+<I>get_plugin</I> is called when the <I>load</I> call on the plugin is called.
 
 ==== Config ====
 <I>Config</I> is invoked by the config command. Arguments from the config are passed in the <I>attr_value_list *avl</I>. They can be extracted by name, as shown below. av_value returns null if there is no attribute with that name:
@@ -142,7 +144,7 @@ e) Finally, end any transactional information in the base (e.g., the duration of
 TODO: add how to view usage, other than looking at the source
 
 ==== Term ====
-In <I>term</I> be sure to close any file handles, delete the base, and delete the set, in addition to any other memory you may have allocated in your code
+<I>term</I> is called when the plugin is terminated. In <I>term</I> be sure to close any file handles, delete the base, and delete the set, in addition to any other memory you may have allocated in your code
 
         if (base)
                 base_del(base);
@@ -268,7 +270,7 @@ a) <I>config</I> -- Multiple calls to <I>config</I> are possible, and, possibly,
 
 In many cases, once the set has been established, you no longer want to change the configuration. A common methodology in these cases is to check for the existence of the set in the <I>config</I>, and return an error if the set exists.
 
-TODO: A non-zero return code from <I> will...
+TODO: A non-zero return code from <I>config</I> will...
 
 b) <I>sample</I> -- sample is called repeatedly. A non-zero return code from sample will stop the sampler. If an error case may be temporary or may be a case for only some of the variables in the set, a common methodology is to return 0, even in these cases.
 
