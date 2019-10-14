@@ -57,7 +57,7 @@ You may want to prevent config from being called multiple times if your code is 
 
 At the time of <I>config</I> information about the sets to be stored is unknown.
 
-TODO: a non-zero return all from <I>config</I> will...
+If you are using a configuration file, a non-zero return from <I>config</I> will abort processing the configuration file.
 
 ==== Open ====
 <I>open</I> on a store is called (roughly) when the store_group's store_handle is null, which is when the store_group is started or when the store_group is explicitly closed. So in many cases, the open may only be called once.
