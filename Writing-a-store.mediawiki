@@ -137,6 +137,7 @@ Typically two types of locks are needed in implementing a store. One is for conf
 === Headerfiles and Utilities ===
 
 == Directory and Supporting Files ==
+Contributed store_plugins will go under a <I>contrib</I> directory in their own directory, as described in [[Contributing]]. Include not only the store_plugin, but also the Makefile.am, and the man page for the plugin.
 == Advanced Topics ==
 === New Sets/Schemas After the Store Startup ===
 === Changing Schemas and Meta Data Generation Numbers ===
