@@ -91,13 +91,13 @@ c) iterate through the metrics, check the type to write the value correctly
 ==== Close ====
 <!-- <I>close</I> can be used to close a store, for example closing a file handle. TODO: close doesn't trigger anything at the higher level-->
 ==== Flush ====
-<I>flush</I> can be used to trigger a flush to a store, for example
+<I>flush</I> can be used to trigger a flush to a store on demand. store_csv takes flush information as part of config which is used to trigger the flush at appropriate moments. You might choose to do this if you have been relying on system buffering to flush, but you want to trigger a flush in order to ensure that the data is written to the store.
 
 	struct flatfile_store_instance *si = _sh;
 	struct flatfile_metric_store *ms;
         LIST_FOREACH(ms, &si->ms_list, entry) {
                 pthread_mutex_lock(&ms->lock);
-		lrc = fflush(ms->file);
+                lrc = fflush(ms->file);
                 if (lrc) {
                         rc = lrc;
                         eno = errno;
