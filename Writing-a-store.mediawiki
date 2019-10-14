@@ -141,4 +141,10 @@ Contributed store_plugins will go under a <I>contrib</I> directory in their own 
 == Advanced Topics ==
 === New Sets/Schemas After the Store Startup ===
 === Changing Schemas and Meta Data Generation Numbers ===
+=== Robustness and Error Handling ===
+
+a) <I>config</I> -- Multiple calls to config are possible, and, possibly, even desirable. In these cases, different actions in configuration are typically distinguished by including an action parameter in the config line. Examples may be when you want to provide a set of default configuration parameters and some overrides for particular stores.
+
+
+b) store -- store is called repeatedly. A non-zero return code from sample will stop the plugin. If an error case may be temporary, a common methodology is to return 0, even in these cases.
 === Current limitations on <I>store_csv</I> ===
