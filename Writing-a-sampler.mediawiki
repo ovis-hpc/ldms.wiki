@@ -138,8 +138,7 @@ e) Finally, end any transactional information in the base (e.g., the duration of
    
     base_sample_end(base);
 
-
-A non-zero return from <I>sample</I> will stop the plugin. Often one will return 0 from sample, even in case of error in case the next iteration might work. For example, when there might be a race condition for the sampler start and the source, or when the source might be dynamic and occasionally not work.
+A non-zero return code from <I>sample</I> will stop the plugin. If an error case may be temporary or may be a case for only some of the variables in the set, a common methodology is to return 0, even in these cases.
 ==== Usage ====
 <I>usage</I> returns information on the configuration of a sampler. Be sure to include the macro providing information on the base usage, even if you have no other additional configuration arguments:
 
@@ -272,9 +271,8 @@ TODO: is this supported or not until 5?
 === Robustness and Error Handling ===
 a) <I>config</I> -- Multiple calls to <I>config</I> are possible, and, possibly, even desirable. In these cases, different actions in configuration are typically distinguished by including an <I>action</I> parameter in the config line. Examples include the case above where multiple schema and sets are supported by the sampler; another case is in samplers with performance counters which may have one config line that specifies one or more performance counters to be set and another config line to finalize the set once all the performance counters have been set.
 
-In many cases, once the set has been established, you no longer want to change the configuration. A common methodology in these cases is to check for the existence of the set in the <I>config</I>, and return an error if the set exists.
+In many cases, once the set has been established, you no longer want to change the configuration. A common methodology in these cases is to check for the existence of the set in the <I>config</I>, and return an error if the set exists. If you are using a configuration file, a non-zero return from <I>config</I> will abort processing the configuration file.
 
-TODO: A non-zero return code from <I>config</I> will...
 
 b) <I>sample</I> -- sample is called repeatedly. A non-zero return code from sample will stop the sampler. If an error case may be temporary or may be a case for only some of the variables in the set, a common methodology is to return 0, even in these cases.
 
