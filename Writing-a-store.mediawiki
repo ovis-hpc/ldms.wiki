@@ -43,7 +43,7 @@ Other:
 
 Some details of interest are described in more detail below.
 ==== get_plugin ====
-<I>get_plugin</I> is called when the <I>load<I> call on the plugin is called.
+<I>get_plugin</I> is called when the <I>load</I> call on the plugin is called.
 
 ==== Config ====
 <I>Config</I> is invoked by the config command. Arguments from the config are passed in the <I>attr_value_list *avl</I>. They can be extracted by name, as shown below. av_value returns null if there is no attribute with that name:
