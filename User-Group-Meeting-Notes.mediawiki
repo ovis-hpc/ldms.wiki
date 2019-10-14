@@ -1,4 +1,5 @@
 === Meeting Notes ===
+* [[2019.10.14]] - LDMSCON2019 tutorial and schedule, LDMSv4.3 released
 * [[2019.09.30]] - LDMSCON2019 update, LDMS v4.3 release schedule
 * [[2019.09.16]] - Analysis, Reporting, and Visualization with numSOS & LDMSCON2019 (CFP, tutorials, agenda)
 * [[2019.08.19]] - LDMSCON2019 Oct 22-24 in Orlando!
