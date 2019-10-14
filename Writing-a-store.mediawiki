@@ -139,7 +139,16 @@ Typically two types of locks are needed in implementing a store. One is for conf
 == Directory and Supporting Files ==
 Contributed store_plugins will go under a <I>contrib</I> directory in their own directory, as described in [[Contributing]]. Include not only the store_plugin, but also the Makefile.am, and the man page for the plugin.
 == Advanced Topics ==
-=== New Sets/Schemas After the Store Startup ===
+=== New Schemas After the Store Startup ===
+Currently in v4, the schema names have to be explicitly supplied to the strgp_add line:
+    
+    strgp_add name=store_flatfile plugin=store_flatfile schema=meminfo container=fmeminfo
+
+This means that dynamically creating schema in the sampler will <I>not</I> automatically result in the store_plugin handling the new schema. Options for this are in consideration for v4.
+
+=== New Instances of A Schema After the Store Startup ===
+New instances of a schema are discovered by the daemon hosting the store plugin and pass those to the store_plugin. The stores and the samplers can be started in either order.
+
 === Changing Schemas and Meta Data Generation Numbers ===
 <!-- schema name has to be unique mapping, and thats on you. no check -->
 <!-- metadata gn change triggered based on what? Kill daemon, start metadata gn at 0, so store will/may not about a change -->
@@ -148,6 +157,13 @@ Contributed store_plugins will go under a <I>contrib</I> directory in their own 
 a) <I>config</I> -- Multiple calls to config are possible, and, possibly, even desirable. In these cases, different actions in configuration are typically distinguished by including an action parameter in the config line. Examples may be when you want to provide a set of default configuration parameters and some overrides for particular stores.
 
 
-b) store -- store is called repeatedly. A non-zero return code from sample will stop the plugin. If an error case may be temporary, a common methodology is to return 0, even in these cases.
+b) <I>store</I> -- store is called repeatedly. A non-zero return code from sample will stop the plugin. If an error case may be temporary, a common methodology is to return 0, even in these cases.
+
+c) <I>schema names</I> -- no ldmsd nor any current store checks that a schema has not changed. This may happen via any of the following:
+*  a sampler on each two different types of nodes might be generating different schema contents but with the same name (e.g, if two nodes have a different architecture and hence different entires in a source in /proc)
+* a sampler plugin in a running daemon has been explicitly stopped and restarted with a different schema contents but with the same name
+* a sampler daemon has died and is restarted, again with the sampler plugin defining different contents with the same schema name.
+
+
 === Current limitations on <I>store_csv</I> ===
 <!-- don't think the hash checking has been put in. maybe changed in v5 -->
