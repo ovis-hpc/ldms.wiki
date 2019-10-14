@@ -89,6 +89,7 @@ c) iterate through the metrics, check the type to write the value correctly
 
 
 ==== Close ====
+<!-- <I>close</I> can be used to close a store, for example closing a file handle. In order -->
 ==== Flush ====
 ==== Usage ====
 ==== Term ====
