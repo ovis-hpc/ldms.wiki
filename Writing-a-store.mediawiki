@@ -150,3 +150,4 @@ a) <I>config</I> -- Multiple calls to config are possible, and, possibly, even d
 
 b) store -- store is called repeatedly. A non-zero return code from sample will stop the plugin. If an error case may be temporary, a common methodology is to return 0, even in these cases.
 === Current limitations on <I>store_csv</I> ===
+<!-- don't think the hash checking has been put in. maybe changed in v5 -->
