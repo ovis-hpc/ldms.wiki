@@ -89,8 +89,24 @@ c) iterate through the metrics, check the type to write the value correctly
 
 
 ==== Close ====
-<!-- <I>close</I> can be used to close a store, for example closing a file handle. In order -->
+<!-- <I>close</I> can be used to close a store, for example closing a file handle. TODO: close doesn't trigger anything at the higher level-->
 ==== Flush ====
+<I>flush</I> can be used to trigger a flush to a store, for example
+
+	struct flatfile_store_instance *si = _sh;
+	struct flatfile_metric_store *ms;
+        LIST_FOREACH(ms, &si->ms_list, entry) {
+                pthread_mutex_lock(&ms->lock);
+		lrc = fflush(ms->file);
+                if (lrc) {
+                        rc = lrc;
+                        eno = errno;
+                        msglog(LDMSD_LERROR, "Errro %d: %s at %s:%d\n", eno, strerror(eno),
+                                        __FILE__, __LINE__);
+                }
+                pthread_mutex_unlock(&ms->lock);
+        }
+
 ==== Usage ====
 ==== Term ====
 
