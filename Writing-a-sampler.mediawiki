@@ -267,6 +267,7 @@ TODO: get_set?
 === Multiples of the same sampler ===
 Multiples of the same sampler will not be supported until v5.
 
+=== Schema names and array sizes ===
 === Changing the metrics in a sampler during its lifetime ===
 <!-- new schema -->
 === Starting/Stopping/Changing Rates of a sampler ===
