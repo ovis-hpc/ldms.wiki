@@ -31,7 +31,7 @@ About the functions:
 * <I>usage</I>_ -- output for the help, which defines the usage.
 * <I>config</I> -- called at configuration. 
 * <I>store</I> -- the actual storing
-* <I>get_context</I> -- TODO
+* <I>get_context</I> -- stores have a void* context which is returned by this call.
 * <I>term</I> -- called when the store plugin terminates.
 * <I>open</I> -- the store group opens individual stores (e.g., csv files) have the option of opening on demand. 
 * <I>close</I> -- the store group closes individual stores.
@@ -42,6 +42,8 @@ Other:
 
 
 Some details of interest are described in more detail below.
+==== get_plugin ====
+<I>get_plugin is called when the <I>load<I> call on the plugin is called.
 
 ==== Config ====
 <I>Config</I> is invoked by the config command. Arguments from the config are passed in the <I>attr_value_list *avl</I>. They can be extracted by name, as shown below. av_value returns null if there is no attribute with that name:
@@ -110,7 +112,15 @@ c) iterate through the metrics, check the type to write the value correctly
         }
 
 ==== Usage ====
+<I>usage</I> returns the usage (in most cases the <I>config<I>) information>
+
+    return
+    "    config name=store_flatfile path=<path>\n"
+    "              - Set the root path for the storage of flatfiles.\n"
+    "              path      The path to the root of the flatfile directory\n";
+
 ==== Term ====
+<I>term</I> is called when the plugin is terminated.
 
 === Multiple Storage Targets ===
 While samplers might frequently have only a single set, it is far more common that store_plugins will have multiple targets to which they are storing. The store_plugin may define a way to store (e.g., csv files) for a variety of sets (or schema) or even for variables within a set. Thus, more bookkeeping may be required for a store_plugin. A typical construction is that a store_plugin has an array/list of each schema and its associated target.
