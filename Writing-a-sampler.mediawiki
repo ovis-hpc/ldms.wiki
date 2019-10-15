@@ -268,17 +268,17 @@ Querying:
     -------------- ------------------------ ------ ------ ------ ------ ------ ---------- ----------------- ----------------- --------
     Total Sets: 2, Meta Data (kB): 1.15, Data (kB) 0.28, Memory (kB): 1.43
                                                                                                                       
-TODO: get_set?
+
 <!-- TODO: what is set_array for? -->
 
 === Multiples of the same sampler ===
 Multiples of the same sampler will not be supported until v5.
 
 === Changing the metrics in a sampler's metric set ===
-If you want to change the metrics in sampler's metric set, you should create a new set with a different schema name.
+If you want to change the metrics in sampler's metric set, you should create a new set with a different schema name. See [[ Writing a Store | Writing-a-Store ]] for the implications on the store for creating sets with new schema.
 
 === Starting/Stopping/Changing Rates of a sampler ===
-<!-- can you add a new schema in its lifetime? ones that support new configs should be able to add a new set/schema. have to stop and start (with new interval) to change rates. -->
+You have to stop and start (with new interval) a sampler to change the sampling rate. 
 
 === Robustness and Error Handling ===
 a) <I>config</I> -- Multiple calls to <I>config</I> are possible, and, possibly, even desirable. In these cases, different actions in configuration are typically distinguished by including an <I>action</I> parameter in the config line. Examples include the case above where multiple schema and sets are supported by the sampler; another case is in samplers with performance counters which may have one config line that specifies one or more performance counters to be set and another config line to finalize the set once all the performance counters have been set.
