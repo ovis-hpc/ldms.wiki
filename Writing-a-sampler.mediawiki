@@ -174,7 +174,7 @@ where all of the samplers for mysite will be in individual directories underneat
 ==== Makefile.am ====
 
 XXX/ldms/configure.ac 
-OPTION_DEFAULT_ENABLE([mysampler], [ENABLE_MYSAMPLER])
+    OPTION_DEFAULT_ENABLE([mysampler], [ENABLE_MYSAMPLER])
 
 XXX/ldms/src/sampler/contrib/Makefile.am
     SUBDIRS += mysite
