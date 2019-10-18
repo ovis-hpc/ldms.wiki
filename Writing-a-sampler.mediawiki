@@ -171,7 +171,7 @@ Contributed samplers go under the <I>contrib</I> directory in their own director
     lib_LTLIBRARIES =
     check_PROGRAMS =
     dist_man7_MANS =
-    
+      
     CORE = ../../core
     SAMPLER= ../../sampler
     AM_CFLAGS = -I$(srcdir)/$(CORE) -I$(top_srcdir) -I../.. @OVIS_LIB_INCDIR_FLAG@ \
