@@ -163,9 +163,40 @@ TODO: add how to view usage, other than looking at the source
         set = NULL;
 
 === Directory and Supporting files ===
-Contributed samplers go under the <I>contrib</I> directory in their own directory, as described in [[Contributing]]. Include not only the sampler, but also the Makefile.am, and the man page for the sampler.
+Contributed samplers go under the <I>contrib</I> directory in their own directory, as described in [[Contributing]]. Include not only the sampler, but also the Makefile.am, the man page for the sampler, and any test.
 
 ==== Makefile.am ====
+
+    pkglib_LTLIBRARIES =
+    lib_LTLIBRARIES =
+    check_PROGRAMS =
+    dist_man7_MANS =
+    
+    CORE = ../../core
+    SAMPLER= ../../sampler
+    AM_CFLAGS = -I$(srcdir)/$(CORE) -I$(top_srcdir) -I../.. @OVIS_LIB_INCDIR_FLAG@ \
+                -I$(srcdir)/../../ldmsd
+    AM_LDFLAGS = @OVIS_LIB_LIB64DIR_FLAG@ @OVIS_LIB_LIBDIR_FLAG@
+    
+    BASE_LIBADD = ../libsampler_base.la
+    COMMON_LIBADD = $(CORE)/libldms.la libfoo.la \
+            @LDFLAGS_GETTIME@ -lovis_util -lcoll
+    
+    if ENABLE_MYSAMPLER
+        lib_LTLIBRARIES += libfoo.la
+        libfoo_la_SOURCES = foo.c foo.h
+      
+        libmysampler_la_SOURCES = dstat.c
+        libmysampler_la_LIBADD = $(BASE_LIBADD) $(COMMON_LIBADD)
+        libmysampler_la_CFLAGS = $(AM_CFLAGS) -I$(srcdir)/$(SAMPLER)
+        pkglib_LTLIBRARIES += libmysampler.la
+        dist_man7_MANS += Plugin_mysampler.man
+        
+        check_PROGRAMS += mysampler_test
+        mysampler_test_SOURCES = mysampler.c mysampler.h
+        mysampler_test_CFLAGS = -DMAIN
+     endif
+
 
 ==== man page ====
 
