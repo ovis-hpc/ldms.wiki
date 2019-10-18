@@ -165,21 +165,40 @@ TODO: add how to view usage, other than looking at the source
 === Directory and Supporting files ===
 Contributed samplers go under the <I>contrib</I> directory in their own directory, as described in [[Contributing]]. Include not only the sampler, but also the Makefile.am, the man page for the sampler, and any test.
 
+The following assumes a directory structure of:
+    XXX/ldms/src/sampler/contrib/mysite
+
+where all of the samplers for mysite will be in individual directories underneath:
+    XXX/ldms/src/sampler/contrib/mysite/mysampler
+
 ==== Makefile.am ====
 
+XXX/ldms/configure.ac 
+OPTION_DEFAULT_ENABLE([mysampler], [ENABLE_MYSAMPLER])
+
+XXX/ldms/src/sampler/contrib/Makefile.am
+    SUBDIRS += mysite
     
+
+XXX/ldms/src/sampler/contrib/mysite/Makefile.am
+    if ENABLE_MYSAMPLER
+    SUBDIRS += mysampler
+    endif
+
+
+XXX/ldms/src/sampler/contrib/mysite/mysampler/Makefile.am
     pkglib_LTLIBRARIES =
     lib_LTLIBRARIES =
     check_PROGRAMS =
     dist_man7_MANS =
         
-    CORE = ../../core
-    SAMPLER= ../../sampler
-    AM_CFLAGS = -I$(srcdir)/$(CORE) -I$(top_srcdir) -I../.. @OVIS_LIB_INCDIR_FLAG@ \
-                -I$(srcdir)/../../ldmsd
+    CORE = ../../../core
+    SAMPLER= ../../../sampler
+    AM_CFLAGS = -I$(srcdir)/$(CORE) -I$(top_srcdir) -I../../.. @OVIS_LIB_INCDIR_FLAG@ \
+                -I$(srcdir)/../../.. ldmsd
     AM_LDFLAGS = @OVIS_LIB_LIB64DIR_FLAG@ @OVIS_LIB_LIBDIR_FLAG@
     
-    BASE_LIBADD = ../libsampler_base.la
+    BASE_LIBADD = ../../libsampler_base.la
     COMMON_LIBADD = $(CORE)/libldms.la libfoo.la \
             @LDFLAGS_GETTIME@ -lovis_util -lcoll
     
