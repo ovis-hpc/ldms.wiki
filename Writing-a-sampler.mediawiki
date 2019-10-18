@@ -345,11 +345,11 @@ You have to stop and start (with new interval) a sampler to change the sampling 
 === Robustness and Error Handling ===
 a) <I>config</I> -- Multiple calls to <I>config</I> are possible, and, possibly, even desirable. In these cases, different actions in configuration are typically distinguished by including an <I>action</I> parameter in the config line. Examples include the case above where multiple schema and sets are supported by the sampler; another case is in samplers with performance counters which may have one config line that specifies one or more performance counters to be set and another config line to finalize the set once all the performance counters have been set.
 
-
+    
     static int config(struct ldmsd_plugin *self, struct attr_value_list *kwl, struct attr_value_list *avl)
     {
             char *action;
-    
+        
             action = av_value(avl, "action");
             if (action) {
                     rc = 0;
