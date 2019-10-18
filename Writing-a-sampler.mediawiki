@@ -29,7 +29,7 @@ Required functions for all samplers are defined in the ldmsd_sampler struct defi
 
 
 About the functions:
-* <I>usage</I>_ - output for the help, which defines the usage.
+* <I>usage</I> -- output for the help, which defines the usage.
 * <I>config</I> -- called at configuration. 
 * <I>sample</I> -- the actual sampling
 * <I>get_set</I> -- This function still exists in v4 but is no longer called.  
