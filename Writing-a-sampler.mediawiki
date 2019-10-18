@@ -345,6 +345,29 @@ You have to stop and start (with new interval) a sampler to change the sampling 
 === Robustness and Error Handling ===
 a) <I>config</I> -- Multiple calls to <I>config</I> are possible, and, possibly, even desirable. In these cases, different actions in configuration are typically distinguished by including an <I>action</I> parameter in the config line. Examples include the case above where multiple schema and sets are supported by the sampler; another case is in samplers with performance counters which may have one config line that specifies one or more performance counters to be set and another config line to finalize the set once all the performance counters have been set.
 
+
+    static int config(struct ldmsd_plugin *self, struct attr_value_list *kwl, struct attr_value_list *avl)
+    {
+            char *action;
+    
+            action = av_value(avl, "action");
+            if (action) {
+                    rc = 0;
+                    if (0 == strcmp(action, "add_schema")) {
+                            rc = config_add_schema(avl);
+                    } else if (0 == strcmp(action, "add_set")) {
+                            rc = config_add_set(avl);
+                    } else if (0 == strcmp(action, "default")) {
+                            rc = config_add_default(avl);
+                    } else {
+                            msglog(LDMSD_LERROR, "test_sampler: Unrecognized "
+                                    "action '%s'.\n", action);
+                            rc = EINVAL;
+                    }
+                    return rc;
+            }
+
+
 In many cases, once the set has been established, you no longer want to change the configuration. A common methodology in these cases is to check for the existence of the set in the <I>config</I>, and return an error if the set exists. If you are using a configuration file, a non-zero return from <I>config</I> will abort processing the configuration file.
 
 
