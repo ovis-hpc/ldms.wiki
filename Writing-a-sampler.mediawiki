@@ -165,6 +165,10 @@ TODO: add how to view usage, other than looking at the source
 === Directory and Supporting files ===
 Contributed samplers go under the <I>contrib</I> directory in their own directory, as described in [[Contributing]]. Include not only the sampler, but also the Makefile.am, and the man page for the sampler.
 
+==== Makefile.am ====
+
+==== man page ====
+
 A per-sampler directory structure is also in work for the main-line samplers.
 == Advanced Topics ==
 === Multiple metric sets ===
