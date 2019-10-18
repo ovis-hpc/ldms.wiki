@@ -91,7 +91,6 @@ d) iterate through the metrics, check the type to write the value correctly
                                                 rc, s_handle->path);
                         break;
 
-TODO: a non-zero return all from <I>store</I> will...
 
 ==== Close ====
 <I>close</I> can be used to close a store, for example closing a file handle. Closing a store manually, does not result in that state being transmitted to the store group. The store_group being stopped will call each of its stores to be closed.
@@ -157,7 +156,7 @@ New instances of a schema are discovered by the daemon hosting the store plugin 
 a) <I>config</I> -- Multiple calls to config are possible, and, possibly, even desirable. In these cases, different actions in configuration are typically distinguished by including an action parameter in the config line. Examples may be when you want to provide a set of default configuration parameters and some overrides for particular stores.
 
 
-b) <I>store</I> -- store is called repeatedly. A non-zero return code from sample will stop the plugin. If an error case may be temporary, a common methodology is to return 0, even in these cases.
+b) <I>store</I> -- store is called repeatedly. The store_group does <I>not</I> check the return value of the store. Therefore there is no way to know if the store call actually completed properly.
 
 c) <I>schema names</I> -- no ldmsd nor any current store checks that a schema has not changed. This may happen via any of the following:
 *  a sampler on each two different types of nodes might be generating different schema contents but with the same name (e.g, if two nodes have a different architecture and hence different entires in a source in /proc)
