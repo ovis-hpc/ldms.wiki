@@ -174,19 +174,23 @@ where all of the samplers for mysite will be in individual directories underneat
 ==== Makefile.am ====
 
 XXX/ldms/configure.ac 
+    
     OPTION_DEFAULT_ENABLE([mysampler], [ENABLE_MYSAMPLER])
 
 XXX/ldms/src/sampler/contrib/Makefile.am
+    
     SUBDIRS += mysite
     
 
 XXX/ldms/src/sampler/contrib/mysite/Makefile.am
+    
     if ENABLE_MYSAMPLER
     SUBDIRS += mysampler
     endif
 
 
 XXX/ldms/src/sampler/contrib/mysite/mysampler/Makefile.am
+    
     pkglib_LTLIBRARIES =
     lib_LTLIBRARIES =
     check_PROGRAMS =
