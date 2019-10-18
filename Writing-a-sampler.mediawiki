@@ -171,6 +171,8 @@ The following assumes a directory structure of:
 where all of the samplers for mysite will be in individual directories underneath:
     XXX/ldms/src/sampler/contrib/mysite/mysampler
 
+
+A per-sampler directory structure is also in work for the main-line samplers.
 ==== Makefile.am ====
 
 XXX/ldms/configure.ac 
@@ -223,8 +225,9 @@ XXX/ldms/src/sampler/contrib/mysite/mysampler/Makefile.am
 
 
 ==== man page ====
+Naming convention for plugins: Plugin_mysampler.man
 
-A per-sampler directory structure is also in work for the main-line samplers.
+Canonical headers and formatting for Linux man pages are used.
 == Advanced Topics ==
 === Multiple metric sets ===
 <I>test_sampler</I> is a sampler that supports creation of multiple sets, with either the same or different schema, in the same sampler. This sampler keeps a list of schema and a list of sets and the set list is iterated through in the sample function.
