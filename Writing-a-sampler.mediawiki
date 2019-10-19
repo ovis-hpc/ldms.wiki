@@ -175,9 +175,16 @@ where all of the samplers for mysite will be in individual directories underneat
 A per-sampler directory structure is also in work for the main-line samplers.
 ==== Makefile.am ====
 
+Add lines in the following:
+
 XXX/ldms/configure.ac 
     
     OPTION_DEFAULT_ENABLE([mysampler], [ENABLE_MYSAMPLER])
+
+    in AC_CONFIG_FILES([Makefile src/Makefile src/core/Makefile...
+                src/sampler/contrib/mysite/Makefile
+                src/sampler/contrib/mysite/mysampler/Makefile
+
 
 XXX/ldms/src/sampler/contrib/Makefile.am
     
