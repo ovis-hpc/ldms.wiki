@@ -127,7 +127,46 @@ d) iterate through the metrics, check the type to write the value correctly
 === Multiple Storage Targets ===
 While samplers might frequently have only a single set, it is far more common that store_plugins will have multiple targets to which they are storing. The store_plugin may define a way to store (e.g., csv files) for a variety of sets (or schema) or even for variables within a set. Thus, more bookkeeping may be required for a store_plugin. A typical construction is that a store_plugin has an array/list of each schema and its associated target.
 
-Typically two types of locks are needed in implementing a store. One is for configuration changes and possibly related changes, such as maintaining the array of schema and targets. The other is a per-target lock, which is used when writing to a store and changes like rolling over a store.
+Typically two types of locks are needed in implementing a store. 
+
+One is for configuration changes and possibly related changes, such as maintaining the array of schema and targets: 
+
+    static pthread_mutex_t cfg_lock;
+
+    static int config(struct ldmsd_plugin *self, struct attr_value_list *kwl, struct attr_value_list *avl)
+    {
+            char* value = av_value(avl, "path");
+   
+            pthread_mutex_lock(&cfg_lock);
+            root_path = strdup(value);
+            pthread_mutex_unlock(&cfg_lock);
+     
+
+The other is a per-target lock, which is used when writing to a store and changes like rolling over a store:
+
+    
+     static int store(ldmsd_store_handle_t _sh, ldms_set_t set, int *metric_arry, size_t metric_count)
+{
+        struct flatfile_store_instance *si;
+        
+        ...
+
+
+        for (i=0; i<metric_count; i++) {
+                pthread_mutex_lock(&si->ms[i]->lock);
+              
+                enum ldms_value_type metric_type =
+                        ldms_metric_type_get(set, metric_arry[i]);
+                switch (metric_type) {
+                        ...
+                        case LDMS_V_U64:
+                        rc = fprintf(si->ms[i]->file, " %"PRIu64"\n",
+                             ldms_metric_get_u64(set, metric_arry[i]));
+                        break;
+                }
+                pthread_mutex_unlock(&si->ms[i]->lock);
+        }
+
 
 === Other implementation considerations ===
 * The metric_sets have a single timestamp for a group of variables. This can facilitate analysis. The store can split up, or further process, the variables as desired.
