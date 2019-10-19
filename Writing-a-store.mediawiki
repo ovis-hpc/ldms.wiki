@@ -134,13 +134,15 @@ One is for configuration changes and possibly related changes, such as maintaini
     static pthread_mutex_t cfg_lock;
 
     static int config(struct ldmsd_plugin *self, struct attr_value_list *kwl, struct attr_value_list *avl)
-    {
+    { 
             char* value = av_value(avl, "path");
-   
+            ...
             pthread_mutex_lock(&cfg_lock);
             root_path = strdup(value);
             pthread_mutex_unlock(&cfg_lock);
-     
+            return 0;
+      }
+
 
 The other is a per-target lock, which is used when writing to a store and changes like rolling over a store:
 
