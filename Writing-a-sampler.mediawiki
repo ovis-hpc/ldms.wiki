@@ -191,11 +191,6 @@ XXX/ldms/src/sampler/contrib/Makefile.am
 
 XXX/ldms/src/sampler/contrib/mysite/Makefile.am
     
-    SUBDIRS += mysampler
-    
-
-XXX/ldms/src/sampler/contrib/mysite/mysamplerMakefile.am
-    
     if ENABLE_MYSAMPLER
     SUBDIRS += mysampler
     endif
