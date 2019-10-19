@@ -177,6 +177,36 @@ The other is a per-target lock, which is used when writing to a store and change
 
 == Directory and Supporting Files ==
 Contributed store_plugins will go under a <I>contrib</I> directory in their own directory, as described in [[Contributing]]. Include not only the store_plugin, but also the Makefile.am, and the man page for the plugin.
+
+The following assumes a directory structure of:
+    XXX/ldms/src/store/contrib/mysite
+
+where all of the stores for mysite will be in individual directories underneath:
+    XXX/ldms/src/store/contrib/mysite/mystore
+
+
+A per-store directory structure is also in work for the main-line stores.
+==== Makefile.am ====
+
+XXX/ldms/configure.ac 
+    
+    OPTION_DEFAULT_ENABLE([mystore], [ENABLE_MYSTORE])
+
+XXX/ldms/src/store/contrib/Makefile.am
+    
+    SUBDIRS += mysite
+    
+
+XXX/ldms/src/store/contrib/mysite/Makefile.am
+    
+    if ENABLE_MYSTORE
+    SUBDIRS += mystore
+    endif
+
+
+XXX/ldms/src/store/contrib/mysite/mystore/Makefile.am
+    << TODO >>
+   
 == Advanced Topics ==
 === New Schemas After the Store Startup ===
 Currently in v4, the schema names have to be explicitly supplied to the strgp_add line:
