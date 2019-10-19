@@ -168,9 +168,8 @@ Contributed samplers go under the <I>contrib</I> directory in their own director
 The following assumes a directory structure of:
     XXX/ldms/src/sampler/contrib/mysite
 
-where all of the samplers for mysite will be in individual directories underneath:
+where all of the samplers for mysite will be in subdirectories under mysite. E.g:
     XXX/ldms/src/sampler/contrib/mysite/mysampler
-
 
 A per-sampler directory structure is also in work for the main-line samplers.
 ==== Makefile.am ====
@@ -189,9 +188,13 @@ XXX/ldms/configure.ac
 XXX/ldms/src/sampler/contrib/Makefile.am
     
     SUBDIRS += mysite
-    
 
 XXX/ldms/src/sampler/contrib/mysite/Makefile.am
+    
+    SUBDIRS += mysampler
+    
+
+XXX/ldms/src/sampler/contrib/mysite/mysamplerMakefile.am
     
     if ENABLE_MYSAMPLER
     SUBDIRS += mysampler
