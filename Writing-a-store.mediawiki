@@ -124,7 +124,7 @@ d) iterate through the metrics, check the type to write the value correctly
 ==== Term ====
 <I>term</I> is called when the plugin is terminated.
 
-=== Multiple Storage Targets ===
+=== Multiple Storage Targets and Locks ===
 While samplers might frequently have only a single set, it is far more common that store_plugins will have multiple targets to which they are storing. The store_plugin may define a way to store (e.g., csv files) for a variety of sets (or schema) or even for variables within a set. Thus, more bookkeeping may be required for a store_plugin. A typical construction is that a store_plugin has an array/list of each schema and its associated target.
 
 Typically two types of locks are needed in implementing a store. 
