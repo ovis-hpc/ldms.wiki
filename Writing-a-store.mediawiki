@@ -223,13 +223,13 @@ XXX/ldms/src/store/contrib/mysite/mystore/Makefile.am
     
     ldmsstoreincludedir = $(includedir)/ldms
     ldmsstoreinclude_HEADERS = 
-    
-if ENABLE_MYSTORE
-libmystorel_la_SOURCES = mystore.c
-libmystore_la_CFLAGS = $(AM_CFLAGS)
-libmystore_la_LIBADD = $(STORE_LIBADD)
-pkglib_LTLIBRARIES += libmystore.la
-endif
+        
+    if ENABLE_MYSTORE
+    libmystorel_la_SOURCES = mystore.c
+    libmystore_la_CFLAGS = $(AM_CFLAGS)
+    libmystore_la_LIBADD = $(STORE_LIBADD)
+    pkglib_LTLIBRARIES += libmystore.la
+    endif
 
    
 == Advanced Topics ==
