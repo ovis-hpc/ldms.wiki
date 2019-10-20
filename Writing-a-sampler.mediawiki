@@ -217,7 +217,7 @@ XXX/ldms/src/sampler/contrib/mysite/mysampler/Makefile.am
         lib_LTLIBRARIES += libfoo.la
         libfoo_la_SOURCES = foo.c foo.h
       
-        libmysampler_la_SOURCES = dstat.c
+        libmysampler_la_SOURCES = mysampler.c
         libmysampler_la_LIBADD = $(BASE_LIBADD) $(COMMON_LIBADD)
         libmysampler_la_CFLAGS = $(AM_CFLAGS) -I$(srcdir)/$(SAMPLER)
         pkglib_LTLIBRARIES += libmysampler.la
