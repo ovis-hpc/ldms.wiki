@@ -210,6 +210,7 @@ XXX/ldms/src/store/contrib/mysite/Makefile.am
 
 XXX/ldms/src/store/contrib/mysite/mystore/Makefile.am
 
+
     SUBDIRS =
     lib_LTLIBRARIES =
     pkglib_LTLIBRARIES =
@@ -220,10 +221,10 @@ XXX/ldms/src/store/contrib/mysite/mystore/Makefile.am
     STORE_LIBADD = $(CORE)/libldms.la \
     		-lcoll -lovis_util @OVIS_LIB_LIB64DIR_FLAG@ \
     	       @OVIS_LIB_LIBDIR_FLAG@
-    
+        
     ldmsstoreincludedir = $(includedir)/ldms
     ldmsstoreinclude_HEADERS = 
-        
+                
     if ENABLE_MYSTORE
     libmystorel_la_SOURCES = mystore.c
     libmystore_la_CFLAGS = $(AM_CFLAGS)
