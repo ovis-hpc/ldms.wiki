@@ -181,7 +181,7 @@ Contributed store_plugins will go under a <I>contrib</I> directory in their own 
 The following assumes a directory structure of:
     XXX/ldms/src/store/contrib/mysite
 
-where all of the stores for mysite will be in individual directories underneath:
+where all of the stores for mysite will be in subdirectories under mysite. E.g.:
     XXX/ldms/src/store/contrib/mysite/mystore
 
 
@@ -191,6 +191,10 @@ A per-store directory structure is also in work for the main-line stores.
 XXX/ldms/configure.ac 
     
     OPTION_DEFAULT_ENABLE([mystore], [ENABLE_MYSTORE])
+
+    AC_CONFIG_FILES([Makefile src/Makefile src/core/Makefile...
+                src/store/contrib/mysite/Makefile
+                src/store/contrib/mysite/mystore/Makefile
 
 XXX/ldms/src/store/contrib/Makefile.am
     
@@ -206,7 +210,27 @@ XXX/ldms/src/store/contrib/mysite/Makefile.am
 
 XXX/ldms/src/store/contrib/mysite/mystore/Makefile.am
 
-    << TODO >>
+    SUBDIRS =
+    lib_LTLIBRARIES =
+    pkglib_LTLIBRARIES =
+    CORE = ../../../core
+    LDMSD = ../../../ldmsd
+    AM_CFLAGS = -I$(srcdir)/$(CORE) -I$(top_srcdir) -I../../.. @OVIS_LIB_INCDIR_FLAG@ \
+    	    -I$(srcdir)/$(LDMSD)
+    STORE_LIBADD = $(CORE)/libldms.la \
+    		-lcoll -lovis_util @OVIS_LIB_LIB64DIR_FLAG@ \
+    	       @OVIS_LIB_LIBDIR_FLAG@
+    
+    ldmsstoreincludedir = $(includedir)/ldms
+    ldmsstoreinclude_HEADERS = 
+    
+if ENABLE_MYSTORE
+libmystorel_la_SOURCES = mystore.c
+libmystore_la_CFLAGS = $(AM_CFLAGS)
+libmystore_la_LIBADD = $(STORE_LIBADD)
+pkglib_LTLIBRARIES += libmystore.la
+endif
+
    
 == Advanced Topics ==
 === New Schemas After the Store Startup ===
