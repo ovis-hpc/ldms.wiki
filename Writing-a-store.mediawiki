@@ -232,6 +232,11 @@ XXX/ldms/src/store/contrib/mysite/mystore/Makefile.am
     pkglib_LTLIBRARIES += libmystore.la
     endif
 
+=== man page ===
+
+Naming convention for plugins: Plugin_mystore.man
+
+Canonical headers and formatting for Linux man pages are used.
    
 == Advanced Topics ==
 === New Schemas After the Store Startup ===
