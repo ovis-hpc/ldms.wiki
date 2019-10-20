@@ -210,7 +210,7 @@ XXX/ldms/src/store/contrib/mysite/Makefile.am
 
 XXX/ldms/src/store/contrib/mysite/mystore/Makefile.am
 
-
+    
     SUBDIRS =
     lib_LTLIBRARIES =
     pkglib_LTLIBRARIES =
@@ -226,7 +226,7 @@ XXX/ldms/src/store/contrib/mysite/mystore/Makefile.am
     ldmsstoreinclude_HEADERS = 
                 
     if ENABLE_MYSTORE
-    libmystorel_la_SOURCES = mystore.c
+    libmystore_la_SOURCES = mystore.c
     libmystore_la_CFLAGS = $(AM_CFLAGS)
     libmystore_la_LIBADD = $(STORE_LIBADD)
     pkglib_LTLIBRARIES += libmystore.la
