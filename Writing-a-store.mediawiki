@@ -232,7 +232,7 @@ XXX/ldms/src/store/contrib/mysite/mystore/Makefile.am
     pkglib_LTLIBRARIES += libmystore.la
     endif
 
-=== man page ===
+==== man page ====
 
 Naming convention for plugins: Plugin_mystore.man
 
