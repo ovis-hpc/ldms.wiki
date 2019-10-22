@@ -25,19 +25,14 @@ Ann Gentile is inviting you to a scheduled Zoom meeting. (Extended to end of FY1
 
 Topic: LDMS Users Group
 Time: May 27, 2019 12:00 PM Mountain Time (US and Canada)
-        Every 2 weeks on Mon, until Sep 30, 2019, 10 occurrence(s)
-        May 27, 2019 12:00 PM -- CANCELED FOR Memorial Day HOLIDAY
-        Jun 10, 2019 12:00 PM
-        Jun 24, 2019 12:00 PM
-        Jul 8, 2019 12:00 PM
-        Jul 22, 2019 12:00 PM
-        Aug 5, 2019 12:00 PM
-        Aug 19, 2019 12:00 PM
-        Sep 2, 2019 12:00 PM
-        Sep 16, 2019 12:00 PM
-        Sep 30, 2019 12:00 PM
-Please download and import the following iCalendar (.ics) files to your calendar system.
-Weekly: https://zoom.us/meeting/599135580/ics?icsToken=3217cff686a0221545a886a611a841266a6cc3e8f642c8483d1a542961012ce5
+        Every 2 weeks on Mon, until Dec 31, 2019, 10 occurrence(s)
+        ...
+        Oct 28, 2019 12:00 PM
+        Nov 11
+        Nov 25
+        Dec 9
+<!-- Please download and import the following iCalendar (.ics) files to your calendar system.
+Weekly: https://zoom.us/meeting/599135580/ics?icsToken=3217cff686a0221545a886a611a841266a6cc3e8f642c8483d1a542961012ce5 -->
 
 Join Zoom Meeting
 https://zoom.us/j/599135580
