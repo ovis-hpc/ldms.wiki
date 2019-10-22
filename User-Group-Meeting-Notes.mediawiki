@@ -34,18 +34,18 @@ Ann Gentile is inviting you to a scheduled Zoom meeting. (Extended to end of FY1
 <!-- Please download and import the following iCalendar (.ics) files to your calendar system.
 Weekly: https://zoom.us/meeting/599135580/ics?icsToken=3217cff686a0221545a886a611a841266a6cc3e8f642c8483d1a542961012ce5 -->
 
-Join Zoom Meeting
-https://zoom.us/j/599135580
-
-One tap mobile
-+16699006833,,599135580# US (San Jose)
-+16468769923,,599135580# US (New York)
-
-Dial by your location
+    Join Zoom Meeting
+    https://zoom.us/j/599135580
+    
+    One tap mobile
+    +16699006833,,599135580# US (San Jose)
+    +16468769923,,599135580# US (New York)
+    
+    Dial by your location
         +1 669 900 6833 US (San Jose)
         +1 646 876 9923 US (New York)
-Meeting ID: 599 135 580
-Find your local number: https://zoom.us/u/a4kbGjqun
+    Meeting ID: 599 135 580
+    Find your local number: https://zoom.us/u/a4kbGjqun
 
 
 == Communication ==
