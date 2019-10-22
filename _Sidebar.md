@@ -27,7 +27,7 @@
  * [[Contributing|Contributing]]
  * [[Writing a sampler| Writing-a-sampler]]
  * [[Writing a store| Writing-a-store]]
- * <!-- [LDMSCON2019 v4 Sampler and Store Writing Tutorial (pdf)] (resources/LDMSv4_SamplerStoreTutorials_LDMSCON2019.pdf "foo") -->
+ <!-- [LDMSCON2019 v4 Sampler and Store Writing Tutorial (pdf)] (resources/LDMSv4_SamplerStoreTutorials_LDMSCON2019.pdf "foo") -->
  * [foo (pdf)] (resources/LDMSv4_SamplerStoreTutorials_LDMSCON2019.pdf "foo") -->
 
 #### Misc
