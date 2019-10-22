@@ -1,4 +1,4 @@
-=== Meeting Notes ===
+== Meeting Notes ==
 * [[2019.10.14]] - LDMSCON2019 tutorial and schedule, LDMSv4.3 released
 * [[2019.09.30]] - LDMSCON2019 update, LDMS v4.3 release schedule
 * [[2019.09.16]] - Analysis, Reporting, and Visualization with numSOS & LDMSCON2019 (CFP, tutorials, agenda)
@@ -19,7 +19,7 @@
 * [[2018.12.10]] - Configuration examples
 * [[2018.11.27]] - Kickoff Meeting
 
-=== Telecon Info ===
+== Telecon Info ==
 LDMS User's group will meeting every other Mon at Noon Mountain. 
 Ann Gentile is inviting you to a scheduled Zoom meeting. (Extended to end of FY19)
 
@@ -53,6 +53,6 @@ Meeting ID: 599 135 580
 Find your local number: https://zoom.us/u/a4kbGjqun
 
 
-=== Communication ===
+== Communication ==
 * Issues and questions can be added to the <a href="https://github.com/ovis-hpc/ovis/issues">issues</a> for this repository.
 * The google group ovis-hpc mailing list has been deprecated.
