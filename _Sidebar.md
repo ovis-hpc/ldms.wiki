@@ -27,6 +27,8 @@
  * [[Contributing|Contributing]]
  * [[Writing a sampler| Writing-a-sampler]]
  * [[Writing a store| Writing-a-store]]
+ * [LDMSCON2019 v4 Sampler and Store Writing Tutorials](/resources/LDMSCON2019/LDMSV4_SamplerStoreTutorials_LDMSCON2019.pdf)
+
 #### Misc
  * [[Migration checklist v3 -> v4| MigrationChecklist-v3-to-v4]]
  * [[FAQ|FAQ (v4)]]
