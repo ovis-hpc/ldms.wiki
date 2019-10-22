@@ -31,9 +31,8 @@ Ann Gentile is inviting you to a scheduled Zoom meeting. (Extended to end of FY1
         Nov 11
         Nov 25
         Dec 9
-<!-- Please download and import the following iCalendar (.ics) files to your calendar system.
-Weekly: https://zoom.us/meeting/599135580/ics?icsToken=3217cff686a0221545a886a611a841266a6cc3e8f642c8483d1a542961012ce5 -->
-
+    
+    
     Join Zoom Meeting
     https://zoom.us/j/599135580
     
@@ -46,7 +45,8 @@ Weekly: https://zoom.us/meeting/599135580/ics?icsToken=3217cff686a0221545a886a61
         +1 646 876 9923 US (New York)
     Meeting ID: 599 135 580
     Find your local number: https://zoom.us/u/a4kbGjqun
-
+<!-- Please download and import the following iCalendar (.ics) files to your calendar system.
+Weekly: https://zoom.us/meeting/599135580/ics?icsToken=3217cff686a0221545a886a611a841266a6cc3e8f642c8483d1a542961012ce5 -->
 
 == Communication ==
 * Issues and questions can be added to the <a href="https://github.com/ovis-hpc/ovis/issues">issues</a> for this repository.
