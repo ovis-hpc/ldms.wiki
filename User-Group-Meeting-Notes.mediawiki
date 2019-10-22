@@ -1,3 +1,4 @@
+__TOC__
 == Meeting Notes ==
 * [[2019.10.14]] - LDMSCON2019 tutorial and schedule, LDMSv4.3 released
 * [[2019.09.30]] - LDMSCON2019 update, LDMS v4.3 release schedule
@@ -51,3 +52,5 @@ Weekly: https://zoom.us/meeting/599135580/ics?icsToken=3217cff686a0221545a886a61
 == Communication ==
 * Issues and questions can be added to the <a href="https://github.com/ovis-hpc/ovis/issues">issues</a> for this repository.
 * The google group ovis-hpc mailing list has been deprecated.
+
+== LDMSCON - Annual LDMS Users Group Meetings ==
