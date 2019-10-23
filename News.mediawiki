@@ -1,6 +1,7 @@
 
 
-== Release News ==
+== 2019 ==
+Release News:
 * V4: 
 ** ''2019.10.22 - LDMS OVIS-4.3.2_Beta Release'' This is the latest Official Release!
 *** V4.3.2_Beta is incompatible with V4.2.X -- please recompile all code and utilities (e.g., ldms_ls).
