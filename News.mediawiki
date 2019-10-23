@@ -1,18 +1,23 @@
 == 2019 ==
-<pre style="color: red;">LDMS Users Group Meeting Conference in Orlando, Florida Oct 22-24. 
-All information at: https://sites.google.com/view/LDMSCON2019</pre>
 
-* Release News:
+Release News:
+* V4: 
 ** ''2019.10.22 - LDMS OVIS-4.3.2_Beta Release'' This is the latest Official Release!
 *** V4.3.2_Beta is incompatible with V4.2.X -- please recompile all code and utilities (e.g., ldms_ls).
 ** ''2019.06.13 - LDMS OVIS-V4.2.3 Release'' 
 ** ''2019.02.28 - LDMS OVIS-V4.2.1-rc1 Release'' 
 ** ''2019.02.04 - LDMS OVIS-V4.2_Beta Release!'' This is deprecated as of OVIS-V4.2.1-rc1.
-*** V3 branches continue to be hosted here, but development on V3 will be limited to bug fixes only.
+* V3:
+** Latest Update: V3 branches continue to be hosted here, but will be deprecated soon. 
 
-* Interested in HPC Monitoring and Analysis? <a href="https://sites.google.com/site/hpcmaspa2019">Workshop on Monitoring and Analysis for HPC Systems Plus Applications</a> @ IEEE Cluster 2019 in Sept 2019!
+Meeting News:
+** <pre style="color: red;">LDMS Users Group Meeting Conference in Orlando, Florida Oct 22-24. 
+All information at: https://sites.google.com/view/LDMSCON2019</pre>
+** Interested in HPC Monitoring and Analysis? <a href="https://sites.google.com/site/hpcmaspa2019">Workshop on Monitoring and Analysis for HPC Systems Plus Applications</a> @ IEEE Cluster 2019 in Sept 2019!
 
+Other:
 * [https://csl.illinois.edu/news/protecting-super-computing-environments-artificial-intelligence Sandia-UIUC collaboration on AI for Supercomputer Diagnostics]
+
 == 2018 ==
 * 2018.11 -- LDMS Demonstrations and Presentations at SC18:
 ** <i>Platform Independent Run Time HPC Monitoring, Analysis, and Feedback at Any-Scale</i><br> J. Brandt -- Featured Presentation at DOE Booth Wed Nov 14 4-4:45 pm
