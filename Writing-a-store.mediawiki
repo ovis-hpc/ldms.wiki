@@ -2,6 +2,27 @@
 
 The easiest way to write a store_plugin, is to look at an existing one, like store_flatfile.
 
+    About store_flatfile: Stores each metric into its own file
+    Run script:
+         load name=store_flatfile
+         config name=store_flatfile path=/tmp/gentile/ldmstest/26249/store 
+         strgp_add name=store_flatfile plugin=store_flatfile schema=meminfo container=fmeminfo 
+         strgp_prdcr_add name=store_flatfile regex=.*      
+         strgp_start name=store_flatfile     
+    Stores: > ls XXX/fmeminfo/meminfo
+         Active
+         Active(anon)
+         Active(file)
+         ...
+    Contents:
+         > more Active
+         1571455657.385547 localhost1 0 2432912
+         1571455658.386768 localhost1 0 2435064
+         1571455659.387970 localhost1 0 2435768
+         1571455660.389186 localhost1 0 2434616
+
+
+
 === Required Functions ===
 Required functions for all samplers are defined in the ldmsd_store struct definition, near the bottom of the file. This defines the specific functions to be called at various points. The get_plugin function returns the struct for this plugin.
 
