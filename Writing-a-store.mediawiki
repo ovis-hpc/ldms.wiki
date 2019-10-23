@@ -1,4 +1,3 @@
-Under construction
 
 The easiest way to write a store_plugin, is to look at an existing one, like store_flatfile.
 == Basics ==
@@ -35,7 +34,7 @@ About the functions:
 * <I>term</I> -- called when the store plugin terminates.
 * <I>open</I> -- the store group opens individual stores (e.g., csv files) have the option of opening on demand. 
 * <I>close</I> -- the store group closes individual stores.
-* <I>flush</I> -- individual stores (e.g., csv files) can have the option of flushing on demand. You might choose to do this if you have been relying on system buffering to flush, but you want to trigger a flush in order to ensure that the data is written to the store.
+* <I>flush</I> -- individual stores (e.g., csv files) may want to have the option of flushing. You might choose to do this if you have been relying on system buffering to flush, but you want to trigger a flush in order to ensure that the data is written to the store. 
 Other:
 * <I>msglog</I> -- wrapper call for logging. Log levels are: LDMSD_LDEBUG, LDMSD_LINFO, LDMSD_LWARNING, LDMSD_LERROR, LDMSD_LCRITICAL, LDMSD_LALL.
 * <I>SAMP</I> -- #define for the store plugin name, for convenience (e.g., "meminfo"); not used for csv, but could be.
