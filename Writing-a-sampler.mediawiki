@@ -357,6 +357,28 @@ Querying:
     -------------- ------------------------ ------ ------ ------ ------ ------ ---------- ----------------- ----------------- --------
     Total Sets: 2, Meta Data (kB): 1.15, Data (kB) 0.28, Memory (kB): 1.43
                                                                                                                       
+This is a good example of a case where multiple calls to <I>config</I> need to be supported. A convention for these situations is that the keyword 'action' be used to distinguish how each of the config lines should be handled:
+    
+    static int config(struct ldmsd_plugin *self, struct attr_value_list *kwl, struct attr_value_list *avl)
+    {
+        ...
+    
+        action = av_value(avl, "action");
+        if (action) {
+                rc = 0;
+                if (0 == strcmp(action, "add_schema")) {
+                        rc = config_add_schema(avl);
+                } else if (0 == strcmp(action, "add_set")) {
+                        rc = config_add_set(avl);
+                } else if (0 == strcmp(action, "default")) {
+                        rc = config_add_default(avl);
+                } else {
+                        msglog(LDMSD_LERROR, "test_sampler: Unrecognized "
+                                "action '%s'.\n", action);
+                        rc = EINVAL;
+                }
+                return rc;
+        }
 
 <!-- TODO: what is set_array for? -->
 
