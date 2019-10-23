@@ -1,6 +1,25 @@
 
 == Basics ==
 The easiest way to write a sampler, is to look at an existing one, like meminfo.
+    
+    Meminfo overview:
+    About: Samples from /proc/meminfo
+    Run script:
+       load name=meminfo                                                                                          
+       config name=meminfo producer=localhost1 instance=localhost1/meminfo  schema=meminfo component_id=1        
+       start name=meminfo interval=1000000
+    
+    Querying:    
+    XXX/OVIS-4.3.1/sbin/ldms_ls -x sock -p 61101 -a ovis -A conf=/tmp/secret -l
+    localhost1/meminfo: consistent, last update: Fri Oct 18 21:34:42 2019 -0600 [187636us] 
+    M u64        component_id                               1
+    D u64        job_id                                     0
+    D u64        app_id                                     0
+    D u64        MemTotal                                   32924784
+    D u64        MemFree                                    8213892
+    D u64        MemAvailable                               26760388
+    D u64        Buffers                                    832084
+
 
 === Required Functions ===
 Required functions for all samplers are defined in the ldmsd_sampler struct definition, near the bottom of the file. This defines the specific functions to be called at various points. The <I>get_plugin</I> function returns the struct for this plugin.
