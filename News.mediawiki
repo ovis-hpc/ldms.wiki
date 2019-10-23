@@ -13,8 +13,6 @@ Release News:
 
 Meeting News:
 * <a href="https://sites.google.com/view/LDMSCON2019">LDMS Users Group Meeting Conference</a> in Orlando, Florida Oct 22-24.
-
-== 2019 ==
 * Interested in HPC Monitoring and Analysis? <a href="https://sites.google.com/site/hpcmaspa2019">Workshop on Monitoring and Analysis for HPC Systems Plus Applications</a> @ IEEE Cluster 2019 in Sept 2019!
 
 Other:
