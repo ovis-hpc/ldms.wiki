@@ -1,9 +1,10 @@
+== Basics ==
 
 The easiest way to write a store_plugin, is to look at an existing one, like store_flatfile.
-== Basics ==
-Required functions for all samplers are defined in the ldmsd_store struct definition, near the bottom of the file. This defines the specific functions to be called at various points. The get_plugin function returns the struct for this plugin.
 
 === Required Functions ===
+Required functions for all samplers are defined in the ldmsd_store struct definition, near the bottom of the file. This defines the specific functions to be called at various points. The get_plugin function returns the struct for this plugin.
+
 
      .base = {
                         .name = "csv",
