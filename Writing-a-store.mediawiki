@@ -85,7 +85,10 @@ If you are using a configuration file, a non-zero return from <I>config</I> will
 ==== Open ====
 <I>open</I> on a store is called (roughly) when the store_group's store_handle is null, which is when the store_group is started or when the store_group is explicitly closed. So in many cases, the open may only be called once.
 
-At this point, the schema name is known, and, via the metric_list, the metric names and types, however if there is an array, the size is not known. This limits the ability to make some headers at this point. Only at the <I>store</I> call are the values, and hence the number of values in an array, are known.
+Arguments to open include container and schema name. This enables opening the container (e.g., setting a full file path). Via the metric_list, the metric names and types are also known, however if there is an array, the size is not known. This limits the ability to make some headers at this point. Only at the <I>store</I> call are the values, and hence the number of values in an array, are known.
+
+Return value: pointer to the store or NULL if fails
+
 
 ==== Store ====
 <I>store</I> is handed as parameters the store_handle, the set, and an array of metric indicies with the length of that array.
@@ -114,6 +117,8 @@ d) iterate through the metrics, check the type to write the value correctly
                                                 rc, s_handle->path);
                         break;
 
+
+Return code: <I>store</I> is called repeatedly. The store_group does not check the return value of the store. No way to know if store call completed properly.
 
 ==== Close ====
 <I>close</I> can be used to close a store, for example closing a file handle. Closing a store manually, does not result in that state being transmitted to the store group. The store_group being stopped will call each of its stores to be closed.
