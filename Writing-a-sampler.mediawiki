@@ -151,7 +151,29 @@ A non-zero return code from <I>sample</I> will stop the plugin. If an error case
 
     return  "config name=" SAMP BASE_CONFIG_USAGE;
 
-TODO: add how to view usage, other than looking at the source
+Usage can be seen at the command line by: 
+ 
+    > ldmsd -u meminfo
+     LDMSD plugins in XXX/lib/ovis-ldms : 
+    ======= SAMPLER meminfo:
+     config name=meminfoproducer=<name> instance=<name> [component_id=<int>] [schema=<name>]
+       [job_set=<name>] [job_id=<name>] [app_id=<name>] [job_start=<name>] [job_end=<name>]
+       [uid=<user-id>] [gid=<group-id>] [perm=<mode_t permission bits>]
+    producer     A unique name for the host providing the data
+    instance     A unique name for the metric set
+    component_id A unique number for the component being monitored, Defaults to zero.
+    schema       The name of the metric set schema, Defaults to the sampler name
+    job_set      The instance name of the set containing the job data, default is 'job_info'
+    job_id       The name of the metric containing the Job Id, default is 'job_id'
+    app_id       The name of the metric containing the Application Id, default is 'app_id'
+    job_start    The name of the metric containing the Job start time, default is 'job_start'
+    job_end      The name of the metric containing the Job end time, default is 'job_end'
+    uid          The user-id of the set's owner (defaults to geteuid())
+    gid          The group id of the set's owner (defaults to getegid())
+    perm         The set's access permissions (defaults to 0777)
+
+=========================
+
 
 ==== Term ====
 <I>term</I> is called when the plugin is terminated. In <I>term</I> be sure to close any file handles, delete the base, and delete the set, in addition to any other memory you may have allocated in your code
