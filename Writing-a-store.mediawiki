@@ -294,4 +294,5 @@ c) <I>schema names</I> -- no ldmsd nor any current store checks that a schema ha
 
 
 === Current limitations on <I>store_csv</I> ===
+under construction
 <!-- don't think the hash checking has been put in. maybe changed in v5 -->
