@@ -114,7 +114,7 @@ c) Once all the metrics have been added, get the <I>set</I>:
 
 The <I>sample</I> function adds values to the metrics in the set. In addition, some values will been need to be obtained and set for the <I>base</I>, for example, the timestamp of the set.
 
-a) We first check to make sure we still have a set:
+a) We first check to make sure we have a set (in case sample is called on a non-configured plugin):
 
     if (!set) {
                 msglog(LDMSD_LDEBUG, SAMP ": plugin not initialized\n");
