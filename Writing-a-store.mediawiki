@@ -76,11 +76,10 @@ Some details of interest are described in more detail below.
     
 You may want to prevent config from being called multiple times if your code is not prepared to handle the implications of the changes in <I>config</I>. For example, if your config creates a file, then subsequent calls to <I>config</I> on a running sampler, would have to handle the how these changes impact the current file, particularly while storing is occurring. 
 
-At the time of <I>config</I> information about the sets to be stored is unknown. This prevents doing much in the config. 
+At the time of <I>config</I> information about the sets to be stored is unknown. This prevents doing much in the config, beyond parsing general variables. 
 
 If you are using a configuration file, a non-zero return from <I>config</I> will abort processing the configuration file.
 
-Return code: a non-zero return will abort processing of the configuration file.
 
 
 ==== Open ====
