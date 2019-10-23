@@ -11,9 +11,8 @@ Release News:
 ** Latest Update: V3 branches continue to be hosted here, but will be deprecated soon. 
 
 Meeting News:
-** <pre style="color: red;">LDMS Users Group Meeting Conference in Orlando, Florida Oct 22-24. 
-All information at: https://sites.google.com/view/LDMSCON2019</pre>
-** Interested in HPC Monitoring and Analysis? <a href="https://sites.google.com/site/hpcmaspa2019">Workshop on Monitoring and Analysis for HPC Systems Plus Applications</a> @ IEEE Cluster 2019 in Sept 2019!
+* <pre style="color: red;">LDMS Users Group Meeting Conference in Orlando, Florida Oct 22-24. All information at: https://sites.google.com/view/LDMSCON2019</pre>
+* Interested in HPC Monitoring and Analysis? <a href="https://sites.google.com/site/hpcmaspa2019">Workshop on Monitoring and Analysis for HPC Systems Plus Applications</a> @ IEEE Cluster 2019 in Sept 2019!
 
 Other:
 * [https://csl.illinois.edu/news/protecting-super-computing-environments-artificial-intelligence Sandia-UIUC collaboration on AI for Supercomputer Diagnostics]
