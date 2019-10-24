@@ -28,7 +28,7 @@
  * [[Writing a sampler| Writing-a-sampler]]
  * [[Writing a store| Writing-a-store]]
 
-#### LDMSCON2019 Tutorials
+##### LDMSCON2019 Tutorials
 * [[LDMSCON2019 v4 Sampler and Store Writing Tutorial (pdf)|resources/LDMSCON2019/LDMSv4_SamplerStoreTutorials_LDMSCON2019.pdf]]. Tutorial sampler and store code will be pushed to the src shortly.
 
 #### Misc
