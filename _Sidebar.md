@@ -3,7 +3,7 @@
 * [[Feature Overview|Feature-Overview]]
 * [[LDMS Data Facilitates Analysis|LDMS-Data-Facilitates-Analysis]]
 * [[User Group Meeting Notes]] - _BiWeekly!_
-* [Publications and Presentations](https://github.com/ovis-hpc/ovis-publications/wiki) <!-- (https://ovis.ca.sandia.gov/index.php/Publications_and_presentations) -->
+* [Publications](https://github.com/ovis-hpc/ovis-publications/wiki) <!-- (https://ovis.ca.sandia.gov/index.php/Publications_and_presentations) -->
 * [[News|News]]
 * [[Help|Help]]
 ## LDMS v4 Documentation
