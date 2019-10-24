@@ -55,3 +55,4 @@ Weekly: https://zoom.us/meeting/599135580/ics?icsToken=3217cff686a0221545a886a61
 
 == LDMSCON - Annual LDMS Users Group Meetings ==
 * [[LDMSCON2019 | https://sites.google.com/view/LDMSCON2019]] @ University of Central Florida in Orlando October 22 - 24, 2019 
+** LDMSCON tutorials will be linked to in the sidebar. Instructions on getting the VM's will be posted here.
