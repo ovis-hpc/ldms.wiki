@@ -4,7 +4,7 @@ __TOC__
 == What version do I have? ==
 You can check the version of your <i>ldmsd</i> with:
  
- ldmsd -V
+ > ldmsd -V
  LDMSD Version: 4.1.1
  LDMS Protocol Version: 4.1.0.0
  LDMSD Interface Version: 3.2.2.0
