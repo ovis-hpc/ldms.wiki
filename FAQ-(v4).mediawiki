@@ -46,7 +46,7 @@ For configuration best practices and example scripts, see the <i>Configuration</
     uid          The user-id of the set's owner (defaults to geteuid())
     gid          The group id of the set's owner (defaults to getegid())
     perm         The set's access permissions (defaults to 0777)
-  
+   
   =========================
 
 == Why is my csv store not writing out data? ==
