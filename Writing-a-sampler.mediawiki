@@ -245,7 +245,7 @@ XXX/ldms/src/sampler/contrib/mysite/mysampler/Makefile.am
     CORE = ../../../core
     SAMPLER= ../../../sampler
     AM_CFLAGS = -I$(srcdir)/$(CORE) -I$(top_srcdir) -I../../.. @OVIS_LIB_INCDIR_FLAG@ \
-                -I$(srcdir)/../../.. ldmsd
+                -I$(srcdir)/../../../ldmsd
     AM_LDFLAGS = @OVIS_LIB_LIB64DIR_FLAG@ @OVIS_LIB_LIBDIR_FLAG@
     
     BASE_LIBADD = ../../libsampler_base.la
