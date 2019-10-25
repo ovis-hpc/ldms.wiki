@@ -28,6 +28,7 @@ where:
 For configuration best practices and example scripts, see the <i>Configuration</i> section under the main wiki menu
 
 == How do I see the usage for a Plugin ==
+  
   > ldmsd -u meminfo
   LDMSD plugins in XXX/lib64/ovis-ldms : 
   ======= SAMPLER meminfo:
