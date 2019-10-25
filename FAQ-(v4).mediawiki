@@ -3,6 +3,7 @@ __TOC__
 
 == What version do I have? ==
 You can check the version of your <i>ldmsd</i> with:
+ 
  ldmsd -V
  LDMSD Version: 4.1.1
  LDMS Protocol Version: 4.1.0.0
@@ -16,6 +17,7 @@ where:
 * git-SHA - git checkout SHA
 
 You can check the version of your <i>ldms_ls</i> with:
+ > ldms_ls -V
  LDMS_LS Version: 4.1.1
  LDMS Protocol Version: 4.1.0.0
 
