@@ -19,6 +19,8 @@ in the standard location where an ldmsd systemd service script will find it.
 * [[p2 agg.admin.vrjson v0]] the L1 ldmsd@agg aggregator/store configuration file for admin nodes of mycluster
 * [[p2 mycluster.vrjson v0]] the L2 ldmsd@mycluster aggregator/store configuration file for remote host myl2
 
+We see in the vrjson files that there's a lot of repetitiveness in plug-in configuration. The current example is based on a real v3 ldmsd deployment. In v5, we could have plug-in 'base' be where we set the defaults for things like jobset : ${HOSTNAME}/job_info and eliminate the repetition. Whether 'job' should be in the sampler base is out of scope for this discussion.
+ 
 # very-relaxed-json
 
 The json simplifications are:
