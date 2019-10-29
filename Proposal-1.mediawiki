@@ -1,4 +1,4 @@
-This documents a process for creating change proposals. This document is not prescriptive, but intended to be helpful. Proposals are not needed for bug fixes, but are desired to document significant feature changes.
+This documents a process for creating change proposals. This document is not prescriptive, but intended to be helpful. Proposals are not needed for bug fixes, but are desired to document significant feature changes. This page is intended to reflect the discussion on process held at LDMSCON 2019. Errors and omissions shall be corrected as the community evolves the process.
 
 * Create an issue in the issue tracker describing what problem needs addressing.
 * Gather community input on what others may need in the same topic area and what hidden constraints may exist.
