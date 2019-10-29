@@ -1,0 +1,24 @@
+```
+## bootnode genders ##
+mycluster[1-154],mcgw[1-6],mcln1 bootnode=mcadmin1
+mycluster[155-308],mcgw[7-12],mcln2 bootnode=mcadmin2
+mycluster[309-462],mcgw[13-18],mcln3 bootnode=mcadmin3
+mycluster[463-616],mcgw[19-24],mcln4 bootnode=mcadmin4
+mycluster[617-770],mcgw[25-30],mcln5 bootnode=mcadmin5
+mycluster[771-924],mcgw[31-36],mcln6 bootnode=mcadmin6
+mycluster[925-1078],mcgw[37-42],mcln7 bootnode=mcadmin7
+mycluster[1079-1232],mcgw[43-48],mcln8 bootnode=mcadmin8
+mcgw[1-48] gateway
+mcadmin[1-8] admin
+mcln[1-8] login
+mycluster[1-1232] compute
+
+# Run data collectors (ldmsd.service == ldmsd@local) on all nodes
+mycluster[1-1232],mcgw[1-48],mycluster-login[1-8] ldmsd=local
+
+# Run ldmsd@local and ldmsd@agg on admins
+mcadmin[1-8] ldmsd=local,agg
+
+# Run l2 ldmsd@mycluster on myl2
+myl2 ldmsd=mycluster
+```
