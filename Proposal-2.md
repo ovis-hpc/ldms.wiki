@@ -32,7 +32,7 @@ This feature is desired for LDMS v5 with possibility of back-port to version 4.
 * @morrone suggests TOML https://github.com/toml-lang/toml
 * @baallan recollects YAML was not met with enthusiasm previously; indentation should not be significant.
 * @baallan suggests that a very relaxed JSON mappable to json is nice.
-* @baallan TOML, like JSON, doesn't need all the quoting since data typing is not needed; the [header] neatly eliminates the matching brace editing concerns of @gentile.
+* @baallan TOML, like JSON, doesn't need all the quoting since data typing is not needed; the [header] neatly eliminates the matching brace editing concerns of @gentile. The [[header]] notation for building arrays of values addresses the lack of arrays in .INI syntax.
 
 # Possible solutions
 * @tom95858 v5 is presently incorporating JSON. JSON or any other syntax would need work to define the full vocabulary needed to specify recent and upcoming features (failover, groups, etc, etc).
