@@ -1,7 +1,5 @@
 __NOTOC__
 
-<b>[[OVIS/LDMS Users Group | https://sites.google.com/view/LDMSCON2019]] @ University of Central Florida in Orlando October 22 - 24, 2019 -- Happening Now!</b>
-
 == The OVIS High Performance Computing Monitoring, Analysis, and Visualization Project ==
 === What is OVIS? ===
 <b>OVIS</b> <!--|https://www.opengridcomputing.com/wordpress/index.php/ovis/--> is a collection of sub-projects that, as an aggregate, provide HPC targeted capabilities for lightweight monitoring and high performance analysis of monitored information and events.
