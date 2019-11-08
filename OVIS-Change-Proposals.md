@@ -1,2 +1,3 @@
 # [[Proposal 1]] The proposal process
 # [[Proposal 2]] Non-genders, non-imperative configuration files
+# [[Proposal 3]] New contrib plugins structure
