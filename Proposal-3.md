@@ -1,5 +1,5 @@
 
-This proposal was discussed in and around LDMSCON 2019 as the result of tutorial development, rather than as an issue on the tracker. We seek to empower the community to develop plugins in a way which makes it relatively painless to integrate them into builds of the ovis framework and package them widely.
+This proposal was discussed in and around LDMSCON 2019 as the result of tutorial development, rather than as an issue on the tracker. We seek to empower the community to develop plugins in a way which makes it relatively painless to integrate them into builds of the ovis framework and package them widely. Additional discussion is at: https://github.com/ovis-hpc/ovis/pull/72.
 
 Out of scope here is discussion of better C APIs. Only build decoupling and integration figures here.
 
