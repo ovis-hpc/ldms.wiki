@@ -14,18 +14,22 @@ Out of scope here is discussion of better C APIs. Only build decoupling and inte
 # Possible solutions
 1. Provide LDMS dependent project build examples, but keep 3rd party code entirely out ldms tree (no 'contrib' directories). Third party/alpha plugins could be incorporated in binary packaging, but they would be on the packaging organization to support.
 2. Add post-install hooks to the build, such that after make install in lib or ldms, the hook tries to build any packages that were listed in a configure argument.
+3. Have a ldms/src/contrib tree, where each contribution is by default disabled in the ovis configure.
 
 # Evaluation of solutions
 * (1) places the least burden on core maintainers but is less encouraging of community involvement. It also tends to lead to violations (bit rot) of the requirement to ensure that all needed information is exported to 3rd parties by the base installation.
+* (3) has bee prototyped in https://github.com/ovis-hpc/ovis/pull/72 for version 4.3.
 * (2) has been prototyped as https://github.com/ovis-hpc/ovis/pull/72 for version 4.3. The prototype has the following properties:
   * Each plugin or plugin set lives in its own directory. Subtrees are possible.
   * There is no back-compatibility with previously released versions of ovis (which do not ensure all needed build information is available).
-  * The contributed plugins copied into the ovis source tree are managed by the base build (post-install) launching a specifically named shell script, ldms_build.sh.
+  * The third-plugins projects copied into the ovis source tree are managed by the base build (post-install) launching a specifically named shell script, ldms_build.sh.
     * This ldms_build.sh script is responsible for compiling and installing  to the ovis install locations all in one shot; the ovis location configurations are all provided by the base install in $ovis_ldms_pkglibdir files.
     * The ovis source tree provides example of ldms_build.sh based on autotools.
     * Users desiring to use some other build system (bjam, cmake, gnu make) are not constrained to use autotools.
-  * The contrib examples provided as part of ldms all include a my_build.sh script that allows the plugin to be built, debugged, and installed without being part of an ovis source tree build.
+  * The third-plugins example provided as part of ldms includes a my_build.sh script that allows the plugin to be built, debugged, and installed without being part of an ovis source tree build.
   * Unless an environment override is provided, the ldmsd installation found in the user's PATH is used by my_plugin.sh to build the plugins and installation will be to the ldms installation tree locations. 
-  * The plugin developer is free to modify the install arguments or process used in my_plugin.sh if desired.
+  * The plugin developer is free to modify the install arguments or process used in their variant of my_plugin.sh as desired.
 
-# (When appropriate, an agreed solution, implementation team, review/test team, and expected release time/version go here)
+# Resolution thus far:
+* Solution 2 (#PR 88)is generally agreeable to those that discussed it as part of the PR #72 discussion.
+* Solution 3 (# PR 72) has mixed reviews.
