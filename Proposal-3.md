@@ -18,7 +18,7 @@ Out of scope here is discussion of better C APIs. Only build decoupling and inte
 
 # Evaluation of solutions
 * (1) places the least burden on core maintainers but is less encouraging of community involvement. It also tends to lead to violations (bit rot) of the requirement to ensure that all needed information is exported to 3rd parties by the base installation.
-* (3) has bee prototyped in https://github.com/ovis-hpc/ovis/pull/72 for version 4.3.
+* (3) has bee prototyped in https://github.com/ovis-hpc/ovis/pull/88 for version 4.3.
 * (2) has been prototyped as https://github.com/ovis-hpc/ovis/pull/72 for version 4.3. The prototype has the following properties:
   * Each plugin or plugin set lives in its own directory. Subtrees are possible.
   * There is no back-compatibility with previously released versions of ovis (which do not ensure all needed build information is available).
