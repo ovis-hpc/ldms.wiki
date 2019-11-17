@@ -2,9 +2,11 @@
 
 == 2019 ==
 Release News:
+* V4 is now master! 
 * V4: 
-** ''2019.10.22 - LDMS OVIS-4.3.2_Beta Release'' This is the latest Official Release!
-*** V4.3.2_Beta is incompatible with V4.2.X -- please recompile all code and utilities (e.g., ldms_ls).
+** ''2019.11.12 - LDMS OVIS-4.3.3_Beta Release''
+** ''2019.10.22 - LDMS OVIS-4.3.2_Beta Release'' 
+*** V4.3.X is incompatible with V4.2.X -- please recompile all code and utilities (e.g., ldms_ls).
 ** ''2019.06.13 - LDMS OVIS-V4.2.3 Release'' 
 ** ''2019.02.28 - LDMS OVIS-V4.2.1-rc1 Release'' 
 ** ''2019.02.04 - LDMS OVIS-V4.2_Beta Release!'' This is deprecated as of OVIS-V4.2.1-rc1.
