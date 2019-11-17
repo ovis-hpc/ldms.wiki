@@ -220,7 +220,7 @@ A per-store directory structure is also in work for the main-line stores.
 
 XXX/ldms/configure.ac 
     
-    OPTION_DEFAULT_ENABLE([mystore], [ENABLE_MYSTORE])
+    OPTION_DEFAULT_ENABLE([mystore], [ENABLE_MYSITESTORE])
 
     AC_CONFIG_FILES([Makefile src/Makefile src/core/Makefile...
                 src/contrib/store/mysite/Makefile
@@ -237,7 +237,7 @@ XXX/ldms/src/contrib/store/Makefile.am
 XXX/ldms/src/contrib/store/mysite/Makefile.am
     
     if ENABLE_MYSITESTORE
-        MAYBE_MY_SITESTORE = mystore
+        MAYBE_MYSITESTORE = mystore
     endif
     SUBDIRS += $(MAYBE_MYSITESTORE) 
 
@@ -259,7 +259,7 @@ XXX/ldms/src/contrib/store/mysite/mystore/Makefile.am
     ldmsstoreincludedir = $(includedir)/ldms
     ldmsstoreinclude_HEADERS = 
                 
-    if ENABLE_MYSTORE
+    if ENABLE_MYSITESTORE
     libmystore_la_SOURCES = mystore.c
     libmystore_la_CFLAGS = $(AM_CFLAGS)
     libmystore_la_LIBADD = $(STORE_LIBADD)
