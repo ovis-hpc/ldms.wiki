@@ -31,5 +31,5 @@ Out of scope here is discussion of better C APIs. Only build decoupling and inte
   * The plugin developer is free to modify the install arguments or process used in their variant of my_plugin.sh as desired.
 
 # Resolution thus far:
-* Solution 2 (#PR 88)is generally agreeable to those that discussed it as part of the PR #72 discussion.
+* Solution 2 (#PR 88)is generally agreeable to those that discussed it as part of the PR #72 discussion. UPDATE: #PR96 which was rebased #PR88 has been merged into master.
 * Solution 3 (# PR 72) has mixed reviews.
