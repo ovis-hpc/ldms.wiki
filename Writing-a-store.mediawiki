@@ -206,11 +206,13 @@ The other is a per-target lock, which is used when writing to a store and change
 == Directory and Supporting Files ==
 Contributed store_plugins will go under a <I>contrib</I> directory in their own directory, as described in [[Contributing]]. Include not only the store_plugin, but also the Makefile.am, and the man page for the plugin.
 
+NOTE: this directory structure has changed slightly since the LDMSCON2019 tutorial slides.
+
 The following assumes a directory structure of:
-    XXX/ldms/src/store/contrib/mysite
+    XXX/ldms/src/contrib/store/mysite
 
 where all of the stores for mysite will be in subdirectories under mysite. E.g.:
-    XXX/ldms/src/store/contrib/mysite/mystore
+    XXX/ldms/src/contrib/store/mysite/mystore
 
 
 A per-store directory structure is also in work for the main-line stores.
@@ -221,22 +223,26 @@ XXX/ldms/configure.ac
     OPTION_DEFAULT_ENABLE([mystore], [ENABLE_MYSTORE])
 
     AC_CONFIG_FILES([Makefile src/Makefile src/core/Makefile...
-                src/store/contrib/mysite/Makefile
-                src/store/contrib/mysite/mystore/Makefile
+                src/contrib/store/mysite/Makefile
+                src/contrib/store/mysite/mystore/Makefile
 
-XXX/ldms/src/store/contrib/Makefile.am
+XXX/ldms/src/contrib/store/Makefile.am
     
-    SUBDIRS += mysite
-    
-
-XXX/ldms/src/store/contrib/mysite/Makefile.am
-    
-    if ENABLE_MYSTORE
-    SUBDIRS += mystore
+    if ENABLE_MYSITESSTORE
+        MAYBE_MYSITESSTORE = mysite
     endif
+    SUBDIRS += $(MAYBE_MYSITESTORE) 
 
 
-XXX/ldms/src/store/contrib/mysite/mystore/Makefile.am
+XXX/ldms/src/contrib/store/mysite/Makefile.am
+    
+    if ENABLE_MYSITESTORE
+        MAYBE_MY_SITESTORE = mystore
+    endif
+    SUBDIRS += $(MAYBE_MYSITESTORE) 
+
+
+XXX/ldms/src/contrib/store/mysite/mystore/Makefile.am
 
     
     SUBDIRS =
@@ -259,6 +265,7 @@ XXX/ldms/src/store/contrib/mysite/mystore/Makefile.am
     libmystore_la_LIBADD = $(STORE_LIBADD)
     pkglib_LTLIBRARIES += libmystore.la
     endif
+    EXTRA_DIST = Plugin_mystore.man
 
 ==== man page ====
 
