@@ -14,6 +14,7 @@ Release News:
 ** Latest Update: V3 branches continue to be hosted here, but will be deprecated soon. 
 
 Meeting News:
+* LDMS Demos and developers at SC! “Advances in HPC Monitoring, Run-Time Performance Analysis, Visualization, and Feedback”  Wed Nov 22 @ DOE Booth 925 Station 2
 * <a href="https://sites.google.com/view/LDMSCON2019">LDMS Users Group Meeting Conference</a> in Orlando, Florida Oct 22-24.
 * Interested in HPC Monitoring and Analysis? <a href="https://sites.google.com/site/hpcmaspa2019">Workshop on Monitoring and Analysis for HPC Systems Plus Applications</a> @ IEEE Cluster 2019 in Sept 2019!
 
