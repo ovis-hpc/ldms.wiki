@@ -202,13 +202,15 @@ Usage can be seen at the command line by:
         set = NULL;
 
 === Directory and Supporting files ===
-Contributed samplers go under the <I>contrib</I> directory in their own directory, as described in [[Contributing]]. Include not only the sampler, but also the Makefile.am, the man page for the sampler, and any test.
+Contributed samplers go under the <I>contrib/sampler</I> directory in their own directory, as described in [[Contributing]]. Include not only the sampler, but also the Makefile.am, the man page for the sampler, and any test.
+
+NOTE: this directory structure has changed slightly since the LDMSCON2019 tutorial slides.
 
 The following assumes a directory structure of:
-    XXX/ldms/src/sampler/contrib/mysite
+    XXX/ldms/src/contrib/sampler/mysite
 
 where all of the samplers for mysite will be in subdirectories under mysite. E.g:
-    XXX/ldms/src/sampler/contrib/mysite/mysampler
+    XXX/ldms/src/contrib/sampler/mysite/mysampler
 
 A per-sampler directory structure is also in work for the main-line samplers.
 ==== Makefile.am ====
@@ -220,22 +222,27 @@ XXX/ldms/configure.ac
     OPTION_DEFAULT_ENABLE([mysampler], [ENABLE_MYSAMPLER])
 
     AC_CONFIG_FILES([Makefile src/Makefile src/core/Makefile...
-                src/sampler/contrib/mysite/Makefile
-                src/sampler/contrib/mysite/mysampler/Makefile
+                src/contrib/sampler/mysite/Makefile
+                src/contrib/sampler/mysite/mysampler/Makefile
 
 
-XXX/ldms/src/sampler/contrib/Makefile.am
+XXX/ldms/src/contrib/sampler/Makefile.am
     
-    SUBDIRS += mysite
+if ENABLE_MYSITESAMPLER
+    MAYBE_MYSITESAMPLER = mysite
+endif
+SUBDIRS += $(MAYBE_MYSITESAMPLER) 
 
-XXX/ldms/src/sampler/contrib/mysite/Makefile.am
+
+XXX/ldms/src/contrib/sampler/mysite/Makefile.am
     
-    if ENABLE_MYSAMPLER
-    SUBDIRS += mysampler
-    endif
+if ENABLE_MYSITESAMPLER
+    MAYBE_MY_SITESAMPLER = mysampler
+endif
+SUBDIRS += $(MAYBE_MYSITESAMPLER) 
 
 
-XXX/ldms/src/sampler/contrib/mysite/mysampler/Makefile.am
+XXX/ldms/src/contrib/sampler/mysite/mysampler/Makefile.am
     
     pkglib_LTLIBRARIES =
     lib_LTLIBRARIES =
@@ -266,6 +273,7 @@ XXX/ldms/src/sampler/contrib/mysite/mysampler/Makefile.am
         mysampler_test_SOURCES = mysampler.c mysampler.h
         mysampler_test_CFLAGS = -DMAIN
      endif
+     EXTRA_DIST = Plugin_mysampler.man
 
 
 ==== man page ====
