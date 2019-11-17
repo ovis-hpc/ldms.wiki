@@ -219,7 +219,7 @@ Add lines in the following:
 
 XXX/ldms/configure.ac 
     
-    OPTION_DEFAULT_ENABLE([mysampler], [ENABLE_MYSAMPLER])
+    OPTION_DEFAULT_ENABLE([mysampler], [ENABLE_MYSITESAMPLER])
 
     AC_CONFIG_FILES([Makefile src/Makefile src/core/Makefile...
                 src/contrib/sampler/mysite/Makefile
@@ -237,7 +237,7 @@ XXX/ldms/src/contrib/sampler/Makefile.am
 XXX/ldms/src/contrib/sampler/mysite/Makefile.am
     
     if ENABLE_MYSITESAMPLER
-        MAYBE_MY_SITESAMPLER = mysampler
+        MAYBE_MYSITESAMPLER = mysampler
     endif
     SUBDIRS += $(MAYBE_MYSITESAMPLER) 
 
