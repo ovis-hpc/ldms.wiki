@@ -228,18 +228,18 @@ XXX/ldms/configure.ac
 
 XXX/ldms/src/contrib/sampler/Makefile.am
     
-if ENABLE_MYSITESAMPLER
-    MAYBE_MYSITESAMPLER = mysite
-endif
-SUBDIRS += $(MAYBE_MYSITESAMPLER) 
+    if ENABLE_MYSITESAMPLER
+        MAYBE_MYSITESAMPLER = mysite
+    endif
+    SUBDIRS += $(MAYBE_MYSITESAMPLER) 
 
 
 XXX/ldms/src/contrib/sampler/mysite/Makefile.am
     
-if ENABLE_MYSITESAMPLER
-    MAYBE_MY_SITESAMPLER = mysampler
-endif
-SUBDIRS += $(MAYBE_MYSITESAMPLER) 
+    if ENABLE_MYSITESAMPLER
+        MAYBE_MY_SITESAMPLER = mysampler
+    endif
+    SUBDIRS += $(MAYBE_MYSITESAMPLER) 
 
 
 XXX/ldms/src/contrib/sampler/mysite/mysampler/Makefile.am
