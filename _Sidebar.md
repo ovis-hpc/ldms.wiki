@@ -27,6 +27,7 @@
  * [[Contributing|Contributing]]
  * [[Writing a sampler| Writing-a-sampler]]
  * [[Writing a store| Writing-a-store]]
+ * [[OVIS Change Proposals]]
 
 ##### LDMSCON2019 Tutorials
 * <a href="https://sites.google.com/view/LDMSCON2019">LDMSCON2019</a>
@@ -65,6 +66,4 @@
 
 [Man Pages]: https://ovis-hpc.github.io/ldmsv3_documentation
 
-[[OVIS Change Proposals]]
 
-[[OVIS Public Meetings]]
