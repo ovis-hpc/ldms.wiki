@@ -9,6 +9,8 @@ Some of the alternative methods to obtain application information are:
 * For progress detection, tail or filter a run-time user-specified log file.
 * For configuration detection, try to automatically detect input files and copy them elsewhere.
 
+In many cases, even application developers are not in a position to enforce creation or location of log and configuration files. Many simulation control languages have include statements, making auto-discovery of configuration input impossible.
+
 # Requirements and constraints
 See #116 for initial list. Add extra here.
 
@@ -35,5 +37,7 @@ cheap/no low parse | yes | yes | yes | no | no | yes
 bounded by API |no |no | yes | maybe | maybe | yes
 counters only | no| ? | yes |no  |no | yes
 free of net FS | yes | yes | yes | maybe | no | yes
+
+
 
 # When appropriate, the agreed solution, implementation team, review/test team, and expected release time/version.
