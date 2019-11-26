@@ -1,4 +1,5 @@
 See also issue #116 Lightweight job monitoring support (ljms) and simple user sampler
+https://github.com/ovis-hpc/ovis/issues/116
 
 # Background
 Some of the alternative methods to obtain application information are:
@@ -6,6 +7,7 @@ Some of the alternative methods to obtain application information are:
 * Use kokkos sampler from LDMS to push binary data sets periodically.
 * The shm sampler (aka MPI sampler) to poll shared memory binary data files written by the application.
 * For progress detection, tail or filter a run-time user-specified log file.
+* For configuration detection, try to automatically detect input files and copy them elsewhere.
 
 # Requirements and constraints
 See #116 for initial list. Add extra here.
@@ -24,5 +26,14 @@ See #116 for initial list. Add extra here.
   * Store that is smart enough to just roll with schema changes.
   
 # The merits and demerits of the alternatives, preferably based on examples and (where needed) prototype implementations.
+
+requirement | caliper | kokkos | shm | detect file progress | detect config files | baseline
+---|---|---|---|---|---|---
+free of ldmsd connect | no | no  | yes | yes| yes | yes
+human readable |no |no |no | yes | yes | yes 
+cheap/no low parse | yes | yes | yes | no | no | yes
+bounded by API |no |no | yes | maybe | maybe | yes
+counters only | no| ? | yes |no  |no | yes
+free of net FS | yes | yes | yes | maybe | no | yes
 
 # When appropriate, the agreed solution, implementation team, review/test team, and expected release time/version.
