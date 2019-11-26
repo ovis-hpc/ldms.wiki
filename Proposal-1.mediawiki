@@ -5,6 +5,7 @@ This documents a process for creating change proposals. This document is not pre
 * Identify the version(s) of specific tools (e.g. ldms v5) to which the change is proposed.
 * Create a wiki page (Proposal X) with the next successive proposal number X.
 * Document in that page (preferably as a community activity) or in related pages
+** (Background if needed; be concise and reference/create other pages for details.)
 ** Requirements and constraints
 ** Possible solutions
 ** The merits and demerits of the alternatives, preferably based on examples and (where needed) prototype implementations.
