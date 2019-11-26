@@ -5,7 +5,7 @@ Some of the alternative methods to obtain application information are:
 * Use caliper (LLNL) and pipe the data blobs via LDMS {if/when this combination is available}
 * Use kokkos sampler from LDMS to push binary data sets periodically.
 * The shm sampler (aka MPI sampler) to poll shared memory binary data files written by the application.
-* ? additional ?
+* For progress detection, tail or filter a run-time user-specified log file.
 
 # Requirements and constraints
 See #116 for initial list. Add extra here.
