@@ -8,6 +8,7 @@ Some of the alternative methods to obtain application information are:
 * The shm sampler (aka MPI sampler) to poll shared memory binary data files written by the application.
 * For progress detection, tail or filter a run-time user-specified log file.
 * For configuration detection, try to automatically detect input files and copy them elsewhere.
+* App directly to network database (sql, dsos, etc).
 
 In many cases, even application developers are not in a position to enforce creation or location of log and configuration files. Many simulation control languages have include statements, making auto-discovery of configuration input impossible.
 
@@ -29,14 +30,13 @@ See #116 for initial list. Add extra here.
   
 # The merits and demerits of the alternatives, preferably based on examples and (where needed) prototype implementations.
 
-requirement | caliper | kokkos | shm | detect file progress | detect config files | baseline
----|---|---|---|---|---|---
-free of ldmsd connect | no | no  | yes | yes| yes | yes
-human readable |no |no |no | yes | yes | yes 
-cheap/no low parse | yes | yes | yes | no | no | yes
-bounded by API |no |no | yes | maybe | maybe | yes
-counters only | no| ? | yes |no  |no | yes
-free of net FS | yes | yes | yes | maybe | no | yes
+requirement | caliper | kokkos | shm | detect file progress | detect config files | net database |baseline
+---|---|---|---|---|---|---|---
+free of ldmsd connect | no | no  | yes | yes| yes | yes |yes
+human readable |no |no |no | yes | yes | no| yes 
+cheap/no low parse | yes | yes | yes | no | no | yes |yes
+bounded by API |no |no | yes | maybe | maybe | yes |yes
+free of net FS | yes | yes | yes | maybe | no | no| yes
 
 
 
