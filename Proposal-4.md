@@ -4,7 +4,7 @@ https://github.com/ovis-hpc/ovis/issues/116
 # Background
 Some of the alternative methods to obtain application information are:
 * Use caliper (LLNL) and pipe the data blobs via LDMS {if/when this combination is available}
-* Use kokkos sampler from LDMS to push binary data sets periodically.
+* Use kokkos sampler from LDMS to push json data sets periodically.
 * The shm sampler (aka MPI sampler) to poll shared memory binary data files written by the application.
 * For progress detection, tail or filter a run-time user-specified log file.
 * For configuration detection, try to automatically detect input files and copy them elsewhere.
@@ -33,9 +33,9 @@ See #116 for initial list. Add extra here.
 requirement | caliper | kokkos | shm | detect file progress | detect config files | net database |baseline
 ---|---|---|---|---|---|---|---
 free of ldmsd connect | no | no  | yes | yes| yes | yes |yes
-human readable |no |no |no | yes | yes | no| yes 
-cheap/no low parse | yes | yes | yes | no | no | yes |yes
-bounded by API |no |no | yes | maybe | maybe | yes |yes
+human readable |no |yes |no | yes | yes | no| yes 
+cheap/no low parse | yes | no | yes | no | no | yes |yes
+bounded by API |no |yes | yes | maybe | maybe | yes |yes
 free of net FS | yes | yes | yes | maybe | no | no| yes
 
 
