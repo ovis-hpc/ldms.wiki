@@ -2,7 +2,7 @@ __NOTOC__
 
 == The OVIS High Performance Computing Monitoring, Analysis, and Visualization Project ==
 === What is OVIS? ===
-<b>OVIS</b> <!--|https://www.opengridcomputing.com/wordpress/index.php/ovis/--> is a collection of sub-projects that, as an aggregate, provide HPC targeted capabilities for lightweight monitoring and high performance analysis of monitored information and events.
+<b>OVIS</b> <!-- is a collection of sub-projects that, as an aggregate, provide HPC targeted capabilities for lightweight monitoring and high performance analysis of monitored information and events. --> is a modular system for HPC data collection, transport, storage, analysis, visualization, and response. The OVIS project seeks to enable more effective use of High Performance Computational Clusters via greater understanding of applications' use of resources, including the effects of competition for shared resources; discovery of abnormal system conditions; and intelligent response to conditions of interest.
 
 === Major Components ===
 * <b> Lightweight Distributed Metric Service (LDMS) </b> provides a low overhead monitoring, transport and storage capability.
