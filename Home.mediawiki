@@ -17,5 +17,3 @@ The current distribution includes only the LDMS monitoring, transport, and stora
 * SOS can be downloaded [[here| https://github.com/ovis-hpc/sos-latest-stable]].
 * Baler can be downloaded [[here| https://github.com/ovis-hpc/baler-latest-stable]].
 
-=== More Info ===
-More information, including publications covering OVIS/LDMS and OVIS/Baler design and use can be found at the [[Sandia OVIS Wiki | https://ovis.ca.sandia.gov/index.php/Publications_and_presentations]]
