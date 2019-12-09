@@ -1,6 +1,6 @@
 * Today moved LDMS version to 4.3.3 (this is GA)
 * User questions
-** Lena (LANL) Desired tutorial on LDMS streams
+** Lena (LANL) Desired tutorial on "LDMS streams"
 *** Tom will put together presentation for new year (Jan 6, 2020)
 * Schedule for next year
 ** People on the call like the current time slot
