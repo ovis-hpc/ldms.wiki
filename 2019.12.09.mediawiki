@@ -3,7 +3,7 @@
 ** Lena (LANL) Desired tutorial on "LDMS streams"
 *** Tom will put together presentation for new year (Jan 6, 2020)
 * Schedule for next year
-** People on the call like the current time slot
+** People on the call like the current time slot of 12:00 to 1:00 Pacific every other Monday.
 ** Will send out new invite for 2020 as the current invite was only through Dec. 2019
 ** Targeting June - July 2020 timeframe for LDMSCON2020
 *** Looking at Chicago area
