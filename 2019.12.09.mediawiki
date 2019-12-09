@@ -7,6 +7,6 @@
 ** Will send out new invite for 2020 as the current invite was only through Dec. 2019
 ** Targeting June - July 2020 timeframe for LDMSCON2020
 *** Looking at Chicago area
-*** Trying to avoid collisions with any major conferences or other users group meetings
+*** Trying to find a repeatable (on an annual basis) date that avoids collisions with any major conferences or other users group meetings
 **** ISC -- June 21-25, 2020
 **** IPDPS -- May 18-22, 2020
