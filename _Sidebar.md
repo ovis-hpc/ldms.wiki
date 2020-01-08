@@ -2,6 +2,7 @@
 * [[Home|Home]]
 * [[Feature Overview|Feature-Overview]]
 * [[LDMS Data Facilitates Analysis|LDMS-Data-Facilitates-Analysis]]
+* [[Contributing patches]]
 * [[User Group Meeting Notes]] - _BiWeekly!_
 * [Publications](https://github.com/ovis-hpc/ovis-publications/wiki) <!-- (https://ovis.ca.sandia.gov/index.php/Publications_and_presentations) -->
 * [[News|News]]
