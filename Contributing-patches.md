@@ -12,7 +12,7 @@ Patches to the latest GA release (tag OVIS-4.3.3 as of Jan 7 2020) should be con
 * fork the repository.
 * create your patch branch based on branch OVIS-4.
 * push your patch to your github fork.
-* create a pull request.
+* create a pull request for the OVIS-4 branch.
 
 Patches to the development branch (master as of Jan 7 2020) should be constructed as follows:
 * fork the repository.
