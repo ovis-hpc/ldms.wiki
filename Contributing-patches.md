@@ -10,7 +10,7 @@ LDMS is open source and includes a variety of 3rd party dependencies libraries u
 
 Patches to the latest GA release (tag OVIS-4.3.3 as of Jan 7 2020) should be constructed as follows:
 * fork the repository.
-* create your patch branch based on branch _what_branch_goes_here_?.
+* create your patch branch based on branch OVIS-4?.
 * push your patch to your github fork.
 * create a pull request.
 
