@@ -1,5 +1,6 @@
 * Change in github structure now complete
 ** master is now the same as ovis-next -- this will eventually become v5
 ** OVIS-4 now points to top of v4 development branch
+** Current GA release is tagged OVIS-4.3.3
 * hello-streams-sample branch contains the code that Tom put up as a guide
 ** ldms/src/sampler/hello_stream
