@@ -8,4 +8,5 @@
 * Build problems with RHEL8
 * NERSC having the following in addition to leaking file descriptors
 ** Cannot find the original request of a response number 49527:139662553701696 *** 
-** Error in `/opt/ovis/sbin/ldmsd': double free or corruption (!prev): 0x0000000000ef2620 ***
+** Segfault during systemctl stop <agg> that appears to occur during changing of permissions of CSV files (e.g., some have the perms changed and some don't). This results in the following error in the log files:
+*** Error in `/opt/ovis/sbin/ldmsd': double free or corruption (!prev): 0x0000000000ef2620 ***
