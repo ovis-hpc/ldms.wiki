@@ -4,3 +4,8 @@
 ** Current GA release is tagged OVIS-4.3.3
 * hello-streams-sample branch contains the code that Tom put up as a guide
 ** ldms/src/sampler/hello_stream
+== Problems brought up by users ==
+* Build problems with RHEL8
+* NERSC having the following in addition to leaking file descriptors
+** Cannot find the original request of a response number 49527:139662553701696 *** 
+** Error in `/opt/ovis/sbin/ldmsd': double free or corruption (!prev): 0x0000000000ef2620 ***
