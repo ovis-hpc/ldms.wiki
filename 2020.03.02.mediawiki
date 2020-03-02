@@ -1,0 +1,5 @@
+Agenda:
+
+* <a href=https://sites.google.com/view/ldmscon2020>LDMSCON2020</a> - Aug 4-6 at HPE in Fort Collins CO.
+** 1 day Tutorials. User and Developer presentations. Hands-on sessions with developers.
+** more details & Call for Participation coming soon!
