@@ -3,3 +3,13 @@ Agenda:
 * <a href=https://sites.google.com/view/ldmscon2020>LDMSCON2020</a> - Aug 4-6 at HPE in Fort Collins CO.
 ** 1 day Tutorials. User and Developer presentations. Hands-on sessions with developers.
 ** more details & Call for Participation coming soon!
+* Issues from last time:
+** Ugni File Descriptor leak on CLE 7 (issue 128)
+*** We have just upgraded a system to CLE 7 to begin testing
+** Segfault during systemctl stop
+*** Under investigation. Is this CLE 7 only related?
+** RHEL 8 python 3.x vs 2.7 (issue 131)
+*** System set up to port to python3
+* Other:
+** Trinity
+*** Currently have 4.2 in the image which is old. Had discussed a back port of some part of 4.3 vs their moving to 4.3 which will incur delay. UPDATE: This is currently on hold, while LDMS on CLE7 is being tested.
