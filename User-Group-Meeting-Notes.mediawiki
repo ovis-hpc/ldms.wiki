@@ -55,6 +55,6 @@ Weekly: https://zoom.us/meeting/599135580/ics?icsToken=3217cff686a0221545a886a61
 * The google group ovis-hpc mailing list has been deprecated.
 
 == LDMSCON - Annual LDMS Users Group Meetings ==
-* [[LDMSCON Series | https://sites.google.com/view/LDMSCON]] - LDMSCON2020 announcement coming soon!
+* [[LDMSCON2020 | https://sites.google.com/view/LDMSCON2020]] - LDMSCON2020 details coming soon!
 * [[LDMSCON2019 | https://sites.google.com/view/LDMSCON2019]] @ University of Central Florida in Orlando October 22 - 24, 2019 
 ** LDMSCON tutorials will be linked to in the sidebar. Instructions on getting the VM's will be posted here.
