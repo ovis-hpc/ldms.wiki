@@ -5,7 +5,8 @@ Agenda:
 ** more details & Call for Participation coming soon!
 * Issues from last time:
 ** Ugni File Descriptor leak on CLE 7 (issue 128)
-*** We have just upgraded a system to CLE 7 to begin testing
+*** We have just upgraded a system to CLE 7 to begin testing.
+*** UPDATE: CLE 7 testing is the highest priority item.
 ** Segfault during systemctl stop
 *** Under investigation. Is this CLE 7 only related?
 ** RHEL 8 python 3.x vs 2.7 (issue 131)
@@ -13,3 +14,4 @@ Agenda:
 * Other:
 ** Trinity
 *** Currently have 4.2 in the image which is old. Had discussed a back port of some part of 4.3 vs their moving to 4.3 which will incur delay. UPDATE: This is currently on hold, while LDMS on CLE7 is being tested.
+*** UPDATE: Will probably target 4.3.4 aka 4.4 on Trinity/Trinitites which will have the CLE 7 testing plus the multi domain munge. End of March this will be SLES15. Mike M + Kevin S to confirm.
