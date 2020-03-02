@@ -14,4 +14,4 @@ Agenda:
 * Other:
 ** Trinity
 *** Currently have 4.2 in the image which is old. Had discussed a back port of some part of 4.3 vs their moving to 4.3 which will incur delay. UPDATE: This is currently on hold, while LDMS on CLE7 is being tested.
-*** UPDATE: Will probably target 4.3.4 aka 4.4 on Trinity/Trinitites which will have the CLE 7 testing plus the multi domain munge. End of March this will be SLES15. Mike M + Kevin S to confirm.
+*** UPDATE: Will probably target 4.3.4 aka 4.4 on Trinity/Trinitites which will have the CLE 7 testing plus the multidomain munge. End of March this will be SLES15. Mike M + Kevin S + Kaki to confirm.
