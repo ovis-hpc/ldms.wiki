@@ -28,30 +28,13 @@ __TOC__
 
 == Telecon Info ==
 LDMS User's group will meeting every other Mon at Noon Mountain. 
-Zoom meeting: 
-
     Topic: LDMS Users Group
     Time: May 27, 2019 12:00 PM Mountain Time (US and Canada)
         Every 2 weeks on Mon... [SEE DATES ABOVE]
         ...
         
+4/13: Meeting now on SKYPE. Please contact ANN for info.
     
-    
-    Join Zoom Meeting
-    https://zoom.us/j/599135580
-    
-    One tap mobile
-    +16699006833,,599135580# US (San Jose)
-    +16468769923,,599135580# US (New York)
-    
-    Dial by your location
-        +1 669 900 6833 US (San Jose)
-        +1 646 876 9923 US (New York)
-    Meeting ID: 599 135 580
-    Find your local number: https://zoom.us/u/a4kbGjqun
-<!-- Please download and import the following iCalendar (.ics) files to your calendar system.
-Weekly: https://zoom.us/meeting/599135580/ics?icsToken=3217cff686a0221545a886a611a841266a6cc3e8f642c8483d1a542961012ce5 -->
-
 == Communication ==
 * Issues and questions can be added to the <a href="https://github.com/ovis-hpc/ovis/issues">issues</a> for this repository.
 * The google group ovis-hpc mailing list has been deprecated.
