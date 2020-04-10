@@ -1,6 +1,6 @@
 __TOC__
 == Meeting Notes ==
-* [[2020.04.10]] - NEW SKYPE CALLIN (no longer zoom).
+* [[2020.04.13]] - NEW SKYPE CALLIN (no longer zoom).
 * [[2020.03.30]] - Updates
 * [[2020.03.02]] - LDMSCON2020 announcement 
 * [[2020.01.20]] - Master points to OVIS-next and OVIS-4 is v4 development branch
