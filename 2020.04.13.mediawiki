@@ -1,5 +1,6 @@
 Agenda:
 * SNL can now only host on SKYPE (cannot host or participate on Zoom). Contact ANN or respond to the pinned issue about telecons if you need info.
+* Investigating how to run a virtual LDMSCON2020 (stay tuned)
 * Waiting on scale testing to tag version 4.3.4
 * Scale testing on a variety of platforms going on
 ** Cray XC40 with CLE6
