@@ -4,7 +4,7 @@ Agenda:
 * Scale testing on a variety of platforms going on
 ** Cray XC40 with CLE6
 ** Cray XC40 with CLE7
-** ARM (RHEL7)
+** ARM64 (RHEL7)
 ** TOSS 3 (RHEL7)
 * Kokkoss enhancements 
 ** Normalized schema to match v4 schema
