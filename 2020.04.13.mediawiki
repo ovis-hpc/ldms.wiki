@@ -20,3 +20,5 @@ Agenda:
 *** Cray System Sampler modifications to include Lustre data
 *** Various build improvements for different platforms
 *** A new sampler called loadavg
+*** Fix buffer overflow bug in ldms_ls that would occasionally cause it to crash
+*** A fix to the configuration logic that would leak file descriptors
