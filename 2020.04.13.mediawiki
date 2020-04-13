@@ -7,6 +7,7 @@ Agenda:
 ** Cray XC40 with CLE7
 ** TOSS 3 (RHEL7)
 * Changes
+** loadavg sampler added to V3.4.14 & v4.3.4
 ** syspapi
 *** Previously this sampler required the PAPI library version with which it was compiled. It has been modified to attempt to use whatever PAPI version is installed.
 ** Kokkos Profiler enhancements 
