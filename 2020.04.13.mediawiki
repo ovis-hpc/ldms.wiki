@@ -6,8 +6,17 @@ Agenda:
 ** Cray XC40 with CLE6
 ** Cray XC40 with CLE7
 ** TOSS 3 (RHEL7)
-* Kokkoss enhancements 
-** Normalized schema to match v4 schema
-*** Instance data in mt-slurm
 * Changes
 ** syspapi
+*** Previously this sampler required the PAPI library version with which it was compiled. It has been modified to attempt to use whatever PAPI version is installed.
+** Kokkos Profiler enhancements 
+*** The schema in which Kokkos data is stored has been modified to match the v4 schema used with other samplers** 
+** SOS
+*** The Hash Table index has been modified to support LUB and GLB, previously it did not because hash tables are not ordered.
+*** More informative error messages
+** OVIS
+*** Kokkos store modifications to match profiler changes
+*** Removed stream data reply message that could cause spurious errors in the log
+*** Cray System Sampler modifications to include Lustre data
+*** Various build improvements for different platforms
+*** A new sampler called loadavg
