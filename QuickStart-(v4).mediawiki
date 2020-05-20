@@ -20,7 +20,7 @@ v4 page is under construction.
 ** libglib2.0-dev
 
 == Getting the Source ==
-* This example shows cloning into ~/Source/ovis-4.2 and putting the build in ~/Build/OVIS-4.2
+* This example shows cloning into ~/Source/ovis-4 and putting the build in ~/Build/OVIS-4
  
  > mkdir ~/Source
  > mkdir ~/Build
