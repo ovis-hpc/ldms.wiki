@@ -25,12 +25,12 @@ v4 page is under construction.
  > mkdir ~/Source
  > mkdir ~/Build
  > cd ~/Source
- > git clone https://github.com/ovis-hpc/ovis.git ovis-4.2
+ > git clone https://github.com/ovis-hpc/ovis.git ovis-4
  
 == Building the Source ==
 * Go to your source directory:
- > cd ~Source/ovis-4.2
- > git checkout -b OVIS-4.2.1-rc1 origin/OVIS-4.2.1-rc1
+ > cd ~Source/ovis-4
+ > git checkout -b OVIS-4 origin/OVIS-4
 * Run autogen.sh
  > ./autogen.sh
 * Configure and Build (Builds default linux samplers. Build installation directory is prefix):
