@@ -1,8 +1,8 @@
 __TOC__
 == Meeting Notes ==
 * 2020.06.08 - NERSC Dashboards and Analysis
-* 2020.05.25 - TBA
-* 2020.05.11 - TBA
+* 2020.05.25 - Cancelled
+* 2020.05.11 - Cancelled
 * [[2020.04.27]] - Data Dashboards, Advanced Sampler Development questions.
 * [[2020.04.13]] - NEW SKYPE CALLIN (no longer zoom).
 * [[2020.03.30]] - Updates
