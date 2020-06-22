@@ -27,3 +27,8 @@
 **** Developers plans for next year
 **** HPEs plans for LDMS
 * General Q & A
+** Start using annotated tags (use git tag -a) to associate meta-data with a tag
+** With new release, publish a tarball constructed using make dist
+** Use "git versiongen" for generating a version number -- automatically appends additional information
+** Put together a list of things that have been done in v4 to enable easy build (using make dist) to port forward to OVIS-next
+*** Chris willing to assist with the porting
