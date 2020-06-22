@@ -2,6 +2,11 @@
 ** Eric would like to see testing with 250,000 data sets at 1 sec intervals
 *** Will work with us to do a test using Cori or dev system
 * Brief discussion on using YAML configuration files
+** Need to support Genders node lists
+** Want to be able to utilize multiple YAML files
+*** System independent files (e.g., stores)
+*** Specialize node lists in a separate file
+*** Support both: load all YAML files in a dir & load list of YAML files
 * Update on SNL Grafana dashboards (Ben Schwaller)
 * LDMSCON2020 discussion 
 ** Dates: August 4-5, 2020
