@@ -1,4 +1,6 @@
 * Update on LDMS v4.3.4 testing
+** Eric would like to see testing with 250,000 data sets at 1 sec intervals
+*** Will work with us to do a test using Cori or dev system
 * Brief discussion on using YAML configuration files
 * Update on SNL Grafana dashboards (Ben Schwaller)
 * LDMSCON2020 discussion 
