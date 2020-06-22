@@ -1,4 +1,10 @@
 * Update on LDMS v4.3.4 testing
 * Brief discussion on using YAML configuration files
 * Update on SNL Grafana dashboards (Ben Schwaller)
-* Q & A
+* LDMSCON2020 discussion 
+** Content?
+*** Talks
+**** Call for participation will be out July 3
+*** Tutorials
+*** Roadmaps
+* General Q & A
