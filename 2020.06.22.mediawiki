@@ -19,7 +19,7 @@
 **** Building RPMs
 **** Advanced options (e.g., queue depths, transports, fan-in vs. set sizes an num of sets)
 **** Analytics
-**** Sys-admin focused, and data analysts 
+***** Sys-admin focused, and data analysts 
 **** HPEs plans for LDMS
 *** Developer sessions
 **** How things work
