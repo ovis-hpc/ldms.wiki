@@ -2,6 +2,8 @@
 * Brief discussion on using YAML configuration files
 * Update on SNL Grafana dashboards (Ben Schwaller)
 * LDMSCON2020 discussion 
+** Dates: August 4-5, 2020
+** Will be all virtual (platform yet TBD)
 ** Content?
 *** Talks
 **** Call for participation will be out July 3
