@@ -5,5 +5,5 @@
 * No parallel sessions. Schedule TBD, but tentatively roughly:
 ** Tu: Keynote and tutorials
 ** Wed: Keynote, tutorial, user talks
-** Thurs: Tutorial, Operations Open Mic, Developer Discussion sessions.
+** Thurs: Tutorial, Operations Open Mic, User-Developer Discussion sessions.
 * CFP Open -- see website for link to easy chair.
