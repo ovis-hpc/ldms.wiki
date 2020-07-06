@@ -1,9 +1,9 @@
 <a href=https://sites.google.com/view/ldmscon2020>LDMSCON2020</a>:
 * Aug 4-6 Virtual. Sessions start at 6am Pacific. 
-* List of tutorials, keynotes, types of sessions (e.g., user presentations) etc at the site
+* See site for List of tutorials, keynotes, types of sessions (e.g., user presentations) etc 
 * Registration (free) and Virtual connectivity TBD
-* No parallel sessions. Schedule TBD, but tentatively roughly:
+* No parallel sessions. Schedule TBD, but expecting roughly:
 ** Tu: Keynote and tutorials
 ** Wed: Keynote, tutorial, user talks
 ** Thurs: Tutorial, Operations Open Mic, User-Developer Discussion sessions.
-* CFP Open -- see website for link to easy chair.
+* CFP Open -- see site for categories and link to easy chair.
