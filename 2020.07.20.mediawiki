@@ -1,5 +1,5 @@
 Agenda:
 * LDMSCON2020
-** Registration
-** Paper and talk submissions
-* LDMS-4.3 alpha
+** Registration - please register ASAP
+** Paper and talk submissions - due end of this week
+* LDMS-4.3.4 alpha
