@@ -3,3 +3,5 @@ Agenda:
 ** Registration - please register ASAP
 ** Paper and talk submissions - due end of this week
 * LDMS-4.3.4 alpha
+* Need external partner testing to move to Beta
+* Would like to move to GA by mid-August
