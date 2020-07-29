@@ -1,6 +1,6 @@
 __NOTOC__
 
-<a href=https://sites.google.com/view/ldmscon2020>LDMSCON2020</a> -- Aug 4-6 Virtual <s>at HPE at Fort Collins, CO</s>. CFP and Registration Open!
+<a href=https://sites.google.com/view/ldmscon2020>LDMSCON2020</a> -- Aug 4-6 Virtual <s>at HPE at Fort Collins, CO</s>. AGENDA POSTED! Registration Open!
 
 == The OVIS High Performance Computing Monitoring, Analysis, and Visualization Project ==
 === What is OVIS? ===
