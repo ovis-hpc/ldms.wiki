@@ -48,6 +48,6 @@ LDMS User's group will meeting every other Mon at Noon Mountain.
 * The google group ovis-hpc mailing list has been deprecated.
 
 == LDMSCON - Annual LDMS Users Group Meetings ==
-* [[LDMSCON2020 | https://sites.google.com/view/LDMSCON2020]] @ HPE in Ft Collins, CO or remote if travel restricted Aug 4-6, 2020.
+* [[LDMSCON2020 | https://sites.google.com/view/LDMSCON2020]] @ Virtual Aug 4-6, 2020.
 * [[LDMSCON2019 | https://sites.google.com/view/LDMSCON2019]] @ University of Central Florida in Orlando October 22 - 24, 2019 
 ** LDMSCON tutorials will be linked to in the sidebar. Instructions on getting the VM's will be posted here.
