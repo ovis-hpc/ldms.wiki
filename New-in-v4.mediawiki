@@ -32,4 +32,7 @@ ldms_ls supports regular expression matching
 * Slurm job id - single job per node (currently)
 * Performance counters (perf and papi)
 
+=== Dynamic Event Support ===
+String and json formatted push-based event handling in the transport via the LDMS_streams interface. This is in contrast to the canonical pull-based mode for metric sets.
+
 <!-- == Deprecated in v4 == -->
