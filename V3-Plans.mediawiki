@@ -1,1 +1,1 @@
-UPDATE 10/23: v4 has been released. v3 branches are still available, here, for a limited time, but it will be deprecated soon.
+UPDATE 10/23/2019: v4 has been released. v3 branches are still available, here, for a limited time, but it will be deprecated soon.
