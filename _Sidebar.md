@@ -4,6 +4,7 @@
 * [[LDMS Data Facilitates Analysis|LDMS-Data-Facilitates-Analysis]]
 * [[Contributing patches]]
 * [[User Group Meeting Notes]] - _BiWeekly!_
+* [[LDMSCON2020 Notes]]
 * [Publications](https://github.com/ovis-hpc/ovis-publications/wiki) 
 * [[News|News]]
 * [[Help|Help]]
