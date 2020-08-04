@@ -1,0 +1,6 @@
+==08-04-2020==
+* Topics for further discussion
+** Packaging
+** Analyzing ldms data
+** Stream security
+** Visualizing ldms data
