@@ -1,6 +1,4 @@
-==08-04-2020==
-* Topics for further discussion
-** Packaging
-** Analyzing ldms data
-** Stream security
-** Visualizing ldms data
+__TOC__
+== Meeting Notes ==
+* [[2020.08.04]] - Notes and topics for further discussion
+
