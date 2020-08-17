@@ -17,7 +17,7 @@
 ** Would need to keep locked down so as not to be a security risk
 *** Need to explore this more...
 * Send out notification about path forward with v4.3.4 moving to beta
-* 'Discussion point in next meeting: Would like to address how we will move to v5 - how much has been put into 4 and not ported to 5'
+* '''Discussion point in next meeting: Would like to address how we will move to v5 - how much has been put into 4 and not ported to 5'''
 
 * Tutorial materials have been posted to the LDMSCON2020 Tutorials page (https://sites.google.com/view/ldmscon2020/tutorials?authuser=0)
 ** Still missing advanced LDMS tutorial 11 but will be posted soon
