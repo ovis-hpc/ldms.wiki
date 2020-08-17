@@ -1,0 +1,11 @@
+* Agenda:
+** What materials have been put up and what has yet to be
+** Container availability and functionality
+** Any more detail desired in future meetings?
+* Is there desire for presentation at future meetings about things such as the aries latency sampler or stream functionality
+* Documentation about "env" functionality
+* Scripts for generation of prdcr_add list for aggregators
+
+* Tutorial materials have been posted to the LDMSCON2020 Tutorials page (https://sites.google.com/view/ldmscon2020/tutorials?authuser=0)
+** Still missing advanced LDMS tutorial 11 but will be posted soon
+* 
