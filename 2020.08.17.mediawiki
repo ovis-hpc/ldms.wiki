@@ -3,9 +3,13 @@
 ** Container availability and functionality
 ** Any more detail desired in future meetings?
 * Is there desire for presentation at future meetings about things such as the aries latency sampler or stream functionality
-* Documentation about "env" functionality
+** Security over all and Stream security
+** Prioritize list of topics from developer meetings and put on the schedule
+* Documentation about "env", Stream, etc. functionality needs to be put into the man pages and other documentation
+** Weak point for LDMS in general -- shouldn't depend on catching the right tutorial
 * Scripts for generation of prdcr_add list for aggregators
 
 * Tutorial materials have been posted to the LDMSCON2020 Tutorials page (https://sites.google.com/view/ldmscon2020/tutorials?authuser=0)
 ** Still missing advanced LDMS tutorial 11 but will be posted soon
-* 
+* Still working on video trimming
+* Still working on scripts but will post this week
