@@ -7,6 +7,7 @@
 ** Prioritize list of topics from developer meetings and put on the schedule
 * Documentation about "env", Stream, etc. functionality needs to be put into the man pages and other documentation
 ** Weak point for LDMS in general -- shouldn't depend on catching the right tutorial
+** Need to figure out a good documentation strategy that can apply to all published functionality
 * Scripts for generation of prdcr_add list for aggregators
 
 * Tutorial materials have been posted to the LDMSCON2020 Tutorials page (https://sites.google.com/view/ldmscon2020/tutorials?authuser=0)
