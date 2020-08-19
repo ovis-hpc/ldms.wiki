@@ -1,11 +1,11 @@
 ### Tutorials
-Please rank the tutorials from 1 to 6 with 1 being least useful to you and 6 being most
-- LDMS Basic
-- LDMS Advanced
-- Sampler and Store Development
-- RPM Building
-- Analysis and Visualization
-- Genders
+Please rate the tutorials from 1 to 5 with 1 being least useful to you and 5 being most
+- LDMS Basic (1 - 5, not useful to very useful)
+- LDMS Advanced (1 - 5, not useful to very useful)
+- Sampler and Store Development (1 - 5, not useful to very useful)
+- RPM Building (1 - 5, not useful to very useful)
+- Analysis and Visualization (1 - 5, not useful to very useful)
+- Genders (1 - 5, not useful to very useful)
 
 Please add any comments to improve tutorials for next year
 ### Talks
