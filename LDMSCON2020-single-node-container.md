@@ -11,7 +11,7 @@ Run the container with `bash` to get the interactive shell as follows:
 ```sh
 $ docker run -it -d --name ldmscon2020 --hostname ldmscon2020 ovishpc/ldmscon2020-single bash
 ```
-Note that from the command above we name the container `ldmscon2020` so that we can use this name to refer to the container later, for example, when we want more interactive shells, or when we want to remove it. For consistency, we also set the container's hostname to `ldmscon2020`. The command starts the container using `bash` with **detached** IO and with TTY so that the `bash` process keeps the container running.
+Note that using the above command we name the container `ldmscon2020` so that we can use this name to refer to the container later, for example, when we want more interactive shells, or when we want to remove it. For consistency, we also set the container's hostname to `ldmscon2020`. The command starts the container using `bash` with **detached** IO and with TTY so that the `bash` process keeps the container running.
 
 Use `docker ps` to see that the container is running. 
 
@@ -28,11 +28,11 @@ Run the following command inside the container to start `ldmsd`:
 ```sh
 [ldmscon2020] $ ldmsd -c /opt/ovis/etc/ldms/sampler.conf -l /var/log/ldmsd.log
 ```
-The configuration file (`sampler.conf`) directs `ldmsd` to listen to `sock` transport port `411` and loads `meminfo` sampler.
+The configuration file (`sampler.conf`) directs `ldmsd` to listen on the `sock` transport on port `411` and loads `meminfo` sampler.
 
-The following is the content of `sampler.conf` configuration file:
+The following is the contents of the `sampler.conf` configuration file:
 ```conf
-# Listen to default port 411
+# Listen on port 411 (default)
 listen xprt=sock port=411
 # Load the meminfo sampler
 load name=meminfo
@@ -49,13 +49,13 @@ Use `pgrep` to check whether `ldmsd` is running as follows:
 --------------------------------
 Use `ldms_ls` to check that `ldmsd` is running properly as follows:
 ```sh
-[ldmscon2020] $ ldms_ls -x sock
+[ldmscon2020] $ ldms_ls -h localhost -x sock -p 411
 ```
-This should have `ldmscon2020/meminfo` reported as a single set on the daemon. The `-p 411` can be omitted as it is the default value.
+This should report `ldmscon2020/meminfo` as a single set hosted on the daemon. Note that any two of the `-h localhost -x sock -p 411` can be omitted as they are the defaults. However, at least one must be used and it is recommended that you use all three.
 
 To obtain metric values, use `ldms_ls` with `-l` option as follows:
 ```sh
-[ldmscon2020] $ ldms_ls -x sock -l
+[ldmscon2020] $ ldms_ls -h localhost -x sock -p 411 -l
 ```
 
 The following is an example of the output with `-l` option:
@@ -126,11 +126,11 @@ Issue the following command on the host machine to kill (stop) the container:
 ```sh
 $ docker kill ldmscon2020
 ```
-All processes on the container have stopped after the `kill` command, but the storage (overlay fs) of the container is still around. Basically, the `ldmscon2020` container created by `docker run` command still exist, but in `stopped` state.
+All processes on the container will be stopped after the `kill` command is issued, but the storage (overlay fs) of the container will persist. Basically, the `ldmscon2020` container created by the `docker run` command still exists, but in a `stopped` state.
 
 To completely remove the container, issue the following command:
 ```sh
 $ docker rm ldmscon2020
 ```
 
-Also use `docker ps -a` to check that the container has been fully removed (not appearing in the list).
+Also use `docker ps -a` to ensure that the container has been fully removed (does not appear in the list).
