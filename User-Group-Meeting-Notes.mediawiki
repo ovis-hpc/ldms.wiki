@@ -1,5 +1,6 @@
 __TOC__
 == Meeting Notes ==
+* [[2020.09.28]] - Questions, Comments, Status
 * [[2020.08.31]] - Python 3, LDMSCON2020 container, OVIS-5, MLOps Panel at HPCMASPA on 9/14
 * [[2020.08.17]] - Post LDMSCON2020 discussion, questions, comments
 * [[2020.07.20]] - Questions, Comments. 2 weeks till LDMSCON!
