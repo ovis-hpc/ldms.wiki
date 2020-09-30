@@ -1,0 +1,10 @@
+* Discussed v4.3.4 GA release requirements
+** Must work on ppc (Chris M reported segfault of ldmsd when using ldms_ls)
+*** Tom Tucker tried to reproduce on Sandia's Vortex machine and couldn't -- thinks Chris had some old libraries -- TBD
+** libfabric transport must work
+*** Ben A believes that per-connection data structures are being leaked (so says valgrind) but will re-test with latest to be sure
+**** Will test on both OmniPath and Mellanox Connectx-5
+** Must work on Cray XC CLE-7
+*** OGC will test latest on Voltrino
+
+
