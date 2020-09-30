@@ -7,5 +7,10 @@
 ** Must work on Cray XC CLE-7
 *** OGC will test latest on Voltrino
 * Relocation of authentication plugins deferred to next release
+* Ben A suggests config language addition of hostlist support for aggs and samplers
+** Tom suggests inspecting 'Distributed LDMSD' use 
+* PIP build dependencies
+** consensus: don't require this
+
 
 
