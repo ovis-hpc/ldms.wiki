@@ -11,6 +11,8 @@
 ** Tom suggests inspecting 'Distributed LDMSD' use 
 * PIP build dependencies
 ** Consensus: don't require this
+** In general, avoid EPEL/PIP/other non-vendor dependencies is preferred. For RHEL7 Server, software collections provide newer pythons.
+*** Chris M. has open ticket for adding new python/cython to TOSS3.
 
 
 
