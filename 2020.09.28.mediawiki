@@ -10,7 +10,7 @@
 * Ben A suggests config language addition of hostlist support for aggs and samplers
 ** Tom suggests inspecting 'Distributed LDMSD' use 
 * PIP build dependencies
-** consensus: don't require this
+** Consensus: don't require this
 
 
 
