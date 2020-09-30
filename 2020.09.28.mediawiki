@@ -6,5 +6,6 @@
 **** Will test on both OmniPath and Mellanox Connectx-5
 ** Must work on Cray XC CLE-7
 *** OGC will test latest on Voltrino
+* Relocation of authentication plugins deferred to next release
 
 
