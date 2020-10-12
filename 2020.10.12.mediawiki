@@ -5,3 +5,4 @@
 * LDMS v4.3.3+ is currently has been in TOSS for several cycles
 * Chris M says that LLNL has dropped Genders
 ** Ben A says Sandia needs to keep Genders
+* Chris M says that we should eventually have code clean up everything on exit (should not hold up the release)
