@@ -1,0 +1,2 @@
+* Tom wants to get 72 hours on the ugni transport (should be good by Wed.)
+* Ben A has been testing lib fabric and RDMA -- will re-test with transport patches that Tom has created as part of his debugging
