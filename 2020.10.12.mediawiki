@@ -2,7 +2,7 @@
 * Ben A has been testing lib fabric and RDMA -- will re-test with transport patches that Tom has created as part of his debugging
 * Tom presented an overview of the LDMS Security Model
 ** [https://github.com/ovis-hpc/ovis/wiki/resources/LDMS_Authentication_and_Access_Control.pdf]
-* LDMS v4.3.3+ is currently has been in TOSS for several cycles
+* LDMS v4.3.3+ has been in TOSS for several cycles
 * Chris M says that LLNL has dropped Genders
 ** Ben A says Sandia needs to keep Genders
 * Chris M says that we should eventually have code clean up everything on exit (should not hold up the release)
