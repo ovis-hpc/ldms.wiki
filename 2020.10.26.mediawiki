@@ -1,0 +1,7 @@
+* Moving LDMS v4.3.4 to GA on Wednesday Oct. 28, 2020
+* Added summary statistics about thread load for admins to be able to understand provisioning
+** User configurable sliding window (via environmental variable)
+** User can reset
+* Fixed previous problem with ugni transport being able to overrun the CQ
+* Ben Allan presented issues about how logging currently works along with his proposed solutions
+** Tom says that there are already several logging approaches implemented -- need to clean up dead code when re-factoring logging
