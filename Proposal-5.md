@@ -1,5 +1,3 @@
-Initial construction in progress. ignore for now.
-
 # Expanded Log Filtering in LDMS, supporting libraries, and plugins
 
 ## Background
