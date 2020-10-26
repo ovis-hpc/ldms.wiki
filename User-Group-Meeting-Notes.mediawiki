@@ -1,5 +1,6 @@
 __TOC__
 == Meeting Notes ==
+* [[2020.10.26]] - LDMS GA, enhancements, general discussion
 * [[2020.10.12]] - Authentication presentation by Tom (OGC)
 * [[2020.09.28]] - Questions, Comments, Status
 * [[2020.08.31]] - Python 3, LDMSCON2020 container, OVIS-5, MLOps Panel at HPCMASPA on 9/14
