@@ -61,6 +61,6 @@ Add your better idea here.
 * Can be made back-compatible with existing code, allowing a gradual migration.
 * The implementation of the facility abstraction is exposed as an int64_t for fast O(1) filtering.
   * This could instead be an abstract pointer, perhaps to something like struct ldms_log_facility { int64_t index; char *name; uint_8 priority_filter_bits;  };
-  * Any version (int, opaque pointer) of this still ends up required to be handled by the ldms_log caller. Opaque version allows us to later expand the options for handling messages on specific facilities, perhaps sending them to different logging plugins.
+  * Any version (int, opaque pointer) of this still ends up required to be handled by the ldms_log caller. An opaque version allows us to later expand the options for handling messages on specific facilities, perhaps sending them to different logging plugins.
 ## (Eventually) 
 The agreed solution, implementation team, review/test team, go here.
