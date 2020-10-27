@@ -47,8 +47,8 @@ TYPE ldms_log_facility_get(const char *facility_name);
 // return true if messages at level priority for the facility should be logged.
 bool ldms_log_filter(TYPE facility, enum ldms_log_level priority);
 
-// retire a facility created by the same developer.
-void ldms_log_facility_put(const char *facility_name, TYPE facility);
+// retire a facility.
+void ldms_log_facility_put(TYPE facility);
 ```
 ### (2) Other solution
 Add your better idea here.
