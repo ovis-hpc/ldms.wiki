@@ -160,7 +160,7 @@ TODO
 == Logging ==
 :: <i>TODO</i>
 == Sampling on an Aggregator ==
-:: Currently LDMS does not support Sampling Plugins in an aggregator. If you want to sample on a node where you are aggregating, run a separate LDMS daemon with the sampler plugin on the same node, and include it as a host from which to aggregate (e.g., you can run multiple LDMS daemons on the same node and they can aggregate in the same way remote daemons do).
+:: Currently LDMS does not support Sampling Plugins in an aggregator. If you want to sample on a node where you are aggregating, run a separate LDMS daemon with the sampler plugin on the same node, and include it as a host from which to aggregate (e.g., you can run multiple LDMS daemons on the same node and they can aggregate in the same way remote daemons do). The exception to this is the dstat sampler plugin which monitors the daemon itself. The dstat data collected about the daemon it runs in will not be sent to store plugins on the same daemon, but must be collected and stored by a higher level aggregator which monitors the first daemon. The dstat plugin may also be used in directly in sampler daemons to monitor overhead, but adds to the overhead being monitored.  
 
 = LDMS Daemons which are Storing (in addition to Aggregating) (aka <i>Stores</i>)=
 == Store group assignments ==
