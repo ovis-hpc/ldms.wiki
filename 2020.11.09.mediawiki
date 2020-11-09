@@ -12,3 +12,6 @@
 ** Use wiki for design and feature discussions
 ** LDMS mailing list or mattermost channel for design discussion
 * Andy will put together several mail list options for group review
+* Chris M -- want more information on the new API for samplers
+** Tom will put on wiki and we will discuss in next Users Group meeting
+
