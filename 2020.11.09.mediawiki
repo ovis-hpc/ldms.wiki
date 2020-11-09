@@ -14,4 +14,5 @@
 * Andy will put together several mail list options for group review
 * Chris M -- want more information on the new API for samplers
 ** Tom will put on wiki and we will discuss in next Users Group meeting
+* Figure out how to get wiki access to people without general push access
 
