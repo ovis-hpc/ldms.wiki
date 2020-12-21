@@ -13,8 +13,8 @@
 ** Chris would like there to be more exposure of development planning to the user community
 *** Interested in configuration (supporting more options in a config file that can be referenced) and networking plans
 
-* Eric
-** JobID sampler not working correctly
+
+* JobID sampler not working correctly (Eric)
 ** Tom thinks that problems have been fixed -- wants to test
 ** Chris says that the sampler needs to use prolog and epilog hooks
 *** Tom will put in these changes and push
