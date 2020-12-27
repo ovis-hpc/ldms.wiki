@@ -1,6 +1,7 @@
 
 == 2020 ==
-Coming soon - [https://sites.google.com/view/ldmscon LDMSCON2020] Announcement!
+* [https://sites.google.com/view/ldmscon LDMSCON2020] - with tutorial videos and presentation links
+* watch the repo for latest releases
 == 2019 ==
 Release News:
 * V4 is now master! 
