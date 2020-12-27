@@ -49,12 +49,6 @@ LDMS User's group will meeting every other Mon at Noon Mountain.
     Time: May 27, 2019 12:00 PM Mountain Time (US and Canada)
         Every 2 weeks on Mon... [SEE DATES ABOVE]
         ...
-        
-4/13: Meeting now on SKYPE. Please contact ANN for info.
-    
-== Communication ==
-* Issues and questions can be added to the [[issues | https://github.com/ovis-hpc/ovis/issues]] or [[discussion | https://ovis-hpc/ovis/discussion]] for this repository.
-* The google group ovis-hpc mailing list has been deprecated.
 
 == LDMSCON - Annual LDMS Users Group Meetings ==
 * [[LDMSCON2020 | https://sites.google.com/view/LDMSCON2020]] @ Virtual Aug 4-6, 2020.
