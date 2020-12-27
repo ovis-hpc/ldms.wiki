@@ -53,7 +53,7 @@ LDMS User's group will meeting every other Mon at Noon Mountain.
 4/13: Meeting now on SKYPE. Please contact ANN for info.
     
 == Communication ==
-* Issues and questions can be added to the [[issues | https://github.com/ovis-hpc/ovis/issues]] or [[discussion \ https://ovis-hpc/ovis/discussion]] for this repository.
+* Issues and questions can be added to the [[issues | https://github.com/ovis-hpc/ovis/issues]] or [[discussion | https://ovis-hpc/ovis/discussion]] for this repository.
 * The google group ovis-hpc mailing list has been deprecated.
 
 == LDMSCON - Annual LDMS Users Group Meetings ==
