@@ -1,4 +1,5 @@
-
+== 2021 ==
+NEWS from 2021 and beyond will be in the Discussions (announcement label) and no longer here
 == 2020 ==
 * 2020.12.27 - ovis-hpc transitioned to an organizational account for more flexible access control!
 * 2020.12.27 - GitHub Discussions have been enabled
