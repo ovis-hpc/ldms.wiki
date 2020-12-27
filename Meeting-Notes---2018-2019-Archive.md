@@ -1,4 +1,3 @@
-Archive:
 * [[2019.12.09]] - Questions, Comments, LDMS v4.3.3 GA
 * [[2019.11.11]] - Development process, LDMSv4.3 update including contributing
 * [[2019.10.14]] - LDMSCON2019 tutorial and schedule, LDMSv4.3-Beta released
