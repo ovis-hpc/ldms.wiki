@@ -1,2 +1,0 @@
-* See [[User Group Meeting Notes]] for telecon info
-* Post issues on repo <a href=“https://github.com/ovis-hpc/ovis/issues”>issues</a> list
