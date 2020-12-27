@@ -1,6 +1,7 @@
 
 == 2020 ==
 * 2020.12.27 - ovis-hpc transitioned to an organizational account for more flexible access control!
+* 2020.12.27 - GitHub Discussions have been enabled
 * 2020.08.04-06 - [https://sites.google.com/view/ldmscon LDMSCON2020] - with tutorial videos and presentation links
 * watch the repo for latest releases
 == 2019 ==
