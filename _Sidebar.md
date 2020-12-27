@@ -8,7 +8,7 @@
 * [[LDMSCON2020 single node container]]
 * [[dockerhub short guide]]
 * [Publications](https://github.com/ovis-hpc/ovis-publications/wiki) 
-* [[News|News]]
+* [[News|News]] - moved to Discussions 
 * [[Help|Help]]
 ## LDMS v4 Documentation
 ### Basic
