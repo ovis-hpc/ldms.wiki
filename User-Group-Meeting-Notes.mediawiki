@@ -29,10 +29,7 @@ __TOC__
 
 == Telecon Info ==
 LDMS User's group will meeting every other Mon at Noon Mountain. 
-    Topic: LDMS Users Group
-    Time: May 27, 2019 12:00 PM Mountain Time (US and Canada)
-        Every 2 weeks on Mon... [SEE DATES ABOVE]
-        ...
+
 
 == LDMSCON - Annual LDMS Users Group Meetings ==
 * [[LDMSCON2020 | https://sites.google.com/view/LDMSCON2020]] @ Virtual Aug 4-6, 2020.
