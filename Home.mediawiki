@@ -1,8 +1,6 @@
 __NOTOC__
 
-<a href=https://sites.google.com/view/ldmscon2020>LDMSCON2020</a> -- Aug 4-6 Virtual. THANK YOU for a wonderful LDMSCON!
-
-Please see [[LDMSCON2020 single node container]] for a guide on obtaining LDMSCON2020 single-node container.
+Please see [[LDMSCON2020 single node container]] for a guide on obtaining an <a href=https://sites.google.com/view/ldmscon2020>LDMSCON2020</a> single-node container.
 
 == The OVIS High Performance Computing Monitoring, Analysis, and Visualization Project ==
 === What is OVIS? ===
