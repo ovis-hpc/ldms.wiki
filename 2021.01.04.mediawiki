@@ -10,3 +10,12 @@
 ** ldms transport change
 ** Spank plugin change
 ** Slurm plugin change
+** Job ID should now be correct for the lifetime of the application
+** Start and end time will now be correct
+*** Will require a change in slurm conf file
+* Moved ovis-hpc to an organizational account
+** Wanted to be able to give write access to wiki without write access to repo -- didn't work
+** Split into ovis-hpc/ovis-wiki repo to provide wiki write access
+* Need to decide on making Baler public -- currently is not
+* Now have a discussions board at github.com/ovis-hpc/ovis/discussions
+
