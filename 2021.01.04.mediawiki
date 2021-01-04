@@ -1,0 +1,12 @@
+* Planned release v4.3.6 as soon as current merge requests are resolved (next day or two)
+** Slurm handling multi-step jobs properly
+* ugni issues seem to have been resolved
+** Eric wants to do a 72 hour run to make sure
+* Streams
+** Use case with Kokkos will need to use more complex JSON than we have used before
+*** Will be generating a "Best Practices" guide -- hopefully present next week
+* Slurm updates
+** Were losing messages -- has been fixed
+** ldms transport change
+** Spank plugin change
+** Slurm plugin change
