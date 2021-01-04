@@ -1,7 +1,7 @@
 __TOC__
 == Meeting Notes ==
 === 2021 ===
-* 2021.01.04 -- NEXT Meeting. Will get mailing list and scheduling in 2021
+* [[2021.01.04]] -- NEXT Meeting. Will get mailing list and scheduling in 2021
 === 2020 ===
 * [[2020.12.21]] - LDMS update (v4.3.6) and general discussion
 * [[2020.12.07]] - LDMS v4.3.5 announcement, general discussion
