@@ -18,4 +18,5 @@
 ** Split into ovis-hpc/ovis-wiki repo to provide wiki write access
 * Need to decide on making Baler public -- currently is not
 * Now have a discussions board at github.com/ovis-hpc/ovis/discussions
+* Still need to resolve how we are going to set up the mailing list
 
