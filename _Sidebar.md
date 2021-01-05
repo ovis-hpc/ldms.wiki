@@ -1,3 +1,4 @@
+<!--
 ## Main 
 * [[Home|Home]]
 * [[Feature Overview|Feature-Overview]]
@@ -26,7 +27,6 @@
 #### Configuring
  * [[Example Configuration Scripts|Example-Configuration-Scripts (v4)]]
  * [[Configuration Considerations and Best Practices|Configuration-Considerations-and-Best-Practices (v4)]]
-<!-- #### Running -->
 #### Adding to the code base
  * [[Contributing|Contributing]]
  * [[Writing a sampler| Writing-a-sampler]]
@@ -36,7 +36,6 @@
 #### LDMSCON Tutorials
 ##### <a href="https://sites.google.com/view/LDMSCON2020">LDMSCON2020</a>
 _Tutorials are available at the conference website_
-<!-- [[LDMSCON2020 v4 Sampler and Store Writing Tutorial (pdf)|resources/LDMSCON2020/LDMSv4_SamplerStoreTutorials_LDMSCON2020.pdf]]. -->
 ##### <a href="https://sites.google.com/view/LDMSCON2019">LDMSCON2019</a>
 * [[LDMSCON2019 v4 Sampler and Store Writing Tutorial (pdf)|resources/LDMSCON2019/LDMSv4_SamplerStoreTutorials_LDMSCON2019.pdf]]. 
 
@@ -46,8 +45,7 @@ _Tutorials are available at the conference website_
  * [[Directory and Submodule Changes between OVIS v3 and v4| DirChanges-v3-to-v4]]
 #### Man Pages
 * _Man pages currently not posted, but they are available in the source and build_
-<!-- #### Videos -->
- 
+
 
 ## LDMS Documentation (v3 branches)
 * [[V3 Plans|V3 Plans]]
@@ -73,4 +71,4 @@ _Tutorials are available at the conference website_
 
 [Man Pages]: https://ovis-hpc.github.io/ldmsv3_documentation
 
-
+-->
