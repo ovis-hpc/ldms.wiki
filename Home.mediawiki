@@ -1,3 +1,7 @@
+
+NOTE: ovis/wiki has moved to ovis-wiki/wiki.
+After 1/10/21 all content here will be removed.
+
 __NOTOC__
 
 <!--
