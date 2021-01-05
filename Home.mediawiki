@@ -1,6 +1,7 @@
 
-NOTE: ovis/wiki has moved to [[ovis-wiki/wiki | https://github.com/ovis-hpc/ovis-wiki/wiki]]
-After 1/10/21 all content here will be removed.
+NOTE: ovis/wiki has moved to ovis-wiki/wiki with URL [[https://github.com/ovis-hpc/ovis-wiki/wiki | https://github.com/ovis-hpc/ovis-wiki/wiki]]. 
+
+Please update your links accordingly. After 1/10/21 all content here will be removed.
 
 __NOTOC__
 
