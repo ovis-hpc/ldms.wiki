@@ -18,7 +18,6 @@
 * [[New in v4|New-in-v4]]
 ### Reference Docs
 #### Building
-<!-- ##### General -->
 ##### Cray Specific
  * [[Protection Domain Tags|Protection-Domain-Tags-(Cray-Specific)]]
  * [[gpcdr kernel module| gpcdr-kernel-module]]
