@@ -1,8 +1,0 @@
-Agenda:
-* LDMSCON2020
-** Registration - please register ASAP
-** Paper and talk submissions - due end of this week
-** Will have final schedule up COB Monday 07-27-2020
-* LDMS-4.3.4 alpha
-* Need external partner testing to move to Beta
-* Would like to move to GA by mid-August

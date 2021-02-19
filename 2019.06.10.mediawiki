@@ -1,3 +1,0 @@
-* 4.2.2 release
-** Contributing to the code (samplers and stores) (See adding-to-the-code-base in the menu)
-** master is still v3. This will be changing soon

@@ -1,7 +1,0 @@
-* 4.2.1-rc1
-** What's in there
-** Path to formal release
-** Documentation updates: 
-*** Quick start -- push vs pull, failover pairs
-*** Writing a sampler
-* submodule deprecations - sos, libevent, and gpcd-support will all be deprecated imminently

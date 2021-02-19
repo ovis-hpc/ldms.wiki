@@ -1,9 +1,0 @@
-<i>This page is in development</i>
-
-
-== High level list of things to check when migrating from v3->v4.X ==
-
-=== Configuration: ===
-* munge permissions on sets and ldmsd
-* csv store config format:
-** 4.2.2 and above: <i>init</i> as a config argument has been deprecated. 

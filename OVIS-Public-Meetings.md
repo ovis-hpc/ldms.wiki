@@ -1,1 +1,0 @@
-* <b>[[OVIS/LDMS Users Group | https://sites.google.com/view/LDMSCON2019]] @ University of Central Florida in Orlando October 22 - 24, 2019 </b>
